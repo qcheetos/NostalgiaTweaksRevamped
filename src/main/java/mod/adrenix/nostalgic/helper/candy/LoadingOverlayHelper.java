@@ -1,7 +1,7 @@
 package mod.adrenix.nostalgic.helper.candy;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import dev.architectury.platform.Platform;
+import net.fabricmc.loader.api.FabricLoader;
 import mod.adrenix.nostalgic.tweak.config.CandyTweak;
 import mod.adrenix.nostalgic.tweak.enums.Overlay;
 import mod.adrenix.nostalgic.util.ModTracker;
@@ -48,7 +48,7 @@ public abstract class LoadingOverlayHelper
         else if (CandyTweak.OLD_LOADING_OVERLAY.get() == Overlay.ALPHA)
             color = Color.MOJANG_PURPLE.get();
 
-        if (Platform.isDevelopmentEnvironment())
+        if (FabricLoader.getInstance().isDevelopmentEnvironment())
         {
             background = TextureLocation.DEV_MODE;
             color = Color.BLACK.get();
@@ -76,7 +76,7 @@ public abstract class LoadingOverlayHelper
     {
         int height = Minecraft.getInstance().getWindow().getGuiScaledHeight();
 
-        if (Platform.isDevelopmentEnvironment())
+        if (FabricLoader.getInstance().isDevelopmentEnvironment())
             return (int) (height * 0.85D);
 
         return switch (CandyTweak.OLD_LOADING_OVERLAY.get())
@@ -92,7 +92,7 @@ public abstract class LoadingOverlayHelper
      */
     public static int getOutlineProgressBarColor()
     {
-        if (Platform.isDevelopmentEnvironment())
+        if (FabricLoader.getInstance().isDevelopmentEnvironment())
             return ARGB.color(255, 255, 255, 255);
 
         if (CandyTweak.CUSTOM_LOADING_PROGRESS_BAR.get())
@@ -124,7 +124,7 @@ public abstract class LoadingOverlayHelper
      */
     public static int getInsideProgressBarColor()
     {
-        if (Platform.isDevelopmentEnvironment())
+        if (FabricLoader.getInstance().isDevelopmentEnvironment())
             return ARGB.color(255, 0, 255, 0);
 
         if (CandyTweak.CUSTOM_LOADING_PROGRESS_BAR.get())

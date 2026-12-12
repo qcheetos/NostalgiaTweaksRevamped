@@ -1,6 +1,6 @@
 package mod.adrenix.nostalgic.util.common.io;
 
-import dev.architectury.platform.Platform;
+import net.fabricmc.loader.api.FabricLoader;
 import mod.adrenix.nostalgic.NostalgicTweaks;
 import mod.adrenix.nostalgic.tweak.config.ModTweak;
 
@@ -29,7 +29,7 @@ public abstract class BackupFile
      * This field contains the current environment (client/server) in lower case format. This helps differentiate the
      * content within the file without opening it.
      */
-    private static final String LOGICAL_SIDE = Platform.getEnv().toString().toLowerCase(Locale.ROOT);
+    private static final String LOGICAL_SIDE = FabricLoader.getInstance().getEnvironmentType().toString().toLowerCase(Locale.ROOT);
 
     /**
      * This field contains the unique backup filename formatting that will inform the backup utility cleaner which files

@@ -1,4 +1,4 @@
-﻿plugins {
+plugins {
     id("multiloader-common")
     id("org.relativitymc.neo-loom")
 }
@@ -19,6 +19,10 @@ loom {
     runConfigs.all {
         generateRunConfig = false
     }
+}
+
+tasks.withType<JavaCompile>().configureEach {
+    options.compilerArgs.addAll(listOf("-Xmaxerrs", "10000"))
 }
 
 dependencies {

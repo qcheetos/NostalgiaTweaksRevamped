@@ -1,6 +1,7 @@
 package mod.adrenix.nostalgic.util.common.world;
 
-import dev.architectury.utils.EnvExecutor;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.loader.api.FabricLoader;
 import mod.adrenix.nostalgic.util.client.GameUtil;
 import mod.adrenix.nostalgic.util.common.annotation.PublicAPI;
 import mod.adrenix.nostalgic.util.server.ServerUtil;
@@ -18,6 +19,9 @@ public abstract class LevelUtil
     @PublicAPI
     public static Level getOverworld()
     {
-        return EnvExecutor.getEnvSpecific(() -> GameUtil::getOverworldLevel, () -> ServerUtil::getOverworldLevel);
+        if (FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT)
+            return GameUtil.getOverworldLevel();
+
+        return ServerUtil.getOverworldLevel();
     }
 }
