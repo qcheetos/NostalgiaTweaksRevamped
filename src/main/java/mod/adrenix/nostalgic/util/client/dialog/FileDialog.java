@@ -2,12 +2,13 @@ package mod.adrenix.nostalgic.util.client.dialog;
 
 import mod.adrenix.nostalgic.NostalgicTweaks;
 import org.jetbrains.annotations.Nullable;
-import org.lwjgl.PointerBuffer;
-import org.lwjgl.system.MemoryStack;
-import org.lwjgl.util.tinyfd.TinyFileDialogs;
 
+import javax.swing.JFileChooser;
+import javax.swing.SwingUtilities;
+import javax.swing.filechooser.FileNameExtensionFilter;
 import java.nio.file.Path;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicReference;
 
 /**
  * Utility for opening file dialog boxes on the client's operating system.
@@ -18,9 +19,9 @@ public abstract class FileDialog {
      *
      * <p>
      * <h3 color=red>Warning</h3>
-     * Do not allow for user input to be included in <i>any</i> of the {@link TinyFileDialogs} boxes. This is for
-     * security reasons since there are known exploits when allowing for custom input. All strings must be hard-coded
-     * and <b>not</b> come from resource language files.
+     * Do not allow for user input to be included in <i>any</i> of the dialog fields. This is for security reasons since
+     * there are known exploits when allowing for custom input. All strings must be hard-coded and <b>not</b> come from
+     * resource language files.
      *
      * @param windowTitle The hard-coded title of the window opened up on the user's operating system.
      * @param pathAndFile The path that points to what a default file would look like.
@@ -29,19 +30,27 @@ public abstract class FileDialog {
      */
     @Nullable
     public static String getJsonLocation(String windowTitle, @Nullable Path pathAndFile, DialogType dialogType) {
-        try (MemoryStack stack = MemoryStack.stackPush()) {
-            PointerBuffer patterns = stack.mallocPointer(1);
-            patterns.put(stack.UTF8("*.json"));
-            patterns.flip();
+        AtomicReference<String> location = new AtomicReference<>();
 
-            String desc = "JSON files (*.json)";
-            String title = NostalgicTweaks.MOD_NAME + " - " + windowTitle;
-            String defaultFile = Optional.ofNullable(pathAndFile).map(Path::toString).orElse(null);
+        try {
+            SwingUtilities.invokeAndWait(() -> {
+                JFileChooser chooser = new JFileChooser();
+                chooser.setDialogTitle(NostalgicTweaks.MOD_NAME + " - " + windowTitle);
+                chooser.setFileFilter(new FileNameExtensionFilter("JSON files (*.json)", "json"));
+                Optional.ofNullable(pathAndFile).map(Path::toFile).ifPresent(chooser::setSelectedFile);
 
-            return switch (dialogType) {
-                case OPEN_FILE -> TinyFileDialogs.tinyfd_openFileDialog(title, defaultFile, patterns, desc, false);
-                case SAVE_FILE -> TinyFileDialogs.tinyfd_saveFileDialog(title, defaultFile, patterns, desc);
-            };
+                int state = dialogType == DialogType.SAVE_FILE
+                    ? chooser.showSaveDialog(null)
+                    : chooser.showOpenDialog(null);
+
+                if (state == JFileChooser.APPROVE_OPTION)
+                    location.set(chooser.getSelectedFile().getAbsolutePath());
+            });
+        } catch (Exception exception) {
+            NostalgicTweaks.LOGGER.error("Unable to open file dialog", exception);
         }
+
+        // shortcut: blocks the game thread until the dialog closes; move to an async callback if this ever stalls.
+        return location.get();
     }
 }

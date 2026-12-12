@@ -223,6 +223,6 @@ public abstract class EnhancedScreen<T extends EnhancedScreen<T, W>, W extends W
      */
     @Override
     public void onClose() {
-        this.minecraft.setScreen(this.parentScreen);
+        this.minecraft.gui.setScreen(this.parentScreen);
     }
 }

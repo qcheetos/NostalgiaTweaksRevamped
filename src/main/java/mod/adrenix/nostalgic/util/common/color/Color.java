@@ -5,6 +5,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.util.Mth;
 import org.jetbrains.annotations.Nullable;
 
@@ -385,7 +386,8 @@ public class Color {
      */
     @PublicAPI
     public static Color fromFormatting(ChatFormatting formatting) {
-        return formatting.getColor() == null ? Color.WHITE : new Color(formatting.getColor());
+        TextColor textColor = TextColor.fromLegacyFormat(formatting);
+        return textColor == null ? Color.WHITE : new Color(textColor.getValue());
     }
 
     /**

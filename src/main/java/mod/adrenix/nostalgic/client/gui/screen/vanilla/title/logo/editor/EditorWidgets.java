@@ -1,5 +1,7 @@
 package mod.adrenix.nostalgic.client.gui.screen.vanilla.title.logo.editor;
 
+import com.mojang.blaze3d.Blaze3D;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import mod.adrenix.nostalgic.NostalgicTweaks;
 import mod.adrenix.nostalgic.client.gui.overlay.types.color.ColorPicker;
@@ -921,7 +923,7 @@ public class EditorWidgets implements WidgetManager {
             }
             case InputConstants.KEY_O -> {
                 if (event.hasControlDown()) {
-                    Util.getPlatform().openFile(PathUtil.getLogoPath().toFile());
+                    Blaze3D.openPath(PathUtil.getLogoPath());
                     yield true;
                 }
 

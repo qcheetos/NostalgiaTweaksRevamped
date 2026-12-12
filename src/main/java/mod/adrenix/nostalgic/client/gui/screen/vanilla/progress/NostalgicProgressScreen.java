@@ -159,7 +159,7 @@ public class NostalgicProgressScreen extends ProgressScreen implements ProgressL
 
         if (this.stop || this.progressScreen.nt$stop()) {
             if (this.progressScreen.nt$clearScreenAfterStop())
-                this.minecraft.setScreen(null);
+                this.minecraft.gui.setScreen(null);
 
             return;
         }

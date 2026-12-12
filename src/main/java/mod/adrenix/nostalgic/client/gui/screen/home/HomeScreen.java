@@ -78,9 +78,9 @@ public class HomeScreen extends EnhancedScreen<HomeScreen, HomeWidgets> {
 //            this.isRedirected = false;
 //
 //            switch (ModTweak.DEFAULT_SCREEN.get()) {
-//                case CONFIG_SCREEN -> this.minecraft.setScreen(new ConfigScreen(this));
-//                case PACKS_SCREEN -> this.minecraft.setScreen(new PacksListScreen(this));
-//                default -> this.minecraft.setScreen(this);
+//                case CONFIG_SCREEN -> this.minecraft.gui.setScreen(new ConfigScreen(this));
+//                case PACKS_SCREEN -> this.minecraft.gui.setScreen(new PacksListScreen(this));
+//                default -> this.minecraft.gui.setScreen(this);
 //            }
 //        }
     }

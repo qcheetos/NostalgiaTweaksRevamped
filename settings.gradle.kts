@@ -28,6 +28,5 @@ pluginManagement {
 }
 
 include("fabric")
-include("neoforge")
 
 rootProject.name = "Nostalgic-Tweaks"

@@ -1,6 +1,6 @@
 package mod.adrenix.nostalgic.mixin.duck.impl;
 
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import mod.adrenix.nostalgic.mixin.duck.RenderUtil;
 import mod.adrenix.nostalgic.util.client.renderer.state.HorizontalColoredRectangleRenderState;
 import mod.adrenix.nostalgic.util.common.color.Gradient;

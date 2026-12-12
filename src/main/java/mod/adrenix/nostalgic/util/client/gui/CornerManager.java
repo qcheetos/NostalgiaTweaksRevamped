@@ -82,7 +82,7 @@ public class CornerManager {
         if (corner == Corner.TOP_RIGHT) {
             LocalPlayer player = Minecraft.getInstance().player;
             Collection<MobEffectInstance> effects = NullableResult.getOrElse(player, new HashSet<>(), LocalPlayer::getActiveEffects);
-            boolean areEffectsHidden = Minecraft.getInstance().screen.showsActiveEffects();
+            boolean areEffectsHidden = Minecraft.getInstance().gui.screen().showsActiveEffects();
 
             if (!effects.isEmpty() && !areEffectsHidden) {
                 boolean hasBeneficial = effects.stream()

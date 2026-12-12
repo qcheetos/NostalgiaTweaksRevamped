@@ -216,7 +216,7 @@ class PickerPalette {
      */
     private ButtonBuilder getPaletteColorFactory(ChatFormatting formatting) {
         return this.getColorSquareFactory(Color.fromFormatting(formatting))
-                .tooltip(Component.literal(TextUtil.toTitleCase(formatting.getName())), 750L, TimeUnit.MILLISECONDS);
+                .tooltip(Component.literal(TextUtil.toTitleCase(formatting.name())), 750L, TimeUnit.MILLISECONDS);
     }
 
     /**

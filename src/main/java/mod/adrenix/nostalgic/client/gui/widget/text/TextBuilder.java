@@ -266,7 +266,7 @@ public class TextBuilder extends DynamicBuilder<TextBuilder, TextWidget>
      */
     @PublicAPI
     public TextBuilder color(ChatFormatting formatting) {
-        return this.color(Optional.ofNullable(formatting.getColor()).orElse(Color.WHITE.get()));
+        return this.color(Color.fromFormatting(formatting).get());
     }
 
     /**
@@ -299,7 +299,7 @@ public class TextBuilder extends DynamicBuilder<TextBuilder, TextWidget>
      */
     @PublicAPI
     public TextBuilder background(ChatFormatting formatting) {
-        return this.color(Optional.ofNullable(formatting.getColor()).orElse(Color.WHITE.get()));
+        return this.color(Color.fromFormatting(formatting).get());
     }
 
     /**

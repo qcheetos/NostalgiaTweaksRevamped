@@ -67,7 +67,7 @@ public class HomeWidgets implements WidgetManager {
                 .icon(Icons.MECHANICAL_TOOLS)
                 .useTextWidth()
                 .alignLeft(sectionOffset)
-//                .onPress(() -> Minecraft.getInstance().setScreen(new ConfigScreen(this.homeScreen))) //TODO
+//                .onPress(() -> Minecraft.getInstance().gui.setScreen(new ConfigScreen(this.homeScreen))) //TODO
                 .backgroundRenderer(this::renderLeftTransparent)
                 .build(this.homeScreen::addWidget);
 
@@ -77,7 +77,7 @@ public class HomeWidgets implements WidgetManager {
                 .below(config, sectionMargin)
                 .useTextWidth()
                 .alignLeft(sectionOffset)
-                .onPress(() -> Minecraft.getInstance().setScreen(new PacksListScreen(this.homeScreen)))
+                .onPress(() -> Minecraft.getInstance().gui.setScreen(new PacksListScreen(this.homeScreen)))
                 .backgroundRenderer(this::renderLeftTransparent)
                 .build(this.homeScreen::addWidget);
 

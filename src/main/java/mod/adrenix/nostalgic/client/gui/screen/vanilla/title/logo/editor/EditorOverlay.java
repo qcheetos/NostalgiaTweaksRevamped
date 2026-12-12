@@ -139,7 +139,7 @@ public abstract class EditorOverlay {
 
         ButtonWidget.create(Lang.Logo.QUIT_DISCARD).icon(Icons.RED_TRASH_CAN).onPress(() -> {
             overlay.close();
-            Minecraft.getInstance().setScreen(screen.getParentScreen());
+            Minecraft.getInstance().gui.setScreen(screen.getParentScreen());
         }).build(grid::addCell);
 
         ButtonWidget.create(Lang.Affirm.QUIT_CANCEL)

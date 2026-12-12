@@ -35,7 +35,7 @@ public abstract class GuiEventCallbacks {
         if (screen == null)
             return EventResult.pass();
 
-        Screen parentScreen = Minecraft.getInstance().screen;
+        Screen parentScreen = Minecraft.getInstance().gui.screen();
 
         if (screen.getClass() == TitleScreen.class) {
             if (true/*CandyTweak.OVERRIDE_TITLE_SCREEN.get()*/) //TODO

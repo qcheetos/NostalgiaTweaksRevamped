@@ -176,7 +176,7 @@ public class NostalgicTitleScreen extends TitleScreen implements DynamicScreen<N
         if (this.minecraft == null)
             return false;
         else if (event.key() == InputConstants.KEY_M)
-            this.minecraft.setScreen(new NostalgicTitleScreen());
+            this.minecraft.gui.setScreen(new NostalgicTitleScreen());
 
         return super.keyPressed(event);
     }
@@ -203,7 +203,7 @@ public class NostalgicTitleScreen extends TitleScreen implements DynamicScreen<N
         } else
             this.extractPanorama(graphics, PartialTick.realtime());
 
-        if (this.minecraft == null || this.minecraft.getOverlay() != null)
+        if (this.minecraft == null || this.minecraft.gui.overlay() != null)
             return;
 
         if (FallingBlockConfig.LOGO_CHANGED.ifEnabledThenDisable() || FallingBlockText.LOGO_CHANGED.ifEnabledThenDisable())
@@ -241,7 +241,7 @@ public class NostalgicTitleScreen extends TitleScreen implements DynamicScreen<N
         String minecraft = GameUtil.getVersion();//CandyTweak.TITLE_VERSION_TEXT.parse(GameUtil.getVersion());
 
         if (Minecraft.checkModStatus().shouldReportAsModified()/*!CandyTweak.REMOVE_TITLE_MOD_LOADER_TEXT.get()*/) //TODO
-            minecraft = minecraft + "/" + this.minecraft.getVersionType() + Lang.Vanilla.MENU_MODDED.getString();
+            minecraft = minecraft + Lang.Vanilla.MENU_MODDED.getString();
 
         int versionColor = /*CandyTweak.OLD_TITLE_BACKGROUND.get() && !minecraft.contains("§") ? 5263440 :*/ 0xFFFFFFFF; //TODO
         int height =/* CandyTweak.TITLE_BOTTOM_LEFT_TEXT.get() ? this.height - 10 :*/ 2; //TODO

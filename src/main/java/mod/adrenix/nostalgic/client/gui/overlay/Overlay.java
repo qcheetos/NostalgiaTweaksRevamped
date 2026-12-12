@@ -890,12 +890,12 @@ public class Overlay extends Screen implements RelativeLayout, WidgetHolder, Par
     @Override
     public void resize(int width, int height) {
         if (this.parentScreen != null) {
-            Minecraft.getInstance().screen = this.parentScreen;
+            Minecraft.getInstance().gui.setScreen(this.parentScreen);
 
             this.parentScreen.resize(width, height);
         }
 
-        Minecraft.getInstance().screen = this;
+        Minecraft.getInstance().gui.setScreen(this);
 
         super.resize(width, height);
 
@@ -1018,8 +1018,6 @@ public class Overlay extends Screen implements RelativeLayout, WidgetHolder, Par
         double mouseY = event.y();
 
         int button = event.button();
-
-        NostalgicTweaks.LOGGER.debug(String.format("mouseX: %s | mouseY: %s", mouseX, mouseY));
 
         boolean isWidgetClicked = this.isEventListened(widget -> {
             if (this.widgets.external.contains(widget) && !this.isMouseInsideWindow(mouseX, mouseY))
@@ -1292,13 +1290,13 @@ public class Overlay extends Screen implements RelativeLayout, WidgetHolder, Par
 
         // Render parents
         if (this.parentScreen != null) {
-            Minecraft.getInstance().screen = this.parentScreen;
+            Minecraft.getInstance().gui.setScreen(this.parentScreen);
             MouseManager.setPosition(-1, -1);
 
             this.parentScreen.extractRenderState(graphics, -1, -1, partialTick);
 
             MouseManager.setPosition(mouseX, mouseY);
-            Minecraft.getInstance().screen = this;
+            Minecraft.getInstance().gui.setScreen(this);
         }
 
         // Update gui offset
@@ -1663,11 +1661,11 @@ public class Overlay extends Screen implements RelativeLayout, WidgetHolder, Par
      */
     @PublicAPI
     public Overlay open() {
-        if (Minecraft.getInstance().screen == this)
+        if (Minecraft.getInstance().gui.screen() == this)
             return this;
 
-        this.parentScreen = Minecraft.getInstance().screen;
-        Minecraft.getInstance().setScreen(this);
+        this.parentScreen = Minecraft.getInstance().gui.screen();
+        Minecraft.getInstance().gui.setScreen(this);
 
         this.updateSize();
 
@@ -1684,7 +1682,7 @@ public class Overlay extends Screen implements RelativeLayout, WidgetHolder, Par
         if (this.builder.onClose != null)
             this.builder.onClose.run();
 
-        Minecraft.getInstance().screen = this.parentScreen;
+        Minecraft.getInstance().gui.setScreen(this.parentScreen);
     }
 
     /**
@@ -1692,7 +1690,7 @@ public class Overlay extends Screen implements RelativeLayout, WidgetHolder, Par
      */
     @PublicAPI
     public void openOrClose() {
-        if (Minecraft.getInstance().screen == this)
+        if (Minecraft.getInstance().gui.screen() == this)
             this.close();
         else
             this.open();

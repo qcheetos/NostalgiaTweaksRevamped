@@ -1,9 +1,12 @@
 package mod.adrenix.nostalgic.util.client.gui;
 
+import com.mojang.blaze3d.Blaze3D;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.util.Util;
+
+import java.net.URI;
 
 public abstract class LinkUtil {
     /**
@@ -13,7 +16,7 @@ public abstract class LinkUtil {
      * @return A handler method for when a button is pressed.
      */
     public static Runnable onPress(String url) {
-        return () -> Minecraft.getInstance().setScreen(confirm(Minecraft.getInstance().screen, url));
+        return () -> Minecraft.getInstance().gui.setScreen(confirm(Minecraft.getInstance().gui.screen(), url));
     }
 
     /**
@@ -24,7 +27,7 @@ public abstract class LinkUtil {
      * @return A new confirm link screen instance.
      */
     private static ConfirmLinkScreen confirm(Screen parent, String url) {
-        return new ConfirmLinkScreen(accepted -> jump(parent, url, accepted), url, true);
+        return new ConfirmLinkScreen(accepted -> jump(parent, url, accepted), URI.create(url), true);
     }
 
     /**
@@ -37,8 +40,8 @@ public abstract class LinkUtil {
      */
     private static void jump(Screen parent, String address, boolean accepted) {
         if (accepted)
-            Util.getPlatform().openUri(address);
+            Blaze3D.openUri(URI.create(address));
 
-        Minecraft.getInstance().setScreen(parent);
+        Minecraft.getInstance().gui.setScreen(parent);
     }
 }

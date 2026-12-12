@@ -18,7 +18,6 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import org.jetbrains.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.List;
 import java.util.Optional;
@@ -71,7 +70,7 @@ public abstract class GuiUtil {
      */
     @PublicAPI
     public static Optional<Screen> getScreen() {
-        Screen screen = Minecraft.getInstance().screen;
+        Screen screen = Minecraft.getInstance().gui.screen();
 
         if (screen == null)
             return Optional.empty();
@@ -225,7 +224,7 @@ public abstract class GuiUtil {
      */
     @PublicAPI
     public static boolean isKeyDown(int key) {
-        return InputConstants.isKeyDown(getWindow(), key);
+        return InputConstants.isKeyDown(key);
     }
 
     /**
@@ -236,9 +235,9 @@ public abstract class GuiUtil {
     @PublicAPI
     public static boolean hasControlDown() {
         if (InputQuirks.REPLACE_CTRL_KEY_WITH_CMD_KEY) {
-            return isKeyDown(GLFW.GLFW_KEY_LEFT_SUPER) || isKeyDown(GLFW.GLFW_KEY_RIGHT_SUPER);
+            return isKeyDown(InputConstants.KEY_LGUI) || isKeyDown(InputConstants.KEY_RGUI);
         } else {
-            return isKeyDown(GLFW.GLFW_KEY_LEFT_CONTROL) || isKeyDown(GLFW.GLFW_KEY_RIGHT_CONTROL);
+            return isKeyDown(InputConstants.KEY_LCONTROL) || isKeyDown(InputConstants.KEY_RCONTROL);
         }
     }
 
@@ -249,7 +248,7 @@ public abstract class GuiUtil {
      */
     @PublicAPI
     public static boolean hasShiftDown() {
-        return isKeyDown(GLFW.GLFW_KEY_LEFT_SHIFT) || isKeyDown(GLFW.GLFW_KEY_RIGHT_SHIFT);
+        return isKeyDown(InputConstants.KEY_LSHIFT) || isKeyDown(InputConstants.KEY_RSHIFT);
     }
 
     /**
@@ -259,7 +258,7 @@ public abstract class GuiUtil {
      */
     @PublicAPI
     public static boolean hasAltDown() {
-        return isKeyDown(GLFW.GLFW_KEY_LEFT_ALT) || isKeyDown(GLFW.GLFW_KEY_RIGHT_ALT);
+        return isKeyDown(InputConstants.KEY_LALT) || isKeyDown(InputConstants.KEY_RALT);
     }
 
     /* --- Components */
