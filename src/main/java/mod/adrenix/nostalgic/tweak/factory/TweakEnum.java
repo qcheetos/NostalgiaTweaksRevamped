@@ -1,8 +1,5 @@
 package mod.adrenix.nostalgic.tweak.factory;
 
-import mod.adrenix.nostalgic.network.packet.tweak.ClientboundTweakEnum;
-import mod.adrenix.nostalgic.network.packet.tweak.ServerboundTweakEnum;
-import mod.adrenix.nostalgic.network.packet.tweak.TweakPacket;
 import mod.adrenix.nostalgic.tweak.TweakEnv;
 import mod.adrenix.nostalgic.tweak.container.Container;
 import mod.adrenix.nostalgic.tweak.enums.EnumTweak;
@@ -175,18 +172,6 @@ public class TweakEnum<T extends Enum<T> & EnumTweak> extends TweakValue<T>
     public boolean isEnumDescribed(Enum<?> value)
     {
         return this.getCustomDescription(value) != null || this.getStandardDescription(value) != null;
-    }
-
-    @Override
-    public @Nullable TweakPacket getClientboundPacket()
-    {
-        return new ClientboundTweakEnum(this);
-    }
-
-    @Override
-    public @Nullable TweakPacket getServerboundPacket()
-    {
-        return new ServerboundTweakEnum(this);
     }
 
     /* Builder */

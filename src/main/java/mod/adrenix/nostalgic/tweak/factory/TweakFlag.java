@@ -1,8 +1,5 @@
 package mod.adrenix.nostalgic.tweak.factory;
 
-import mod.adrenix.nostalgic.network.packet.tweak.ClientboundTweakFlag;
-import mod.adrenix.nostalgic.network.packet.tweak.ServerboundTweakFlag;
-import mod.adrenix.nostalgic.network.packet.tweak.TweakPacket;
 import mod.adrenix.nostalgic.tweak.TweakEnv;
 import mod.adrenix.nostalgic.tweak.container.Container;
 import mod.adrenix.nostalgic.util.common.function.BooleanSupplier;
@@ -77,18 +74,6 @@ public class TweakFlag extends TweakValue<Boolean>
     protected Boolean result()
     {
         return super.result() || this.getBuilder().orIf.stream().anyMatch(BooleanSupplier::getAsBoolean);
-    }
-
-    @Override
-    public @Nullable TweakPacket getClientboundPacket()
-    {
-        return new ClientboundTweakFlag(this);
-    }
-
-    @Override
-    public @Nullable TweakPacket getServerboundPacket()
-    {
-        return new ServerboundTweakFlag(this);
     }
 
     /* Builder */

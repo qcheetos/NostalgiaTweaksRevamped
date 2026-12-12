@@ -1,6 +1,5 @@
 package mod.adrenix.nostalgic.tweak.factory;
 
-import mod.adrenix.nostalgic.network.packet.tweak.TweakPacket;
 import mod.adrenix.nostalgic.tweak.TweakEnv;
 import mod.adrenix.nostalgic.tweak.container.Container;
 import mod.adrenix.nostalgic.util.common.color.HexUtil;
@@ -51,18 +50,6 @@ public class TweakColor extends TweakValue<String>
     public boolean isOpaque()
     {
         return !this.builder.hasTransparency;
-    }
-
-    @Override
-    public @Nullable TweakPacket getClientboundPacket()
-    {
-        return null;
-    }
-
-    @Override
-    public @Nullable TweakPacket getServerboundPacket()
-    {
-        return null;
     }
 
     /* Builder */

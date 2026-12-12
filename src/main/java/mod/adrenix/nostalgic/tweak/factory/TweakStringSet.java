@@ -1,8 +1,5 @@
 package mod.adrenix.nostalgic.tweak.factory;
 
-import mod.adrenix.nostalgic.network.packet.tweak.ClientboundTweakStringSet;
-import mod.adrenix.nostalgic.network.packet.tweak.ServerboundTweakStringSet;
-import mod.adrenix.nostalgic.network.packet.tweak.TweakPacket;
 import mod.adrenix.nostalgic.tweak.TweakEnv;
 import mod.adrenix.nostalgic.tweak.container.Container;
 import mod.adrenix.nostalgic.tweak.listing.StringSet;
@@ -62,18 +59,6 @@ public class TweakStringSet extends TweakListing<String, StringSet>
     }
 
     /* Methods */
-
-    @Override
-    public @Nullable TweakPacket getClientboundPacket()
-    {
-        return new ClientboundTweakStringSet(this);
-    }
-
-    @Override
-    public @Nullable TweakPacket getServerboundPacket()
-    {
-        return new ServerboundTweakStringSet(this);
-    }
 
     /* Builder */
 

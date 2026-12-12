@@ -6,7 +6,7 @@ import mod.adrenix.nostalgic.client.AfterConfigSave;
 import mod.adrenix.nostalgic.client.gui.screen.EnhancedScreen;
 import mod.adrenix.nostalgic.client.gui.screen.config.widget.list.GroupRow;
 import mod.adrenix.nostalgic.client.gui.screen.config.widget.list.RowProvider;
-import mod.adrenix.nostalgic.client.gui.screen.home.Panorama;
+import mod.adrenix.nostalgic.client.gui.screen.home.NTPanorama;
 import mod.adrenix.nostalgic.client.gui.tooltip.Tooltip;
 import mod.adrenix.nostalgic.config.cache.ConfigCache;
 import mod.adrenix.nostalgic.tweak.config.ModTweak;
@@ -278,7 +278,7 @@ public class ConfigScreen extends EnhancedScreen<ConfigScreen, ConfigWidgets>
         if (this.minecraft.level != null && this.visible)
             graphics.fillGradient(0, 0, this.width, this.height, 0x32101010, 0x01000000);
         else if (this.minecraft.level == null)
-            Panorama.render(graphics);
+            NTPanorama.extractRenderState(graphics);
 
         Tooltip.setVisible(this.visible);
 

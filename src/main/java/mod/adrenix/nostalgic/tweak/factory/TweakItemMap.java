@@ -1,8 +1,5 @@
 package mod.adrenix.nostalgic.tweak.factory;
 
-import mod.adrenix.nostalgic.network.packet.tweak.ClientboundTweakItemMap;
-import mod.adrenix.nostalgic.network.packet.tweak.ServerboundTweakItemMap;
-import mod.adrenix.nostalgic.network.packet.tweak.TweakPacket;
 import mod.adrenix.nostalgic.tweak.TweakEnv;
 import mod.adrenix.nostalgic.tweak.container.Container;
 import mod.adrenix.nostalgic.tweak.listing.ItemMap;
@@ -65,18 +62,6 @@ public class TweakItemMap<T> extends TweakMap<T, ItemMap<T>>
     }
 
     /* Methods */
-
-    @Override
-    public @Nullable TweakPacket getClientboundPacket()
-    {
-        return new ClientboundTweakItemMap(this);
-    }
-
-    @Override
-    public @Nullable TweakPacket getServerboundPacket()
-    {
-        return new ServerboundTweakItemMap(this);
-    }
 
     /* Builder */
 

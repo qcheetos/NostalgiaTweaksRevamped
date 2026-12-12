@@ -4,7 +4,7 @@ import mod.adrenix.nostalgic.mixin.access.FpsDebugChartAccess;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.debugchart.FpsDebugChart;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.util.debugchart.LocalSampleLogger;
 
 import java.util.function.Function;

@@ -1,8 +1,5 @@
 package mod.adrenix.nostalgic.tweak.factory;
 
-import mod.adrenix.nostalgic.network.packet.tweak.ClientboundTweakNumber;
-import mod.adrenix.nostalgic.network.packet.tweak.ServerboundTweakNumber;
-import mod.adrenix.nostalgic.network.packet.tweak.TweakPacket;
 import mod.adrenix.nostalgic.tweak.TweakEnv;
 import mod.adrenix.nostalgic.tweak.container.Container;
 import mod.adrenix.nostalgic.tweak.gui.SliderType;
@@ -95,18 +92,6 @@ public class TweakNumber<T extends Number> extends TweakValue<T>
     public void setNetwork(Number value)
     {
         this.getCacheHolder().setNetwork(value);
-    }
-
-    @Override
-    public @Nullable TweakPacket getClientboundPacket()
-    {
-        return new ClientboundTweakNumber(this);
-    }
-
-    @Override
-    public @Nullable TweakPacket getServerboundPacket()
-    {
-        return new ServerboundTweakNumber(this);
     }
 
     /**

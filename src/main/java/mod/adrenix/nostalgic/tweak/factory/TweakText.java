@@ -1,8 +1,5 @@
 package mod.adrenix.nostalgic.tweak.factory;
 
-import mod.adrenix.nostalgic.network.packet.tweak.ClientboundTweakText;
-import mod.adrenix.nostalgic.network.packet.tweak.ServerboundTweakText;
-import mod.adrenix.nostalgic.network.packet.tweak.TweakPacket;
 import mod.adrenix.nostalgic.tweak.TweakEnv;
 import mod.adrenix.nostalgic.tweak.container.Container;
 import org.jetbrains.annotations.Nullable;
@@ -66,18 +63,6 @@ public class TweakText extends TweakValue<String>
     protected String result()
     {
         return super.result().replaceAll("%([a-fA-F\\d])", "§$1");
-    }
-
-    @Override
-    public @Nullable TweakPacket getClientboundPacket()
-    {
-        return new ClientboundTweakText(this);
-    }
-
-    @Override
-    public @Nullable TweakPacket getServerboundPacket()
-    {
-        return new ServerboundTweakText(this);
     }
 
     /**

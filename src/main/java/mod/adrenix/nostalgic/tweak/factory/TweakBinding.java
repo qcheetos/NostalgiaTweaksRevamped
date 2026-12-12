@@ -1,6 +1,5 @@
 package mod.adrenix.nostalgic.tweak.factory;
 
-import mod.adrenix.nostalgic.network.packet.tweak.TweakPacket;
 import mod.adrenix.nostalgic.tweak.TweakEnv;
 import mod.adrenix.nostalgic.tweak.container.Container;
 import mod.adrenix.nostalgic.tweak.gui.KeybindingId;
@@ -52,18 +51,6 @@ public class TweakBinding extends TweakValue<Integer>
     public KeybindingId getKeybindingId()
     {
         return this.builder.keybindingId;
-    }
-
-    @Override
-    public @Nullable TweakPacket getClientboundPacket()
-    {
-        return null;
-    }
-
-    @Override
-    public @Nullable TweakPacket getServerboundPacket()
-    {
-        return null;
     }
 
     /* Builder */

@@ -1,12 +1,10 @@
 package mod.adrenix.nostalgic.tweak.factory;
 
 import mod.adrenix.nostalgic.NostalgicTweaks;
-import mod.adrenix.nostalgic.network.packet.tweak.ClientboundStatusUpdate;
 import mod.adrenix.nostalgic.tweak.TweakEnv;
 import mod.adrenix.nostalgic.tweak.TweakStatus;
 import mod.adrenix.nostalgic.tweak.config.ModTweak;
 import mod.adrenix.nostalgic.util.client.network.NetUtil;
-import mod.adrenix.nostalgic.util.common.network.PacketUtil;
 
 /**
  * This utility class is used by both the client and server.
@@ -30,19 +28,7 @@ abstract class TweakPipeline
 
         // Code is querying this tweak - load it
         if (tweak.getEnvStatus() != TweakStatus.LOADED)
-        {
             tweak.setEnvStatus(TweakStatus.LOADED);
-
-            // Some tweaks will be executing code before the server is started
-            if (NostalgicTweaks.isServer() && NostalgicTweaks.getServer() != null)
-                PacketUtil.sendToAll(new ClientboundStatusUpdate(tweak));
-            else if (NostalgicTweaks.isClient())
-            {
-                // This if block is nested within the "is client" block to prevent class loading issues in server environments
-                if (NetUtil.getIntegratedServer() != null)
-                    PacketUtil.sendToAll(NetUtil.getIntegratedPlayers(), new ClientboundStatusUpdate(tweak));
-            }
-        }
 
         // If the tweak is conflicting with another mod - block it
         if (tweak.isModConflict())

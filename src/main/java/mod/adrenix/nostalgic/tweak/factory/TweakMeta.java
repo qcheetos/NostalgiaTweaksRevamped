@@ -3,9 +3,7 @@ package mod.adrenix.nostalgic.tweak.factory;
 import mod.adrenix.nostalgic.config.cache.CacheHolder;
 import mod.adrenix.nostalgic.config.cache.CacheMode;
 import mod.adrenix.nostalgic.config.cache.ConfigCache;
-import mod.adrenix.nostalgic.network.packet.tweak.TweakPacket;
 import mod.adrenix.nostalgic.tweak.TweakValidator;
-import mod.adrenix.nostalgic.util.common.network.PacketUtil;
 import net.minecraft.server.level.ServerPlayer;
 import org.jetbrains.annotations.Nullable;
 
@@ -349,46 +347,21 @@ public interface TweakMeta<T>
     void applyReflection(T value);
 
     /**
-     * @return A {@link TweakPacket} instance that will be sent to clients running the mod.
+     * Networking is not ported. Tweaks stay local to this client.
      */
-    @Nullable
-    TweakPacket getClientboundPacket();
+    default void sendToServer() {}
 
     /**
-     * @return A {@link TweakPacket} instance that will be sent to a server running the mod.
+     * Networking is not ported. Tweaks stay local to this client.
      */
-    @Nullable
-    TweakPacket getServerboundPacket();
+    default void sendToAll() {}
 
     /**
-     * Sends an update packet to the server. The server will handle these packets, so they are also responsible for
-     * receiving data from the client, processing that data, saving new changes to I/O, and responding back to clients
-     * with any updated data.
-     */
-    default void sendToServer()
-    {
-        Optional.ofNullable(this.getServerboundPacket()).ifPresent(PacketUtil::sendToServer);
-    }
-
-    /**
-     * Sends an update packet to all players connected on the server. Clients will handle these packets, so they are
-     * responsible for receiving data from the server and updating the network cache for tweaks as needed.
-     */
-    default void sendToAll()
-    {
-        Optional.ofNullable(this.getClientboundPacket()).ifPresent(PacketUtil::sendToAll);
-    }
-
-    /**
-     * Sends an update packet to a specific player connected to the server. The player's client will handle the packet,
-     * so the client will be responsible for receiving this data from the server.
+     * Networking is not ported. Tweaks stay local to this client.
      *
      * @param player A {@link ServerPlayer} instance.
      */
-    default void sendToPlayer(ServerPlayer player)
-    {
-        Optional.ofNullable(this.getClientboundPacket()).ifPresent(packet -> PacketUtil.sendToPlayer(player, packet));
-    }
+    default void sendToPlayer(ServerPlayer player) {}
 
     /**
      * Sync local cache values with what is saved on disk and sync multiplayer cache values with the value sent by a

@@ -20,7 +20,7 @@
 //import net.minecraft.client.renderer.GameRenderer;
 //import net.minecraft.client.renderer.ItemBlockRenderTypes;
 //import net.minecraft.client.renderer.Lightmap;
-//import net.minecraft.client.renderer.RenderType;
+//import net.minecraft.client.renderer.rendertype.RenderType;
 //import net.minecraft.client.renderer.block.model.BakedQuad;
 //import net.minecraft.client.renderer.texture.OverlayTexture;
 //import net.minecraft.client.resources.model.BakedModel;

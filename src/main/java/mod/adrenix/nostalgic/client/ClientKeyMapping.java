@@ -1,52 +1,43 @@
 package mod.adrenix.nostalgic.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import dev.architectury.event.EventResult;
-import dev.architectury.event.events.client.ClientScreenInputEvent;
-import dev.architectury.event.events.client.ClientTickEvent;
-import dev.architectury.registry.client.keymappings.KeyMappingRegistry;
 import mod.adrenix.nostalgic.client.gui.screen.home.HomeScreen;
 import mod.adrenix.nostalgic.mixin.access.MusicManagerAccess;
 import mod.adrenix.nostalgic.tweak.gui.KeybindingId;
-import mod.adrenix.nostalgic.util.client.KeyboardUtil;
 import mod.adrenix.nostalgic.util.common.ClassUtil;
 import mod.adrenix.nostalgic.util.common.lang.Lang;
-import mod.adrenix.nostalgic.util.common.lang.Translation;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.TitleScreen;
-
-import java.util.Optional;
-import java.util.function.Function;
+import net.minecraft.resources.Identifier;
 
 /**
- * This helper class keeps a record of all key mappings that are used by the mod. These mappings are used by both mod
- * loaders.
+ * Key mappings used by the mod. They are registered by the Fabric platform module.
  */
 public abstract class ClientKeyMapping
 {
+    private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("nostalgic_tweaks", "main"));
+
     /**
      * The config key, when pressed, opens the mod's configuration user interface.
      */
-    public static final KeyMapping CONFIG_KEY = new KeyMapping(Lang.Binding.OPEN_CONFIG.getString(), InputConstants.KEY_O, Lang.TITLE.getString());
+    public static final KeyMapping CONFIG_KEY = new KeyMapping(Lang.Binding.OPEN_CONFIG.getString(), InputConstants.KEY_O, CATEGORY);
 
     /**
      * The fog key, when pressed, toggles the game's rendering distance. The value is changed by the old predefined
-     * rendering distances used before the game switched to a slider. This will cycle between the following distance;
-     * far (16), normal (8), short (4), and tiny (2).
+     * rendering distances used before the game switched to a slider.
      */
-    public static final KeyMapping FOG_KEY = new KeyMapping(Lang.Binding.TOGGLE_FOG.getString(), -1, Lang.TITLE.getString());
+    public static final KeyMapping FOG_KEY = new KeyMapping(Lang.Binding.TOGGLE_FOG.getString(), -1, CATEGORY);
 
     /**
-     * The next song key, when pressed, stops the current song and disables the next song delay. This will trigger a new
-     * song immediately.
+     * The next song key, when pressed, stops the current song and disables the next song delay.
      */
-    public static final KeyMapping NEXT_SONG_KEY = new KeyMapping(Lang.Binding.NEXT_SONG.getString(), -1, Lang.TITLE.getString());
+    public static final KeyMapping NEXT_SONG_KEY = new KeyMapping(Lang.Binding.NEXT_SONG.getString(), -1, CATEGORY);
 
     /**
      * The stop song key, when pressed, stops the current song if it is playing.
      */
-    public static final KeyMapping STOP_SONG_KEY = new KeyMapping(Lang.Binding.STOP_SONG.getString(), -1, Lang.TITLE.getString());
+    public static final KeyMapping STOP_SONG_KEY = new KeyMapping(Lang.Binding.STOP_SONG.getString(), -1, CATEGORY);
 
     /**
      * Get a key mapping based on the given {@link KeybindingId}.
@@ -66,56 +57,23 @@ public abstract class ClientKeyMapping
     }
 
     /**
-     * Register the client's key mappings using Architectury.
+     * Handles the mod's key mappings. Called once per client tick.
+     *
+     * @param minecraft The Minecraft client instance.
      */
-    public static void register()
+    public static void tick(Minecraft minecraft)
     {
-        KeyMappingRegistry.register(CONFIG_KEY);
-        KeyMappingRegistry.register(FOG_KEY);
-        KeyMappingRegistry.register(STOP_SONG_KEY);
-        KeyMappingRegistry.register(NEXT_SONG_KEY);
+        while (CONFIG_KEY.consumeClick())
+            gotoSettingsIfPossible(minecraft);
 
-        ClientScreenInputEvent.KEY_PRESSED_POST.register((minecraft, screen, keyCode, scanCode, modifiers) -> {
-            Function<Translation, Boolean> isBindingMatched = (translation) -> {
-                Optional<KeyMapping> mapping = KeyboardUtil.find(translation);
+        while (FOG_KEY.consumeClick())
+            cycleRenderDistance(minecraft);
 
-                return mapping.isPresent() && mapping.get().matches(keyCode, scanCode);
-            };
+        while (STOP_SONG_KEY.consumeClick())
+            stopCurrentSong(minecraft);
 
-            if (isBindingMatched.apply(Lang.Binding.OPEN_CONFIG))
-            {
-                gotoSettingsIfPossible(minecraft);
-                return EventResult.pass();
-            }
-
-            if (isBindingMatched.apply(Lang.Binding.STOP_SONG))
-            {
-                stopCurrentSong(minecraft);
-                return EventResult.pass();
-            }
-
-            if (isBindingMatched.apply(Lang.Binding.NEXT_SONG))
-            {
-                playNewSong(minecraft);
-                return EventResult.pass();
-            }
-
-            return EventResult.pass();
-        });
-
-        ClientTickEvent.CLIENT_POST.register(minecraft -> {
-            while (CONFIG_KEY.consumeClick())
-                gotoSettingsIfPossible(minecraft);
-
-            while (FOG_KEY.consumeClick())
-                cycleRenderDistance(minecraft);
-
-            while (STOP_SONG_KEY.consumeClick())
-                stopCurrentSong(minecraft);
-
-            while (NEXT_SONG_KEY.consumeClick())
-                playNewSong(minecraft);
-        });
+        while (NEXT_SONG_KEY.consumeClick())
+            playNewSong(minecraft);
     }
 
     /**
@@ -123,10 +81,10 @@ public abstract class ClientKeyMapping
      */
     private static void gotoSettingsIfPossible(Minecraft minecraft)
     {
-        if (minecraft.screen != null && ClassUtil.isNotInstanceOf(minecraft.screen, TitleScreen.class))
+        if (minecraft.gui.screen() != null && ClassUtil.isNotInstanceOf(minecraft.gui.screen(), TitleScreen.class))
             return;
 
-        minecraft.setScreen(new HomeScreen(minecraft.screen, true));
+        minecraft.gui.setScreen(new HomeScreen(minecraft.gui.screen(), true));
     }
 
     /**
@@ -148,7 +106,6 @@ public abstract class ClientKeyMapping
             else if (distance >= 2)
                 minecraft.options.renderDistance().set(16);
 
-            minecraft.levelRenderer.needsUpdate();
             minecraft.options.save();
         }
     }

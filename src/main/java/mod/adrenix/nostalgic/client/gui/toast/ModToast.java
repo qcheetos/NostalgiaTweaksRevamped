@@ -3,7 +3,6 @@ package mod.adrenix.nostalgic.client.gui.toast;
 import com.mojang.math.Axis;
 import mod.adrenix.nostalgic.NostalgicTweaks;
 import mod.adrenix.nostalgic.client.gui.GearSpinner;
-import mod.adrenix.nostalgic.network.ModConnection;
 import mod.adrenix.nostalgic.tweak.config.ModTweak;
 import mod.adrenix.nostalgic.util.client.gui.DrawText;
 import mod.adrenix.nostalgic.util.client.gui.GuiUtil;
@@ -111,7 +110,7 @@ public class ModToast implements Toast
             case CLIENTBOUND_TWEAK -> Lang.Toast.CLIENTBOUND_TWEAK_TITLE.get();
         };
 
-        Component message = getMessage(NostalgicTweaks.getConnection().orElseGet(ModConnection::disconnected));
+        Component message = getMessage();
 
         this.lines = GuiUtil.font().split(message, 182);
         this.width = 24 + this.lines.stream().mapToInt(GuiUtil.font()::width).max().orElse(182);
@@ -128,14 +127,13 @@ public class ModToast implements Toast
     /**
      * Get a toast message using the current server connection.
      *
-     * @param connection A {@link ModConnection} instance.
      * @return A {@link Component} message.
      */
-    private Component getMessage(ModConnection connection)
+    private Component getMessage()
     {
         String client = ChatFormatting.GOLD + NostalgicTweaks.getTinyVersion();
-        String server = ChatFormatting.GOLD + connection.getVersion();
-        String loader = ChatFormatting.LIGHT_PURPLE + connection.getLoader();
+        String server = ChatFormatting.GOLD + NostalgicTweaks.getTinyVersion();
+        String loader = ChatFormatting.LIGHT_PURPLE + "Client";
 
         return switch (this.id)
         {
