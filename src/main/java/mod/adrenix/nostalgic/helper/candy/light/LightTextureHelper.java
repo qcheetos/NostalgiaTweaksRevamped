@@ -17,7 +17,7 @@ import java.util.concurrent.TimeUnit;
 /**
  * This utility class is used only by the client.
  */
-public abstract class LightTextureHelper
+public abstract class LightmapHelper
 {
     /**
      * To prevent visual issues when joining a world for the first time, the lightmap cache needs populated before it is

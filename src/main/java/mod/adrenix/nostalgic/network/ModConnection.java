@@ -19,7 +19,7 @@ public class ModConnection
      * Defines the protocol identifier used by each mod loader's network configuration manager. Protocol checks are
      * always made if the mod is installed by the client.
      */
-    public static final ResourceLocation PROTOCOL_ID = LocateResource.mod("protocol");
+    public static final Identifier PROTOCOL_ID = LocateResource.mod("protocol");
 
     /**
      * @return The default {@link ModConnection} when there is no connection available.

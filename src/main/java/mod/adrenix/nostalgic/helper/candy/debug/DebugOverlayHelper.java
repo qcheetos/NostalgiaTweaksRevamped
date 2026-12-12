@@ -33,9 +33,9 @@ public abstract class DebugOverlayHelper
      * Render nostalgic debug text.
      *
      * @param overlay  The vanilla {@link DebugScreenOverlay} instance.
-     * @param graphics The {@link GuiGraphics} instance.
+     * @param graphics The {@link GuiGraphicsExtractor} instance.
      */
-    public static void renderDebugText(DebugScreenOverlay overlay, GuiGraphics graphics)
+    public static void renderDebugText(DebugScreenOverlay overlay, GuiGraphicsExtractor graphics)
     {
         new DebugInfoRenderer(overlay, graphics).render();
     }
@@ -45,9 +45,9 @@ public abstract class DebugOverlayHelper
      *
      * @param fpsChart The {@link FpsDebugChart} instance.
      * @param logger   The {@link LocalSampleLogger} instance.
-     * @param graphics The {@link GuiGraphics} instance.
+     * @param graphics The {@link GuiGraphicsExtractor} instance.
      */
-    public static void renderFpsChart(FpsDebugChart fpsChart, LocalSampleLogger logger, GuiGraphics graphics)
+    public static void renderFpsChart(FpsDebugChart fpsChart, LocalSampleLogger logger, GuiGraphicsExtractor graphics)
     {
         new DebugChartRenderer(fpsChart, logger, graphics).render();
     }

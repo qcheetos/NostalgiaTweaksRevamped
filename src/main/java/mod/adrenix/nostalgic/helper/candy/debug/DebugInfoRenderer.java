@@ -42,7 +42,7 @@ class DebugInfoRenderer
     final LevelRenderer levelRenderer;
     final ClientLevel level;
     final Minecraft minecraft;
-    final GuiGraphics graphics;
+    final GuiGraphicsExtractor graphics;
     final HitResult blockHit;
     final HitResult liquidHit;
     final Entity player;
@@ -57,7 +57,7 @@ class DebugInfoRenderer
 
     /* Constructor */
 
-    DebugInfoRenderer(DebugScreenOverlay overlay, GuiGraphics graphics)
+    DebugInfoRenderer(DebugScreenOverlay overlay, GuiGraphicsExtractor graphics)
     {
         this.graphics = graphics;
         this.minecraft = Minecraft.getInstance();

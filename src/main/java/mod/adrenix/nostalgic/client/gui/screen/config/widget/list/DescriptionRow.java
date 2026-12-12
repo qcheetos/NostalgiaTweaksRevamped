@@ -56,13 +56,13 @@ public class DescriptionRow extends ConfigRow<DescriptionRowMaker, DescriptionRo
      * Handler method for rendering a row tree extension if the container needs it.
      *
      * @param row         A {@link Row} instance.
-     * @param graphics    A {@link GuiGraphics} instance.
+     * @param graphics    A {@link GuiGraphicsExtractor} instance.
      * @param mouseX      The x-coordinate of the mouse cursor.
      * @param mouseY      The y-coordinate of the mouse cursor.
      * @param partialTick The normalized progress between two ticks [0.0F, 1.0F].
      */
     @Override
-    public void renderTree(DescriptionRow row, GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    public void renderTree(DescriptionRow row, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         if (this.container.isCategory() || !ModTweak.DISPLAY_CATEGORY_TREE.fromCache())
             return;

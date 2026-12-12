@@ -250,12 +250,12 @@ public class GroupRow extends ConfigRow<GroupRowMaker, GroupRow>
      * Handler method for rendering the box outline for a group row when it is tabbed.
      *
      * @param row         A {@link GroupRow} instance.
-     * @param graphics    A {@link GuiGraphics} instance.
+     * @param graphics    A {@link GuiGraphicsExtractor} instance.
      * @param mouseX      The x-coordinate of the mouse cursor.
      * @param mouseY      The y-coordinate of the mouse cursor.
      * @param partialTick The normalized progress between two ticks [0.0F, 1.0F].
      */
-    private void renderBox(GroupRow row, GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    private void renderBox(GroupRow row, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         if (row.isWidgetFocused())
             RenderUtil.outline(graphics, this.getX(), this.getY(), this.getWidth(), this.getHeight(), Color.FRENCH_SKY_BLUE);

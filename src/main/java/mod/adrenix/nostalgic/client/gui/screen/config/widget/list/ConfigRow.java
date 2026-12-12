@@ -56,12 +56,12 @@ public abstract class ConfigRow<Builder extends AbstractRowMaker<Builder, Row>, 
      * rendering the sideways "T" connection to the tree.
      *
      * @param row         A {@link Row} instance.
-     * @param graphics    A {@link GuiGraphics} instance.
+     * @param graphics    A {@link GuiGraphicsExtractor} instance.
      * @param mouseX      The x-coordinate of the mouse cursor.
      * @param mouseY      The y-coordinate of the mouse cursor.
      * @param partialTick The normalized progress between two ticks [0.0F, 1.0F].
      */
-    protected void renderTree(Row row, GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    protected void renderTree(Row row, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         if (this.parent == null || !ModTweak.DISPLAY_CATEGORY_TREE.fromCache())
             return;

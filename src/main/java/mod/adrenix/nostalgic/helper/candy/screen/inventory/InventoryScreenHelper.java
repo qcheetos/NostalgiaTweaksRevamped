@@ -155,13 +155,13 @@ public abstract class InventoryScreenHelper
     /**
      * Render the off-hand slot.
      *
-     * @param graphics The {@link GuiGraphics} instance.
+     * @param graphics The {@link GuiGraphicsExtractor} instance.
      * @param recipes  The inventory {@link RecipeBookComponent} instance.
      * @param offHand  The off-hand {@link Slot}.
      * @param leftPos  The left-position of the screen.
      * @param height   The height of the screen.
      */
-    public static void renderOffHandSlot(GuiGraphics graphics, RecipeBookComponent recipes, @Nullable Slot offHand, int leftPos, int height)
+    public static void renderOffHandSlot(GuiGraphicsExtractor graphics, RecipeBookComponent recipes, @Nullable Slot offHand, int leftPos, int height)
     {
         InventoryShield shield = CandyTweak.INVENTORY_SHIELD.get();
         boolean isModernOverride = CandyTweak.OLD_INVENTORY.get() && shield == InventoryShield.MODERN;

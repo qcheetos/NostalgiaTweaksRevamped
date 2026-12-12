@@ -1,6 +1,6 @@
 package mod.adrenix.nostalgic.client.gui.screen.home;
 
-import com.mojang.blaze3d.platform.GlStateManager;
+import com.mojang.renderpearl.backend.opengl.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import mod.adrenix.nostalgic.util.client.animate.Animate;
 import mod.adrenix.nostalgic.util.client.animate.Animation;
@@ -15,7 +15,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.CubeMap;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.client.renderer.PanoramaRenderer;
+import net.minecraft.client.renderer.Panorama;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.server.packs.resources.PreparableReloadListener;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -61,9 +61,9 @@ public enum Panorama implements PreparableReloadListener
     /**
      * Render the cycled panorama.
      *
-     * @param graphics A {@link GuiGraphics} instance.
+     * @param graphics A {@link GuiGraphicsExtractor} instance.
      */
-    public static void render(GuiGraphics graphics)
+    public static void render(GuiGraphicsExtractor graphics)
     {
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 
@@ -140,7 +140,7 @@ public enum Panorama implements PreparableReloadListener
 
     /* Fields */
 
-    private final PanoramaRenderer panorama;
+    private final Panorama panorama;
     private final CubeMap cubeMap;
 
     /* Constructor */
@@ -150,7 +150,7 @@ public enum Panorama implements PreparableReloadListener
         String branch = this.toString().toLowerCase(Locale.ROOT);
 
         this.cubeMap = new CubeMap(LocateResource.mod("textures/panorama/" + branch + "/panorama"));
-        this.panorama = new PanoramaRenderer(this.cubeMap);
+        this.panorama = new Panorama(this.cubeMap);
     }
 
     /* Methods */
@@ -170,7 +170,7 @@ public enum Panorama implements PreparableReloadListener
      * @param graphics    The current pose stack.
      * @param partialTick The normalized progress made between two ticks (0.0F-1.0F).
      */
-    private void draw(GuiGraphics graphics, float partialTick)
+    private void draw(GuiGraphicsExtractor graphics, float partialTick)
     {
         this.panorama.render(graphics, 0, 0, 1.0F, partialTick);
 

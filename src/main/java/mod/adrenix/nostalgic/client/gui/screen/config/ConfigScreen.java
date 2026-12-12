@@ -271,7 +271,7 @@ public class ConfigScreen extends EnhancedScreen<ConfigScreen, ConfigWidgets>
      * {@inheritDoc}
      */
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    public void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         this.renderBlurredBackground(partialTick);
 

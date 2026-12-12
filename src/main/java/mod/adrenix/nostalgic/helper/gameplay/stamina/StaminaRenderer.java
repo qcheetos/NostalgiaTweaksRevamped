@@ -43,10 +43,10 @@ public abstract class StaminaRenderer
     /**
      * Render the heads-up display stamina elements.
      *
-     * @param graphics    The {@link GuiGraphics} instance.
+     * @param graphics    The {@link GuiGraphicsExtractor} instance.
      * @param rightHeight The right side height offset of the heads-up display.
      */
-    public static void render(GuiGraphics graphics, int rightHeight)
+    public static void render(GuiGraphicsExtractor graphics, int rightHeight)
     {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
@@ -70,7 +70,7 @@ public abstract class StaminaRenderer
 
         for (int i = 0; i < 10; i++)
         {
-            ResourceLocation sprite = isExhausted ? ModSprite.STAMINA_RECHARGE : ModSprite.STAMINA_LEVEL;
+            Identifier sprite = isExhausted ? ModSprite.STAMINA_RECHARGE : ModSprite.STAMINA_LEVEL;
             int x = left - i * 8 - 9;
             int icon = i * 2 + 1;
 

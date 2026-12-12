@@ -144,9 +144,9 @@ class Tag
     /**
      * Render this tag to the screen.
      *
-     * @param graphics The current {@link GuiGraphics} instance.
+     * @param graphics The current {@link GuiGraphicsExtractor} instance.
      */
-    public void render(GuiGraphics graphics)
+    public void render(GuiGraphicsExtractor graphics)
     {
         int borderX = this.getX();
         int borderY = this.getY();

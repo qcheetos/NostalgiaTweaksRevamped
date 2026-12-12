@@ -551,12 +551,12 @@ public class GroupViewBackups extends ManageGroup
      * Handler for rendering header buttons.
      *
      * @param button      The {@link ButtonWidget} instance being rendered.
-     * @param graphics    The current {@link GuiGraphics}.
+     * @param graphics    The current {@link GuiGraphicsExtractor}.
      * @param mouseX      The x-coordinate of the mouse.
      * @param mouseY      The y-coordinate of the mouse.
      * @param partialTick The normalized progress made between two ticks [0.0F, 1.0F].
      */
-    private void renderHeader(ButtonWidget button, GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    private void renderHeader(ButtonWidget button, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         boolean isActive = false;
 

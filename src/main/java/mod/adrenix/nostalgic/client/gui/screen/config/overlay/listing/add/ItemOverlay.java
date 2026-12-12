@@ -427,7 +427,7 @@ public class ItemOverlay<V, L extends ItemListing<V, L>>
         /**
          * Renderer helper method for rendering the contents of this square using the {@link ButtonWidget}.
          */
-        private void render(ButtonWidget button, GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+        private void render(ButtonWidget button, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
         {
             Color color = this.isInList() ? Color.RED.fromAlpha(85) : Color.WHITE.fromAlpha(85);
 

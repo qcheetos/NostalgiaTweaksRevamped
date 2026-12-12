@@ -163,12 +163,12 @@ public enum ManageSection
      * Helper method for rendering buttons that change overlay widgets.
      *
      * @param button      The section {@link ButtonWidget} instance.
-     * @param graphics    The current {@link GuiGraphics}.
+     * @param graphics    The current {@link GuiGraphicsExtractor}.
      * @param mouseX      The mouse x-coordinate.
      * @param mouseY      The mouse y-coordinate.
      * @param partialTick The normalized progress made between two ticks [0.0F-1.0F].
      */
-    private void render(ButtonWidget button, GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    private void render(ButtonWidget button, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         if (button.isHoveredOrFocused() || button.isInactive())
         {

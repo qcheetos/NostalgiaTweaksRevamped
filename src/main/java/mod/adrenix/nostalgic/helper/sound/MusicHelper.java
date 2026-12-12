@@ -40,7 +40,7 @@ public abstract class MusicHelper
      */
     public static SoundInstance apply(SoundInstance sound)
     {
-        ResourceLocation soundLocation = sound.getLocation();
+        Identifier soundLocation = sound.getLocation();
 
         if (soundLocation.equals(SoundEvents.MUSIC_MENU.value().getLocation()))
         {
@@ -51,10 +51,10 @@ public abstract class MusicHelper
 
             return setAndGet(switch (musicType)
             {
-                case ALPHA -> ClientSound.MUSIC_ALPHA.get();
-                case BETA -> ClientSound.MUSIC_MENU_BETA.get();
-                case BLENDED -> ClientSound.MUSIC_MENU_BLENDED.get();
-                default -> ClientSound.BLANK.get();
+                case ALPHA -> ClientSound.MUSIC_ALPHA;
+                case BETA -> ClientSound.MUSIC_MENU_BETA;
+                case BLENDED -> ClientSound.MUSIC_MENU_BLENDED;
+                default -> ClientSound.BLANK;
             });
         }
 
@@ -67,32 +67,32 @@ public abstract class MusicHelper
 
             return setAndGet(switch (musicType)
             {
-                case ALPHA -> ClientSound.MUSIC_ALPHA.get();
-                case BETA -> ClientSound.MUSIC_CREATIVE_BETA.get();
-                case BLENDED -> ClientSound.MUSIC_CREATIVE_BLENDED.get();
-                default -> ClientSound.BLANK.get();
+                case ALPHA -> ClientSound.MUSIC_ALPHA;
+                case BETA -> ClientSound.MUSIC_CREATIVE_BETA;
+                case BLENDED -> ClientSound.MUSIC_CREATIVE_BLENDED;
+                default -> ClientSound.BLANK;
             });
         }
 
         if (SoundTweak.REPLACE_OVERWORLD_BIOME_MUSIC.get() && GameUtil.isInOverworld())
         {
             if (soundLocation.getPath().contains("music.overworld"))
-                return setAndGet(ClientSound.MUSIC_ALPHA.get());
+                return setAndGet(ClientSound.MUSIC_ALPHA);
 
             if (soundLocation.equals(SoundEvents.MUSIC_UNDER_WATER.value().getLocation()))
-                return setAndGet(ClientSound.MUSIC_ALPHA.get());
+                return setAndGet(ClientSound.MUSIC_ALPHA);
         }
 
         if (SoundTweak.REPLACE_NETHER_BIOME_MUSIC.get() && GameUtil.isInNether())
         {
             if (soundLocation.getPath().contains("music.nether"))
-                return setAndGet(ClientSound.MUSIC_ALPHA.get());
+                return setAndGet(ClientSound.MUSIC_ALPHA);
         }
 
         if (SoundTweak.REPLACE_GAMEPLAY_MUSIC.get())
         {
             if (soundLocation.equals(SoundEvents.MUSIC_GAME.value().getLocation()))
-                return setAndGet(ClientSound.MUSIC_ALPHA.get());
+                return setAndGet(ClientSound.MUSIC_ALPHA);
         }
 
         return sound;

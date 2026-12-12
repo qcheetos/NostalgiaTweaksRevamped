@@ -247,12 +247,12 @@ public class StatusOverlay
      * Handler for rendering header buttons.
      *
      * @param button      The {@link ButtonWidget} instance being rendered.
-     * @param graphics    The {@link GuiGraphics} instance.
+     * @param graphics    The {@link GuiGraphicsExtractor} instance.
      * @param mouseX      The x-coordinate of the mouse.
      * @param mouseY      The y-coordinate of the mouse.
      * @param partialTick The normalized progress between two ticks [0.0F, 1.0F].
      */
-    private void renderHeader(ButtonWidget button, GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    private void renderHeader(ButtonWidget button, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         boolean isActive = false;
 

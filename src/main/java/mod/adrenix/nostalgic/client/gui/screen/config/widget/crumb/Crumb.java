@@ -192,12 +192,12 @@ class Crumb
     /**
      * Render this crumb to the screen.
      *
-     * @param graphics    The current {@link GuiGraphics} instance.
+     * @param graphics    The current {@link GuiGraphicsExtractor} instance.
      * @param mouseX      The current x-coordinate of the mouse.
      * @param mouseY      The current y-coordinate of the mouse.
      * @param partialTick The normalized progress made between two ticks [0.0F, 1.0F].
      */
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    public void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         MutableComponent title = Component.literal(this.container.toString());
 

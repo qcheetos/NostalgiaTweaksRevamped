@@ -41,7 +41,7 @@ public interface ModPacket extends CustomPacketPayload
      * Get an identifier for a {@link ModPacket} based on its simple class name.
      *
      * @param classType The {@link ModPacket} class type.
-     * @return A {@link ResourceLocation} instance to use to identify the packet.
+     * @return A {@link Identifier} instance to use to identify the packet.
      */
     static <T extends ModPacket> CustomPacketPayload.Type<T> createType(Class<? extends ModPacket> classType)
     {

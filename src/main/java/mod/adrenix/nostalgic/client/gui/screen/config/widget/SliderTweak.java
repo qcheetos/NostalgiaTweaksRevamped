@@ -103,12 +103,12 @@ public class SliderTweak
      * Custom effects rendering for sliders that need it, such as the heart slider.
      *
      * @param slider      The {@link SliderWidget} instance.
-     * @param graphics    The {@link GuiGraphics} instance.
+     * @param graphics    The {@link GuiGraphicsExtractor} instance.
      * @param mouseX      The x-coordinate of the mouse.
      * @param mouseY      The y-coordinate of the mouse.
      * @param partialTick The normalized progress made between two ticks [0.0F, 1.0F].
      */
-    private void effectsRenderer(SliderWidget slider, GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    private void effectsRenderer(SliderWidget slider, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         if (this.slider.getType() != SliderType.HEARTS)
             return;

@@ -97,7 +97,7 @@ public abstract class ParticleHelper
         if (getPlayerParticle(particle, type, x, y, z) == null)
             return null;
 
-        ResourceLocation key = BuiltInRegistries.PARTICLE_TYPE.getKey(type);
+        Identifier key = BuiltInRegistries.PARTICLE_TYPE.getKey(type);
 
         if (key != null && CandyTweak.DISABLED_PARTICLES.get().contains(key.toString()))
             return null;

@@ -19,7 +19,7 @@
 //import net.minecraft.client.Minecraft;
 //import net.minecraft.client.renderer.GameRenderer;
 //import net.minecraft.client.renderer.ItemBlockRenderTypes;
-//import net.minecraft.client.renderer.LightTexture;
+//import net.minecraft.client.renderer.Lightmap;
 //import net.minecraft.client.renderer.RenderType;
 //import net.minecraft.client.renderer.block.model.BakedQuad;
 //import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -189,7 +189,7 @@
 //                b = Mth.clamp(blue, 0.0F, 1.0F);
 //            }
 //
-//            consumer.putBulkData(pose, quad, r, g, b, 1.0F, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+//            consumer.putBulkData(pose, quad, r, g, b, 1.0F, Lightmap.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
 //        }
 //    }
 //

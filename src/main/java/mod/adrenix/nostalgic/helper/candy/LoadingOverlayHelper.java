@@ -22,16 +22,16 @@ public abstract class LoadingOverlayHelper
     /**
      * Render a modded game loading overlay.
      *
-     * @param graphics       The {@link GuiGraphics} instance.
-     * @param modernLocation The modern overlay logo {@link ResourceLocation} instance.
+     * @param graphics       The {@link GuiGraphicsExtractor} instance.
+     * @param modernLocation The modern overlay logo {@link Identifier} instance.
      */
-    public static void render(GuiGraphics graphics, ResourceLocation modernLocation)
+    public static void render(GuiGraphicsExtractor graphics, Identifier modernLocation)
     {
         int width = Minecraft.getInstance().getWindow().getGuiScaledWidth();
         int height = Minecraft.getInstance().getWindow().getGuiScaledHeight();
         boolean isDarkMode = Minecraft.getInstance().options.darkMojangStudiosBackground().get();
 
-        ResourceLocation background = switch (CandyTweak.OLD_LOADING_OVERLAY.get())
+        Identifier background = switch (CandyTweak.OLD_LOADING_OVERLAY.get())
         {
             case ALPHA -> TextureLocation.MOJANG_ALPHA;
             case BETA -> TextureLocation.MOJANG_BETA;
@@ -94,7 +94,7 @@ public abstract class LoadingOverlayHelper
     public static int getOutlineProgressBarColor()
     {
         if (Platform.isDevelopmentEnvironment())
-            return FastColor.ARGB32.color(255, 255, 255, 255);
+            return ARGB.color(255, 255, 255, 255);
 
         if (CandyTweak.CUSTOM_LOADING_PROGRESS_BAR.get())
             return HexUtil.parseInt(CandyTweak.PROGRESS_BAR_OUTLINE_COLOR.get());
@@ -105,18 +105,18 @@ public abstract class LoadingOverlayHelper
         {
             return switch (overlay)
             {
-                case BETA, RELEASE_ORANGE -> FastColor.ARGB32.color(255, 221, 79, 59);
-                case RELEASE_BLACK -> FastColor.ARGB32.color(255, 221, 31, 42);
-                case ALPHA, MODERN -> FastColor.ARGB32.color(255, 255, 255, 255);
+                case BETA, RELEASE_ORANGE -> ARGB.color(255, 221, 79, 59);
+                case RELEASE_BLACK -> ARGB.color(255, 221, 31, 42);
+                case ALPHA, MODERN -> ARGB.color(255, 255, 255, 255);
             };
         }
 
         return switch (overlay)
         {
-            case BETA, RELEASE_ORANGE -> FastColor.ARGB32.color(255, 221, 79, 59);
-            case RELEASE_BLACK -> FastColor.ARGB32.color(255, 4, 7, 7);
-            case ALPHA -> FastColor.ARGB32.color(255, 142, 132, 255);
-            case MODERN -> FastColor.ARGB32.color(255, 255, 255, 255);
+            case BETA, RELEASE_ORANGE -> ARGB.color(255, 221, 79, 59);
+            case RELEASE_BLACK -> ARGB.color(255, 4, 7, 7);
+            case ALPHA -> ARGB.color(255, 142, 132, 255);
+            case MODERN -> ARGB.color(255, 255, 255, 255);
         };
     }
 
@@ -126,16 +126,16 @@ public abstract class LoadingOverlayHelper
     public static int getInsideProgressBarColor()
     {
         if (Platform.isDevelopmentEnvironment())
-            return FastColor.ARGB32.color(255, 0, 255, 0);
+            return ARGB.color(255, 0, 255, 0);
 
         if (CandyTweak.CUSTOM_LOADING_PROGRESS_BAR.get())
             return HexUtil.parseInt(CandyTweak.PROGRESS_BAR_INSIDE_COLOR.get());
 
         return switch (CandyTweak.OLD_LOADING_OVERLAY.get())
         {
-            case ALPHA, MODERN -> FastColor.ARGB32.color(255, 255, 255, 255);
-            case BETA, RELEASE_ORANGE -> FastColor.ARGB32.color(255, 246, 136, 62);
-            case RELEASE_BLACK -> FastColor.ARGB32.color(255, 221, 31, 42);
+            case ALPHA, MODERN -> ARGB.color(255, 255, 255, 255);
+            case BETA, RELEASE_ORANGE -> ARGB.color(255, 246, 136, 62);
+            case RELEASE_BLACK -> ARGB.color(255, 221, 31, 42);
         };
     }
 }

@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 public interface AbstractWidgetAccess
 {
     @Invoker("renderScrollingString")
-    static void nt$renderScrollingString(GuiGraphics graphics, Font font, Component text, int minX, int minY, int maxX, int maxY, int color)
+    static void nt$renderScrollingString(GuiGraphicsExtractor graphics, Font font, Component text, int minX, int minY, int maxX, int maxY, int color)
     {
         throw new AssertionError();
     }

@@ -18,7 +18,7 @@ import net.minecraft.util.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.toasts.Toast;
-import net.minecraft.client.gui.components.toasts.ToastComponent;
+import net.minecraft.client.gui.components.toasts.ToastManager;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.network.chat.Component;
@@ -241,13 +241,13 @@ public class ModToast implements Toast
     /**
      * Render the toast.
      *
-     * @param graphics             A {@link GuiGraphics} reference.
-     * @param toast                A {@link ToastComponent} instance.
+     * @param graphics             A {@link GuiGraphicsExtractor} reference.
+     * @param toast                A {@link ToastManager} instance.
      * @param timeSinceLastVisible The time in milliseconds.
      * @return A visibility enumeration instance that indicates whether the toast is visible or not.
      */
     @Override
-    public Visibility render(GuiGraphics graphics, ToastComponent toast, long timeSinceLastVisible)
+    public Visibility render(GuiGraphicsExtractor graphics, ToastManager toast, long timeSinceLastVisible)
     {
         String splash = "N.T";
         float scale = 1.8F - Mth.abs(Mth.sin((float) (Util.getMillis() % 1000L) / 1000.0F * ((float) Math.PI * 2)) * 0.1F);

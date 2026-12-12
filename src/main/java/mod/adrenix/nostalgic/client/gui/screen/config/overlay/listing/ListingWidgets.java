@@ -300,13 +300,13 @@ public class ListingWidgets<V, L extends Listing<V, L>>
      * Render a highlight outline around a row based on current list context.
      *
      * @param row         The {@link AbstractRow} instance.
-     * @param graphics    The {@link GuiGraphics} instance.
+     * @param graphics    The {@link GuiGraphicsExtractor} instance.
      * @param mouseX      The x-coordinate of the mouse cursor.
      * @param mouseY      The y-coordinate of the mouse cursor.
      * @param partialTick The normalized progress between two ticks [0.0F, 1.0F].
      */
     @PublicAPI
-    public void renderOutline(AbstractRow<?, ?> row, GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    public void renderOutline(AbstractRow<?, ?> row, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         Color color = row.getHighlightColor();
 

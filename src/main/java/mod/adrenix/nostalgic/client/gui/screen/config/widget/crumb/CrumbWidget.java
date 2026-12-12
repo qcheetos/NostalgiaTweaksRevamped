@@ -143,7 +143,7 @@ public class CrumbWidget extends DynamicWidget<CrumbBuilder, CrumbWidget>
      * {@inheritDoc}
      */
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    public void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         super.render(graphics, mouseX, mouseY, partialTick);
 

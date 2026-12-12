@@ -143,9 +143,9 @@ public abstract class HudHelper
     /**
      * Begin managing the heads-up display.
      *
-     * @param graphics The {@link GuiGraphics} instance.
+     * @param graphics The {@link GuiGraphicsExtractor} instance.
      */
-    public static void begin(GuiGraphics graphics)
+    public static void begin(GuiGraphicsExtractor graphics)
     {
         if (HUD_MANAGED.ifDisabledThenEnable())
             graphics.pose().pushPose();
@@ -154,9 +154,9 @@ public abstract class HudHelper
     /**
      * End managing the heads-up display.
      *
-     * @param graphics The {@link GuiGraphics} instance.
+     * @param graphics The {@link GuiGraphicsExtractor} instance.
      */
-    public static void end(GuiGraphics graphics)
+    public static void end(GuiGraphicsExtractor graphics)
     {
         if (HUD_MANAGED.ifEnabledThenDisable())
         {
@@ -171,9 +171,9 @@ public abstract class HudHelper
     /**
      * Pop previous pose changes.
      *
-     * @param graphics The {@link GuiGraphics} instance.
+     * @param graphics The {@link GuiGraphicsExtractor} instance.
      */
-    public static void pop(GuiGraphics graphics)
+    public static void pop(GuiGraphicsExtractor graphics)
     {
         if (HUD_MANAGED.get() && PUSHED_ELEMENTS.stream().anyMatch(FlagHolder::ifEnabledThenDisable))
             graphics.pose().popPose();
@@ -182,10 +182,10 @@ public abstract class HudHelper
     /**
      * Apply pose changes based on the given arguments.
      *
-     * @param graphics The {@link GuiGraphics} instance.
+     * @param graphics The {@link GuiGraphicsExtractor} instance.
      * @param overlay  The {@link HudElement} to apply.
      */
-    public static void apply(GuiGraphics graphics, HudElement overlay)
+    public static void apply(GuiGraphicsExtractor graphics, HudElement overlay)
     {
         if (!HUD_MANAGED.get())
             return;
@@ -252,11 +252,11 @@ public abstract class HudHelper
     /**
      * Flips the half armor's u-texture coordinate so the icon goes from right to left.
      *
-     * @param graphics The {@link GuiGraphics} instance.
+     * @param graphics The {@link GuiGraphicsExtractor} instance.
      * @param x        The x-coordinate to render at on the screen.
      * @param y        The y-coordinate to render at on the screen.
      */
-    private static void renderInverseHalfArmor(GuiGraphics graphics, int x, int y)
+    private static void renderInverseHalfArmor(GuiGraphicsExtractor graphics, int x, int y)
     {
         TextureAtlasSprite sprite = Minecraft.getInstance().getGuiSprites().getSprite(GuiAccess.NT$ARMOR_HALF_SPRITE());
 
@@ -278,10 +278,10 @@ public abstract class HudHelper
     /**
      * Renders old armor on the right side of the heads-up display.
      *
-     * @param graphics     The {@link GuiGraphics} instance.
+     * @param graphics     The {@link GuiGraphicsExtractor} instance.
      * @param offsetHeight The offset height that will be subtracted from the bottom of the scaled window height.
      */
-    public static void renderArmor(GuiGraphics graphics, int offsetHeight)
+    public static void renderArmor(GuiGraphicsExtractor graphics, int offsetHeight)
     {
         int armor = NullableResult.getOrElse(getPlayer(), 0, Player::getArmorValue);
         int top = GuiUtil.getGuiHeight() - offsetHeight;
@@ -307,10 +307,10 @@ public abstract class HudHelper
     /**
      * Renders old air bubbles on the left side of the heads-up display above the hearts.
      *
-     * @param graphics     The {@link GuiGraphics} instance.
+     * @param graphics     The {@link GuiGraphicsExtractor} instance.
      * @param offsetHeight The offset height that will be subtracted from the bottom of the scaled window height.
      */
-    public static void renderAir(GuiGraphics graphics, int offsetHeight)
+    public static void renderAir(GuiGraphicsExtractor graphics, int offsetHeight)
     {
         int air = NullableResult.getOrElse(getPlayer(), 0, Player::getAirSupply);
         int top = GuiUtil.getGuiHeight() - offsetHeight;

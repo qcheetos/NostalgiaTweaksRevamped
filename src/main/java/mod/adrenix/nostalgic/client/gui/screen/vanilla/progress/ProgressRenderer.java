@@ -15,11 +15,11 @@ public abstract class ProgressRenderer
     /**
      * Draws the header text to the top of the progress screen.
      *
-     * @param graphics The {@link GuiGraphics} instance.
+     * @param graphics The {@link GuiGraphicsExtractor} instance.
      * @param header   The {@link Component} header to draw.
      * @param width    The width of the current {@link Screen}.
      */
-    public static void drawHeaderText(GuiGraphics graphics, Component header, int width)
+    public static void drawHeaderText(GuiGraphicsExtractor graphics, Component header, int width)
     {
         graphics.drawCenteredString(GuiUtil.font(), header, width / 2, GuiUtil.getGuiHeight() / 2 - 4 - 16, 16777215);
     }
@@ -27,11 +27,11 @@ public abstract class ProgressRenderer
     /**
      * Draws the stage text below the title of the progress screen.
      *
-     * @param graphics The {@link GuiGraphics} instance.
+     * @param graphics The {@link GuiGraphicsExtractor} instance.
      * @param stage    The {@link Component} stage to draw.
      * @param width    The width of the current {@link Screen}.
      */
-    public static void drawStageText(GuiGraphics graphics, Component stage, int width)
+    public static void drawStageText(GuiGraphicsExtractor graphics, Component stage, int width)
     {
         graphics.drawCenteredString(GuiUtil.font(), stage, width / 2, GuiUtil.getGuiHeight() / 2 - 4 + 8, 16777215);
     }

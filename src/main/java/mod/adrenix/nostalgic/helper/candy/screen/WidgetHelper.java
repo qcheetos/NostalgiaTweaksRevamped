@@ -51,12 +51,12 @@ public abstract class WidgetHelper
      * Render the old style tabs for the world creation screen.
      *
      * @param widget     The {@link AbstractWidget} tab button instance.
-     * @param graphics   The {@link GuiGraphics} instance.
+     * @param graphics   The {@link GuiGraphicsExtractor} instance.
      * @param isSelected Whether the tab button is selected.
      */
-    public static void renderOldStyleTabs(AbstractWidget widget, GuiGraphics graphics, boolean isSelected)
+    public static void renderOldStyleTabs(AbstractWidget widget, GuiGraphicsExtractor graphics, boolean isSelected)
     {
-        ResourceLocation sprite = WidgetBackground.BUTTON.get(widget.isActive(), widget.isHoveredOrFocused() || isSelected);
+        Identifier sprite = WidgetBackground.BUTTON.get(widget.isActive(), widget.isHoveredOrFocused() || isSelected);
         int color = isSelected ? Color.LEMON_YELLOW.get() : getTextColor(widget, 1.0F);
 
         widget.setY(1);

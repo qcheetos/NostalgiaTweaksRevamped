@@ -16,13 +16,13 @@ class DebugChartRenderer
     final int width;
     final int height;
     final LocalSampleLogger logger;
-    final GuiGraphics graphics;
+    final GuiGraphicsExtractor graphics;
     final Function<Double, Integer> getSampleHeight;
     final Function<Long, Integer> getSampleColor;
 
     /* Constructor */
 
-    DebugChartRenderer(FpsDebugChart fpsChart, LocalSampleLogger logger, GuiGraphics graphics)
+    DebugChartRenderer(FpsDebugChart fpsChart, LocalSampleLogger logger, GuiGraphicsExtractor graphics)
     {
         this.width = Math.min(fpsChart.getWidth(graphics.guiWidth() / 2), LocalSampleLogger.CAPACITY);
         this.height = 76;

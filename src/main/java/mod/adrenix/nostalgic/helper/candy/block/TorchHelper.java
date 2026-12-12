@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import mod.adrenix.nostalgic.tweak.config.CandyTweak;
 import mod.adrenix.nostalgic.util.common.world.BlockUtil;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.Lightmap;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.BakedModel;
@@ -214,7 +214,7 @@ public abstract class TorchHelper
     {
         int blockLight = blockAndTintGetter.getBrightness(LightLayer.BLOCK, blockPos);
         int skyLight = blockAndTintGetter.getBrightness(LightLayer.SKY, blockPos);
-        int brightness = isBright(blockState) ? LightTexture.FULL_BRIGHT : LightTexture.pack(blockLight, skyLight);
+        int brightness = isBright(blockState) ? Lightmap.FULL_BRIGHT : Lightmap.pack(blockLight, skyLight);
 
         if (!isSheared(blockState))
         {

@@ -219,12 +219,12 @@ public class TabButton extends AbstractButton<TabBuilder, TabButton>
      * Renderer for a tab button.
      *
      * @param button      A {@link TabButton} instance.
-     * @param graphics    A {@link GuiGraphics} instance.
+     * @param graphics    A {@link GuiGraphicsExtractor} instance.
      * @param mouseX      The x-coordinate of the mouse.
      * @param mouseY      The y-coordinate of the mouse.
      * @param partialTick The normalized progress between two ticks [0.0F, 1.0F].
      */
-    public void renderer(TabButton button, GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    public void renderer(TabButton button, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         boolean isSelected = this.isSelected();
         boolean isHoverOrFocused = this.isHoveredOrFocused();
@@ -286,13 +286,13 @@ public class TabButton extends AbstractButton<TabBuilder, TabButton>
      * Renderer for arrow tab button controllers.
      *
      * @param button      A {@link ButtonWidget} instance.
-     * @param graphics    A {@link GuiGraphics} instance.
+     * @param graphics    A {@link GuiGraphicsExtractor} instance.
      * @param mouseX      The x-coordinate of the mouse.
      * @param mouseY      The y-coordinate of the mouse.
      * @param partialTick The normalized progress between two ticks [0.0F, 1.0F].
      */
     @PublicAPI
-    public static void arrowRenderer(ButtonWidget button, GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    public static void arrowRenderer(ButtonWidget button, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         boolean isHoveredOrFocused = button.isHoveredOrFocused();
 

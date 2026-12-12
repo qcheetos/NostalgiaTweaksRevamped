@@ -9,31 +9,31 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface GuiAccess
 {
     @Accessor("ARMOR_FULL_SPRITE")
-    static ResourceLocation NT$ARMOR_FULL_SPRITE()
+    static Identifier NT$ARMOR_FULL_SPRITE()
     {
         throw new AssertionError();
     }
 
     @Accessor("ARMOR_HALF_SPRITE")
-    static ResourceLocation NT$ARMOR_HALF_SPRITE()
+    static Identifier NT$ARMOR_HALF_SPRITE()
     {
         throw new AssertionError();
     }
 
     @Accessor("ARMOR_EMPTY_SPRITE")
-    static ResourceLocation NT$ARMOR_EMPTY_SPRITE()
+    static Identifier NT$ARMOR_EMPTY_SPRITE()
     {
         throw new AssertionError();
     }
 
     @Accessor("AIR_SPRITE")
-    static ResourceLocation NT$AIR_SPRITE()
+    static Identifier NT$AIR_SPRITE()
     {
         throw new AssertionError();
     }
 
     @Accessor("AIR_BURSTING_SPRITE")
-    static ResourceLocation NT$AIR_BURSTING_SPRITE()
+    static Identifier NT$AIR_BURSTING_SPRITE()
     {
         throw new AssertionError();
     }

@@ -39,10 +39,10 @@ public abstract class ArmorHelper
      * @param entity        The {@link LivingEntity} to check.
      * @param armorConsumer The standard armor {@link VertexConsumer}.
      * @param bufferSource  The {@link MultiBufferSource} to use.
-     * @param armorLocation The armor's {@link ResourceLocation}.
+     * @param armorLocation The armor's {@link Identifier}.
      * @return A {@link VertexConsumer} to use for damaged armor.
      */
-    public static VertexConsumer getDamagedConsumer(@Nullable LivingEntity entity, VertexConsumer armorConsumer, MultiBufferSource bufferSource, ResourceLocation armorLocation)
+    public static VertexConsumer getDamagedConsumer(@Nullable LivingEntity entity, VertexConsumer armorConsumer, MultiBufferSource bufferSource, Identifier armorLocation)
     {
         if (useOldTint(entity))
             return bufferSource.getBuffer(RenderType.entityCutoutNoCullZOffset(armorLocation));

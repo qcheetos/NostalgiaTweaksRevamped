@@ -1,6 +1,6 @@
 package mod.adrenix.nostalgic.client.gui.screen.vanilla.title;
 
-import com.mojang.blaze3d.platform.GlStateManager;
+import com.mojang.renderpearl.backend.opengl.GlStateManager;
 import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
@@ -12,7 +12,7 @@ import mod.adrenix.nostalgic.util.common.asset.TextureLocation;
 import mod.adrenix.nostalgic.util.common.data.NullableAction;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.Lightmap;
 import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -219,7 +219,7 @@ class NostalgicLogoRenderer
             };
 
             for (BakedQuad quad : blockModel.getQuads(null, direction, RandomSource.create()))
-                vertexConsumer.putBulkData(poseStack.last(), quad, brightness, brightness, brightness, alpha, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                vertexConsumer.putBulkData(poseStack.last(), quad, brightness, brightness, brightness, alpha, Lightmap.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
         }
     }
 

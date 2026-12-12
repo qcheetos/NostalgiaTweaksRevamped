@@ -97,12 +97,12 @@ public class TweakRow extends ConfigRow<TweakRowMaker, TweakRow>
      * Handler method for rendering the box outline for a tweak row.
      *
      * @param row         A {@link TweakRow} instance.
-     * @param graphics    A {@link GuiGraphics} instance.
+     * @param graphics    A {@link GuiGraphicsExtractor} instance.
      * @param mouseX      The x-coordinate of the mouse cursor.
      * @param mouseY      The y-coordinate of the mouse cursor.
      * @param partialTick The normalized progress between two ticks [0.0F, 1.0F].
      */
-    private void renderBox(TweakRow row, GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    private void renderBox(TweakRow row, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         Color color = this.getColor();
         boolean isFocused = row.isWidgetFocused();

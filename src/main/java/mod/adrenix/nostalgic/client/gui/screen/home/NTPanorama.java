@@ -13,7 +13,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 
-//import net.minecraft.client.renderer.PanoramaRenderer;
+//import net.minecraft.client.renderer.Panorama;
 
 public enum NTPanorama implements PreparableReloadListener {
     ALPHA,
@@ -29,14 +29,14 @@ public enum NTPanorama implements PreparableReloadListener {
     private static final SimpleTimer SWITCH_TIMER = SimpleTimer.create(15L, TimeUnit.SECONDS).immediate().build();
     private static final FlagHolder PAUSE_TIMER = FlagHolder.off();
     private static final CycleIndex CYCLE_INDEX = new CycleIndex(NTPanorama.values(), true);
-//    private final PanoramaRenderer panorama;
+//    private final Panorama panorama;
 //    private final CubeMap cubeMap;
 
     NTPanorama() {
         String branch = this.toString().toLowerCase(Locale.ROOT);
 //
 //        this.cubeMap = new CubeMap(LocateResource.mod("textures/panorama/" + branch + "/panorama"));
-//        this.panorama = new PanoramaRenderer(this.cubeMap);
+//        this.panorama = new Panorama(this.cubeMap);
     }
 
     /**

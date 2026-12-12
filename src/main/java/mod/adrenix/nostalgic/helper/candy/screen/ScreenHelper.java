@@ -20,10 +20,10 @@ public abstract class ScreenHelper
     /**
      * Check if the current screen should use a dirt background.
      *
-     * @param backgroundLocation The menu {@link ResourceLocation} background.
+     * @param backgroundLocation The menu {@link Identifier} background.
      * @return Whether the current screen should render a dirt background.
      */
-    public static boolean hasDirtBackground(ResourceLocation backgroundLocation)
+    public static boolean hasDirtBackground(Identifier backgroundLocation)
     {
         if (!CandyTweak.OLD_DIRT_SCREEN_BACKGROUND.get())
             return false;
@@ -38,12 +38,12 @@ public abstract class ScreenHelper
     /**
      * Render a colored background on a screen.
      *
-     * @param graphics The {@link GuiGraphics} instance.
+     * @param graphics The {@link GuiGraphicsExtractor} instance.
      * @param width    The width of the background.
      * @param height   The height of the background.
      * @return Yields {@code true} if nothing was rendered, {@code false} otherwise.
      */
-    public static boolean renderColoredBackground(GuiGraphics graphics, int width, int height)
+    public static boolean renderColoredBackground(GuiGraphicsExtractor graphics, int width, int height)
     {
         if (Minecraft.getInstance().level == null || GuiUtil.getScreenAs(ProgressScreen.class).isPresent())
             return true;

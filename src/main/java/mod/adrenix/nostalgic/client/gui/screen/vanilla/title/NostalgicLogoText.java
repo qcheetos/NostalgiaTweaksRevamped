@@ -20,7 +20,7 @@ public class NostalgicLogoText extends SimplePreparableReloadListener<List<Strin
     /* Fields */
 
     public static final FlagHolder LOGO_CHANGED = FlagHolder.off();
-    private static final ResourceLocation LOGO_LOCATION = ModAsset.get("texts/logo.txt");
+    private static final Identifier LOGO_LOCATION = ModAsset.get("texts/logo.txt");
     private static final NostalgicLogoText SINGLETON = new NostalgicLogoText();
     private final List<String> lines = new ArrayList<>();
 
