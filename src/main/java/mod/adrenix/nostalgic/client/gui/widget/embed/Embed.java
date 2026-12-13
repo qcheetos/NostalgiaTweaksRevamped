@@ -1,5 +1,7 @@
 package mod.adrenix.nostalgic.client.gui.widget.embed;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 import mod.adrenix.nostalgic.client.gui.tooltip.TooltipManager;
 import mod.adrenix.nostalgic.client.gui.widget.blank.BlankWidget;
 import mod.adrenix.nostalgic.client.gui.widget.dynamic.*;
@@ -867,7 +869,7 @@ public class Embed extends DynamicWidget<EmbedBuilder, Embed>
      */
     @PublicAPI
     public boolean isWidgetClicked(MouseButtonEvent event) {
-        if (this.isInvisible() || event.button() != 0)
+        if (this.isInvisible() || event.button() != InputConstants.MOUSE_BUTTON_LEFT)
             return false;
 
         boolean isMouseOverScrollbar = this.widgets.scrollbars.stream()
@@ -892,7 +894,7 @@ public class Embed extends DynamicWidget<EmbedBuilder, Embed>
         if (this.isInvisible())
             return false;
 
-        return event.button() == 0 && MathUtil.isWithinBox(event.x(), event.y(), this.x, this.y, this.width, this.height);
+        return event.button() == InputConstants.MOUSE_BUTTON_LEFT && MathUtil.isWithinBox(event.x(), event.y(), this.x, this.y, this.width, this.height);
     }
 
     /**

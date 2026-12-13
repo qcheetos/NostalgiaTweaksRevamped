@@ -1,5 +1,7 @@
 package mod.adrenix.nostalgic.client.gui.widget.dynamic;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 import com.mojang.blaze3d.platform.cursor.CursorType;
 import mod.adrenix.nostalgic.NostalgicTweaks;
 import mod.adrenix.nostalgic.client.gui.MouseManager;
@@ -398,7 +400,7 @@ public abstract class DynamicWidget<Builder extends DynamicBuilder<Builder, Widg
      * @return Whether the mouse click context is valid for this widget.
      */
     protected boolean isValidClick(MouseButtonEvent event) {
-        return event.button() == 0 && this.isValidPoint(event.x(), event.y());
+        return event.button() == InputConstants.MOUSE_BUTTON_LEFT && this.isValidPoint(event.x(), event.y());
     }
 
     /**

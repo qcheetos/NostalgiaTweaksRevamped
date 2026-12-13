@@ -211,12 +211,12 @@ public abstract class AbstractSlider<Builder extends AbstractSliderMaker<Builder
      */
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        boolean isValidButton = event.button() == 0 || event.button() == 2;
+        boolean isValidButton = event.button() == InputConstants.MOUSE_BUTTON_LEFT || event.button() == InputConstants.MOUSE_BUTTON_MIDDLE;
 
         if (this.isValidPoint(event.x(), event.y()) && isValidButton) {
             this.setFocused();
 
-            if (event.button() == 2)
+            if (event.button() == InputConstants.MOUSE_BUTTON_MIDDLE)
                 return true;
         }
 

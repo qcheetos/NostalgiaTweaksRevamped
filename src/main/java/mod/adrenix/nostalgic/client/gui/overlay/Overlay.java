@@ -1002,7 +1002,7 @@ public class Overlay extends Screen implements RelativeLayout, WidgetHolder, Par
      */
     @PublicAPI
     public boolean isValidClick(double mouseX, double mouseY, int button) {
-        return button == 0 && MathUtil.isWithinBox(mouseX, mouseY, this.x, this.y, this.width, this.height);
+        return button == InputConstants.MOUSE_BUTTON_LEFT && MathUtil.isWithinBox(mouseX, mouseY, this.x, this.y, this.width, this.height);
     }
 
     /**

@@ -24,6 +24,7 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
 
@@ -166,6 +167,17 @@ public class NostalgicTitleScreen extends TitleScreen implements DynamicScreen<N
     @Override
     public List<? extends GuiEventListener> children() {
         return this.getLayout() == TitleLayout.MODERN ? this.children : this.empty;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        if (this.isMouseClicked(event, doubleClick))
+            return true;
+
+        return super.mouseClicked(event, doubleClick);
     }
 
     /**
