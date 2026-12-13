@@ -34,11 +34,11 @@ Generated from tweak field declarations and en_us lang. `jsonId` is what the tes
 
 `animation.mob`
 
-- [ ] Old Zombie Arms (`oldZombieArms`)
-- [ ] Old Skeleton Arms (`oldSkeletonArms`)
-- [ ] Old Ghast Charging (`oldGhastCharging`)
-- [ ] Old Mob Death Topple (`oldMobDeathTopple`)
-- [ ] Old Mob Head & Body Turning (`oldMobHeadBodyTurn`)
+- [x] Old Zombie Arms (`oldZombieArms`)
+- [x] Old Skeleton Arms (`oldSkeletonArms`)
+- [x] Old Ghast Charging (`oldGhastCharging`)
+- [x] Old Mob Death Topple (`oldMobDeathTopple`)
+- [x] Old Mob Head & Body Turning (`oldMobHeadBodyTurn`)
 
 ## Animation > Boat Animations
 

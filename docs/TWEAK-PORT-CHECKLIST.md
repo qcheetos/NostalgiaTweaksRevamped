@@ -6,10 +6,10 @@ Status: `[ ]` not ported, `[~]` partial, `[x]` verified in game.
 
 - [x] `animation.arm_sway` (1 mixin, common/client) - ported to FirstPersonHandsAndItemsRenderer; verified yaw delta cancelled
 - [ ] `animation.boat` (3 mixin, common/client)
-- [ ] `animation.entity` (2 mixin, common/client)
-- [ ] `animation.ghast_charge` (1 mixin, common/client)
+- [x] `animation.entity` (2 mixin, common/client) - oldMobDeathTopple via LivingEntityRenderer.extractRenderState isAlive expression, oldMobHeadBodyTurn via Mob.tickHeadTurn HEAD cancel + BodyRotationControl @Invoker; verified in game (dead walk animation 63.4 vs 0.0 off, moving body -27.0 vs 0.0 off)
+- [x] `animation.ghast_charge` (2 mixin + 1 duck, common/client) - counter duck on Mob.tick, render state squish field, scale applied in LivingEntityRenderer.scale; verified in game (chargeTicks 0.04 -> matrix 4.53/-4.47 vs 1.0/-1.0 off)
 - [x] `animation.held_item` (3 mixin + 1 duck, common/client) - oldItemCooldown via getItemSwapScale override, oldItemReequip via FirstPersonHandsAndItems.tick clamps + HeldItemHelper + SlotTracker duck, oldToolExplosion via LivingEntity.breakItem wraps; verified in game (cooldown 0.16-0.96 -> 1.0 vs passthrough, reequip replace true -> false + off-hand -1.0 -> 0.0 vs inactive, break sound/particles blocked vs allowed). Empty main hand verified A/B: held item sinks 1.0 -> 0.6 -> 0.2 -> 0.0 then disappears, no flash, identical with the tweak on and off because 26.3 vanilla reproduces the same 2.x step; getLastHeldItem never substitutes since lastItemInMainHand clears in the same tick, exactly like 2.x
-- [ ] `animation.mob_arms` (3 mixin, common/client)
+- [x] `animation.mob_arms` (2 mixin, common/client) - oldZombieArms at AnimationUtils.animateZombieArms TAIL, oldSkeletonArms at SkeletonModel.setupAnim TAIL; verified in game (zombie arms -1.57/0/0 vs -1.396/0.1/0 off, skeleton afterR -1.6098 vs untouched -0.0398 off)
 - [ ] `animation.player` (7 mixin, common/client, common/mixins)
 - [x] `animation.swing` (4 mixin + 2 duck, common/client) - attack/classic swing in FirstPersonHandsAndItemsRenderer.swingArm, interrupt via SwingState duck, drop swing blocked in MultiPlayerGameMode/LivingEntity; verified in game (14 items main hand + off hand, classic pose differs 0.0 from the 2.x formula for block models and 1e-7 for flat/use, oldSwing 0.0, interrupt 0.5->0.0 vs 0.5->0.5 control, drop swinging=false vs true control)
 - [ ] `candy.ambient_occlusion` (1 mixin, common/client)
