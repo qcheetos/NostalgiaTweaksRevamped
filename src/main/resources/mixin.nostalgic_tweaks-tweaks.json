@@ -4,6 +4,7 @@
   "compatibilityLevel": "JAVA_25",
   "minVersion": "0.8",
   "client": [
+    "animation.arm_sway.FirstPersonHandsAndItemsRendererMixin",
     "candy.flat_items.ItemEntityRendererMixin"
   ],
   "mixins": [
