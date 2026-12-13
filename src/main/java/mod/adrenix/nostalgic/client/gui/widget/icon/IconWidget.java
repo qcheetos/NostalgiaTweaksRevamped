@@ -8,6 +8,7 @@ import mod.adrenix.nostalgic.util.client.gui.GuiUtil;
 import mod.adrenix.nostalgic.util.common.annotation.PublicAPI;
 import mod.adrenix.nostalgic.util.common.asset.TextureIcon;
 import mod.adrenix.nostalgic.util.common.asset.TextureLocation;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -328,6 +329,10 @@ public class IconWidget extends DynamicWidget<IconFactory, IconWidget> {
 
             return;
         }
+
+        // 26.3 binds item components when a world is joined, so item icons cannot render before that.
+        if (Minecraft.getInstance().level == null)
+            return;
 
         Item item = icon.getItem().orElse(icon.getBlock().orElse(Blocks.AIR).asItem());
 

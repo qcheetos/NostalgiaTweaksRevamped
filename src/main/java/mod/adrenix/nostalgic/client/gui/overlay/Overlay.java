@@ -2,7 +2,6 @@ package mod.adrenix.nostalgic.client.gui.overlay;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import mod.adrenix.nostalgic.NostalgicTweaks;
-import mod.adrenix.nostalgic.client.gui.MouseManager;
 import mod.adrenix.nostalgic.client.gui.overlay.types.info.MessageOverlay;
 import mod.adrenix.nostalgic.client.gui.overlay.types.info.MessageType;
 import mod.adrenix.nostalgic.client.gui.screen.ParentHolder;

@@ -258,6 +258,10 @@ public class ItemOverlay<V, L extends ItemListing<V, L>>
      */
     private void populateItemList()
     {
+        // 26.3 binds item components on world join, so item stacks cannot be built on the title screen.
+        if (Minecraft.getInstance().level == null)
+            return;
+
         Stream<Item> items = CollectionUtil.filterOut(BuiltInRegistries.ITEM.stream(), ItemFilter::isUnique);
 
         if (this.rules.contains(ItemRule.NONE))

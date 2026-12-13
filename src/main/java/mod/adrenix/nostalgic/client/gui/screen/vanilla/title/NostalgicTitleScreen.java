@@ -20,15 +20,12 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.LogoRenderer;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.SpriteIconButton;
-import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
 
 //import mod.adrenix.nostalgic.client.gui.screen.vanilla.title.logo.FallingBlockRenderer;
 //import mod.adrenix.nostalgic.tweak.config.CandyTweak;
@@ -157,25 +154,6 @@ public class NostalgicTitleScreen extends TitleScreen implements DynamicScreen<N
     @Override
     public @Nullable Screen getParentScreen() {
         return null;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public List<? extends GuiEventListener> children() {
-        return this.getWidgets();
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        if (this.isMouseClicked(event, doubleClick))
-            return true;
-
-        return super.mouseClicked(event, doubleClick);
     }
 
     /**
