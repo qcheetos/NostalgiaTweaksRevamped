@@ -19,6 +19,9 @@ dependencies {
     api("net.fabricmc.fabric-api:fabric-api:${rootProject.mod.prop("fabric_api_version")}")
 
     implementation("com.terraformersmc:modmenu:${rootProject.mod.prop("fabric_modmenu_version")}")
+
+    compileOnly("maven.modrinth:sodium:${rootProject.mod.prop("fabric_sodium_version")}")
+    runtimeOnly("maven.modrinth:sodium:${rootProject.mod.prop("fabric_sodium_version")}")
 }
 
 /*

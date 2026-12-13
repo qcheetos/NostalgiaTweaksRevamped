@@ -67,7 +67,7 @@ Generated from tweak field declarations and en_us lang. `jsonId` is what the tes
 - [x] Old Grass Side Texture (`oldGrassSideTexture`)
 - [x] Old Fast Grass Texture (`oldFastGrassTexture`)
 - [x] Remove Mipmap Texturing (`removeMipmapTexture`)
-- [ ] Sodium Water Ambient Occlusion (`sodiumWaterAo`)
+- [x] Sodium Water Ambient Occlusion (`sodiumWaterAo`)
 - [x] Ambient Occlusion Blocks (`ambientOcclusionBlocks`)
 - [x] Disable Block Offsets (`disableBlockOffsets`)
 - [x] Disable All Offsets (`disableAllOffset`)

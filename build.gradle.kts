@@ -29,6 +29,7 @@ dependencies {
     minecraft("com.mojang:minecraft:${mod.mc}")
 
     compileOnly("net.fabricmc:fabric-loader:${mod.propOrNull("fabric_loader_version")}")
+    compileOnly("maven.modrinth:sodium:${mod.prop("fabric_sodium_version")}")
 }
 
 val commonJava: Configuration = configurations.create("commonJava") {

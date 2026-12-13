@@ -49,7 +49,7 @@ Status: `[ ]` not ported, `[~]` partial, `[x]` verified in game.
 - [ ] `candy.uncap_title_fps` (2 mixin, common/client)
 - [ ] `candy.window_title` (1 mixin, common/client)
 - [ ] `candy.world_fog` (4 mixin, common/client, fabric/client)
-- [ ] `candy.world_lighting` (11 mixin, common/client) - sodiumWaterAo is Sodium-only in 2.x (mixin.sodium DefaultFluidRendererMixin) and the tweak is ignoreIf SODIUM absent / EMBEDDIUM present, so it cannot be verified or enabled in this dev environment; not ported
+- [~] `candy.world_lighting` (11 mixin, common/client, sodium) - sodiumWaterAo ported 1:1 into `mixin.nostalgic_tweaks-sodium.json` with `MixinSodiumPlugin` gating on `FabricLoader.isModLoaded("sodium")`: Sodium 0.9.4 calls `LevelSlice.useAmbientOcclusion()` instead of `Minecraft.useAmbientOcclusion()`, same boolean that selects the smooth vs flat fluid light pipeline; verified with Sodium 0.9.4+mc26.3 and ambientOcclusion true: tweak OFF -> 512/512 calls result false, 664/664 water quads FlatFluidLightPipeline, smooth 0; tweak ON -> 681/681 true, 833/833 quads SmoothLightPipeline, flat 0; launch without Sodium loads with the config skipped and no mixin errors; the other 2.x sodium injections (updateQuad oldWaterLighting, square border, torch block) are not ported yet
 - [ ] `candy.world_sky` (4 mixin, common/client)
 - [ ] `gameplay.combat_bow` (3 mixin, common/client, common/mixins)
 - [ ] `gameplay.combat_player` (8 mixin, common/client, common/mixins)

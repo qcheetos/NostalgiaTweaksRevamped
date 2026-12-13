@@ -1,0 +1,11 @@
+{
+  "required": false,
+  "package": "mod.adrenix.nostalgic.mixin.sodium",
+  "plugin": "mod.adrenix.nostalgic.mixin.plugin.MixinSodiumPlugin",
+  "compatibilityLevel": "JAVA_25",
+  "minVersion": "0.8",
+  "priority": 1001,
+  "client": [
+    "candy.world_lighting.DefaultFluidRendererMixin"
+  ]
+}
