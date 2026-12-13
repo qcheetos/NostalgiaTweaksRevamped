@@ -11,7 +11,7 @@ Status: `[ ]` not ported, `[~]` partial, `[x]` verified in game.
 - [ ] `animation.held_item` (2 mixin, common/client)
 - [ ] `animation.mob_arms` (3 mixin, common/client)
 - [ ] `animation.player` (7 mixin, common/client, common/mixins)
-- [x] `animation.swing` (4 mixin + 2 duck, common/client) - attack/classic swing in FirstPersonHandsAndItemsRenderer.swingArm, interrupt via SwingState duck, drop swing blocked in MultiPlayerGameMode/LivingEntity; verified in game (ATTACK p 0->0.9, USE p 0.08->0.6, drop swing blocked, interrupt resets p to 0)
+- [x] `animation.swing` (4 mixin + 2 duck, common/client) - attack/classic swing in FirstPersonHandsAndItemsRenderer.swingArm, interrupt via SwingState duck, drop swing blocked in MultiPlayerGameMode/LivingEntity; verified in game (14 items main hand + off hand, classic pose differs 0.0 from the 2.x formula for block models and 1e-7 for flat/use, oldSwing 0.0, interrupt 0.5->0.0 vs 0.5->0.5 control, drop swinging=false vs true control)
 - [ ] `candy.ambient_occlusion` (1 mixin, common/client)
 - [ ] `candy.anvil_screen` (1 mixin, common/client)
 - [ ] `candy.block_bed` (1 mixin, common/client)
@@ -29,7 +29,7 @@ Status: `[ ]` not ported, `[~]` partial, `[x]` verified in game.
 - [ ] `candy.debug_screen` (4 mixin, common/client, fabric/client)
 - [ ] `candy.experience_particles` (1 mixin, common/client)
 - [ ] `candy.explosion_particles` (1 mixin, common/client)
-- [~] `candy.flat_items` (2 mixin, common/client) - facing-player rotation ported; model flattening blocked by BakedModel removal
+- [~] `candy.flat_items` (2 mixin, common/client) - facing-player rotation ported; OLD_2D_EXCEPTIONS honored again in GameUtil.isModelFlat; model flattening blocked by BakedModel removal
 - [ ] `candy.furnace_screen` (2 mixin, common/client)
 - [ ] `candy.grass_texture` (2 mixin, common/client)
 - [ ] `candy.gui_background` (4 mixin, common/client)

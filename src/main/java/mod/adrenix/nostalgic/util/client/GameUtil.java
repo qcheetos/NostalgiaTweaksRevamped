@@ -1,9 +1,9 @@
 package mod.adrenix.nostalgic.util.client;
 
-//import mod.adrenix.nostalgic.tweak.config.CandyTweak;
-
+import mod.adrenix.nostalgic.tweak.config.CandyTweak;
 import mod.adrenix.nostalgic.util.common.annotation.PublicAPI;
 import mod.adrenix.nostalgic.util.common.data.FlagHolder;
+import mod.adrenix.nostalgic.util.common.world.ItemUtil;
 import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -186,8 +186,7 @@ public abstract class GameUtil {
                 .getItemModelResolver()
                 .updateForTopItem(renderState, itemStack, displayContext, null, null, 0);
 
-        //TODO
-        boolean isException = false;//CandyTweak.OLD_2D_EXCEPTIONS.get().containsItem(itemStack);
+        boolean isException = CandyTweak.OLD_2D_EXCEPTIONS.get().containsKey(ItemUtil.getResourceKey(itemStack));
 
         return !renderState.usesBlockLight() && !isException;
     }
