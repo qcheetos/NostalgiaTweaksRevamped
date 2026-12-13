@@ -74,10 +74,13 @@ public abstract class PlayerArmHelper
             poseStack.translate(flip * 0.56F, -0.52F + equippedProgress * -0.6F, -0.72F);
             poseStack.translate(flip * x, y, z);
 
+            float yaw = flip * Mth.sin(Mth.sqrt(swingProgress) * (float) Math.PI) * 80.0F * Mth.DEG_TO_RAD;
+            float pitch = flip * -Mth.sin(swingProgress * swingProgress * (float) Math.PI) * 20.0F * Mth.DEG_TO_RAD;
+
             if (!GameUtil.isModelFlat(holding, ItemDisplayContext.FIRST_PERSON_RIGHT_HAND))
             {
-                poseStack.rotate(Axis.YP, flip * Mth.sin(Mth.sqrt(swingProgress) * (float) Math.PI) * 80.0F * Mth.DEG_TO_RAD);
-                poseStack.rotate(Axis.XP, flip * -Mth.sin(swingProgress * swingProgress * (float) Math.PI) * 20.0F * Mth.DEG_TO_RAD);
+                poseStack.rotate(Axis.YP, yaw);
+                poseStack.rotate(Axis.XP, pitch);
             }
 
             return true;
