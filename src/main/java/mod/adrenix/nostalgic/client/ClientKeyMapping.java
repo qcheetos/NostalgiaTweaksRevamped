@@ -21,7 +21,7 @@ public abstract class ClientKeyMapping
     /**
      * The config key, when pressed, opens the mod's configuration user interface.
      */
-    public static final KeyMapping CONFIG_KEY = new KeyMapping(Lang.Binding.OPEN_CONFIG.getString(), InputConstants.KEY_O, CATEGORY);
+    public static final KeyMapping CONFIG_KEY = new KeyMapping(Lang.Binding.OPEN_CONFIG.getString(), InputConstants.KEY_J, CATEGORY);
 
     /**
      * The fog key, when pressed, toggles the game's rendering distance. The value is changed by the old predefined

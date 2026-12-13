@@ -40,7 +40,6 @@ public class NostalgicTitleScreen extends TitleScreen implements DynamicScreen<N
 
     /* Fields */
     private final LogoRenderer imageLogo;
-    private final UniqueArrayList<DynamicWidget<?, ?>> empty;
     private final UniqueArrayList<DynamicWidget<?, ?>> widgets;
     private final TitleWidgets titleWidgets;
     private final TitleScreenAccess titleAccess;
@@ -53,7 +52,6 @@ public class NostalgicTitleScreen extends TitleScreen implements DynamicScreen<N
      * Create a new {@link NostalgicTitleScreen} instance.
      */
     public NostalgicTitleScreen() {
-        this.empty = new UniqueArrayList<>();
         this.widgets = new UniqueArrayList<>();
         this.titleWidgets = new TitleWidgets(this);
 //        this.blockLogo = new FallingBlockRenderer(); //TODO
@@ -166,7 +164,7 @@ public class NostalgicTitleScreen extends TitleScreen implements DynamicScreen<N
      */
     @Override
     public List<? extends GuiEventListener> children() {
-        return this.getLayout() == TitleLayout.MODERN ? this.children : this.empty;
+        return this.getWidgets();
     }
 
     /**

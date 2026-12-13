@@ -1292,13 +1292,8 @@ public class Overlay extends Screen implements RelativeLayout, WidgetHolder, Par
 
         // Render parents
         if (this.parentScreen != null) {
-            Minecraft.getInstance().gui.setScreen(this.parentScreen);
-            MouseManager.setPosition(-1, -1);
-
+            this.parentScreen.extractBackground(graphics, -1, -1, partialTick);
             this.parentScreen.extractRenderState(graphics, -1, -1, partialTick);
-
-            MouseManager.setPosition(mouseX, mouseY);
-            Minecraft.getInstance().gui.setScreen(this);
         }
 
         // Update gui offset
