@@ -4,7 +4,7 @@ Test bench: creative world `TweakTest` (cheats on), only the named tweak enabled
 
 Status: `[ ]` not ported, `[~]` partial, `[x]` verified in game.
 
-- [~] `animation.arm_sway` (1 mixin, common/client) - ported to FirstPersonHandsAndItemsRenderer; awaiting in-game check
+- [x] `animation.arm_sway` (1 mixin, common/client) - ported to FirstPersonHandsAndItemsRenderer; verified yaw delta cancelled
 - [ ] `animation.boat` (3 mixin, common/client)
 - [ ] `animation.entity` (2 mixin, common/client)
 - [ ] `animation.ghast_charge` (1 mixin, common/client)
