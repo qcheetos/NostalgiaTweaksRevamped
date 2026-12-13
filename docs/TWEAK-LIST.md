@@ -16,11 +16,11 @@ Generated from tweak field declarations and en_us lang. `jsonId` is what the tes
 
 `animation.arm_swing`
 
-- [ ] Old Swing (`oldSwing`)
-- [ ] Old Swing Interrupt (`oldSwingInterrupt`)
-- [ ] Disable Drop Swing (`oldSwingDropping`)
-- [ ] Old Classic Attack Swing (`oldClassicAttackSwing`)
-- [ ] Old Classic Use Swing (`oldClassicUseSwing`)
+- [x] Old Swing (`oldSwing`)
+- [x] Old Swing Interrupt (`oldSwingInterrupt`)
+- [x] Disable Drop Swing (`oldSwingDropping`)
+- [x] Old Classic Attack Swing (`oldClassicAttackSwing`)
+- [x] Old Classic Use Swing (`oldClassicUseSwing`)
 
 ## Animation > Item Animations
 

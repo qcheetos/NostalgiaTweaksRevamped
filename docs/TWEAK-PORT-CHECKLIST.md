@@ -11,7 +11,7 @@ Status: `[ ]` not ported, `[~]` partial, `[x]` verified in game.
 - [ ] `animation.held_item` (2 mixin, common/client)
 - [ ] `animation.mob_arms` (3 mixin, common/client)
 - [ ] `animation.player` (7 mixin, common/client, common/mixins)
-- [ ] `animation.swing` (4 mixin, common/client)
+- [x] `animation.swing` (4 mixin + 2 duck, common/client) - attack/classic swing in FirstPersonHandsAndItemsRenderer.swingArm, interrupt via SwingState duck, drop swing blocked in MultiPlayerGameMode/LivingEntity; verified in game (ATTACK p 0->0.9, USE p 0.08->0.6, drop swing blocked, interrupt resets p to 0)
 - [ ] `candy.ambient_occlusion` (1 mixin, common/client)
 - [ ] `candy.anvil_screen` (1 mixin, common/client)
 - [ ] `candy.block_bed` (1 mixin, common/client)
