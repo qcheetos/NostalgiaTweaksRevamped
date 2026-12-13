@@ -8,9 +8,9 @@ Generated from tweak field declarations and en_us lang. `jsonId` is what the tes
 
 `animation.arm_sway`
 
-- [ ] Prevent Arm Sway (`preventArmSway`)
-- [ ] Arm Sway Mirror (`armSwayMirror`)
-- [ ] Arm Sway Intensity (`armSwayIntensity`)
+- [x] Prevent Arm Sway (`preventArmSway`)
+- [x] Arm Sway Mirror (`armSwayMirror`)
+- [x] Arm Sway Intensity (`armSwayIntensity`)
 
 ## Animation > Arm Animations > Arm Swing
 
