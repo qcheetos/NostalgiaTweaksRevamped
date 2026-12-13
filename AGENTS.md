@@ -76,3 +76,15 @@ integration must preserve this invalidation.
 
 `docs/TWEAK-LIST.md` is the exhaustive list of tweaks (489 entries, generated from the config fields and lang file).
 `docs/TWEAK-PORT-CHECKLIST.md` tracks port status per mixin group. Both are updated when a port lands.
+
+## Repository
+
+All work is committed and pushed to `origin`:
+
+```
+https://github.com/qcheetos/NostalgiaTweaksRevamped.git
+```
+
+Commits must be authored and committed as `qcheetos <qcheetos@users.noreply.github.com>`. Push to `main` after every
+finished change (`git push origin tweak-port-wip:main`). The `upstream` remote is the read-only Nostalgica-Reverie
+source and is never pushed to.
