@@ -5,6 +5,8 @@
   "minVersion": "0.8",
   "client": [
     "animation.arm_sway.FirstPersonHandsAndItemsRendererMixin",
+    "animation.held_item.FirstPersonHandsAndItemsMixin",
+    "animation.held_item.LivingEntityMixin",
     "animation.swing.FirstPersonHandsAndItemsRendererMixin",
     "animation.swing.LivingEntityMixin",
     "animation.swing.MinecraftMixin",

@@ -26,9 +26,9 @@ Generated from tweak field declarations and en_us lang. `jsonId` is what the tes
 
 `animation.item`
 
-- [ ] Disable Cooldown (`oldItemCooldown`)
-- [ ] Old Reequip Logic (`oldItemReequip`)
-- [ ] Disable Tool Explosions (`oldToolExplosion`)
+- [x] Disable Cooldown (`oldItemCooldown`)
+- [x] Old Reequip Logic (`oldItemReequip`)
+- [x] Disable Tool Explosions (`oldToolExplosion`)
 
 ## Animation > Mob Animations
 

@@ -5,6 +5,7 @@
   "client": [
     "GuiGraphicsExtractorImpl",
     "LivingEntityImpl",
+    "PlayerImpl",
     "SwingStateImpl"
   ],
   "mixins": [

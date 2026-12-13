@@ -8,7 +8,7 @@ Status: `[ ]` not ported, `[~]` partial, `[x]` verified in game.
 - [ ] `animation.boat` (3 mixin, common/client)
 - [ ] `animation.entity` (2 mixin, common/client)
 - [ ] `animation.ghast_charge` (1 mixin, common/client)
-- [ ] `animation.held_item` (2 mixin, common/client)
+- [x] `animation.held_item` (3 mixin + 1 duck, common/client) - oldItemCooldown via getItemSwapScale override, oldItemReequip via FirstPersonHandsAndItems.tick clamps + HeldItemHelper + SlotTracker duck, oldToolExplosion via LivingEntity.breakItem wraps; verified in game (cooldown 0.16-0.96 -> 1.0 vs passthrough, reequip replace true -> false + off-hand -1.0 -> 0.0 vs inactive, break sound/particles blocked vs allowed)
 - [ ] `animation.mob_arms` (3 mixin, common/client)
 - [ ] `animation.player` (7 mixin, common/client, common/mixins)
 - [x] `animation.swing` (4 mixin + 2 duck, common/client) - attack/classic swing in FirstPersonHandsAndItemsRenderer.swingArm, interrupt via SwingState duck, drop swing blocked in MultiPlayerGameMode/LivingEntity; verified in game (14 items main hand + off hand, classic pose differs 0.0 from the 2.x formula for block models and 1e-7 for flat/use, oldSwing 0.0, interrupt 0.5->0.0 vs 0.5->0.5 control, drop swinging=false vs true control)
