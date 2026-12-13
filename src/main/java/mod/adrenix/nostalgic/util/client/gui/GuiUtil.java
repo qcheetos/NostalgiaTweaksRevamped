@@ -37,7 +37,7 @@ public abstract class GuiUtil {
     /**
      * Framerate viewing flag.
      */
-    private static boolean showFps = NostalgicServices.PLATFORM.isDevEnvironment();
+    private static boolean showFps = false;
 
     /**
      * Plays a button click sound to the client.

@@ -25,7 +25,7 @@ public record ModLogger(String prefix) {
     /**
      * Whether the mod is in debugging mode.
      */
-    private static boolean isDebugging = NostalgicServices.PLATFORM.isDevEnvironment();
+    private static boolean isDebugging = false;
 
     /**
      * Checks if the mod is in debug mode.

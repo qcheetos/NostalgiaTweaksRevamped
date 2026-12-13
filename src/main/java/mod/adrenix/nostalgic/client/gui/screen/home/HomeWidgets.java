@@ -2,6 +2,7 @@ package mod.adrenix.nostalgic.client.gui.screen.home;
 
 import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import mod.adrenix.nostalgic.client.gui.screen.WidgetManager;
+import mod.adrenix.nostalgic.client.gui.screen.config.ConfigScreen;
 import mod.adrenix.nostalgic.client.gui.screen.home.overlay.DebugOverlay;
 import mod.adrenix.nostalgic.client.gui.screen.home.overlay.SodiumOverlay;
 import mod.adrenix.nostalgic.client.gui.screen.home.overlay.supporter.SupporterOverlay;
@@ -67,7 +68,7 @@ public class HomeWidgets implements WidgetManager {
                 .icon(Icons.MECHANICAL_TOOLS)
                 .useTextWidth()
                 .alignLeft(sectionOffset)
-//                .onPress(() -> Minecraft.getInstance().gui.setScreen(new ConfigScreen(this.homeScreen))) //TODO
+                .onPress(() -> Minecraft.getInstance().gui.setScreen(new ConfigScreen(this.homeScreen)))
                 .backgroundRenderer(this::renderLeftTransparent)
                 .build(this.homeScreen::addWidget);
 

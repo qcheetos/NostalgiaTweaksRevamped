@@ -27,17 +27,17 @@ public abstract class ClientKeyMapping
      * The fog key, when pressed, toggles the game's rendering distance. The value is changed by the old predefined
      * rendering distances used before the game switched to a slider.
      */
-    public static final KeyMapping FOG_KEY = new KeyMapping(Lang.Binding.TOGGLE_FOG.getString(), -1, CATEGORY);
+    public static final KeyMapping FOG_KEY = new KeyMapping(Lang.Binding.TOGGLE_FOG.getString(), InputConstants.UNKNOWN.getValue(), CATEGORY);
 
     /**
      * The next song key, when pressed, stops the current song and disables the next song delay.
      */
-    public static final KeyMapping NEXT_SONG_KEY = new KeyMapping(Lang.Binding.NEXT_SONG.getString(), -1, CATEGORY);
+    public static final KeyMapping NEXT_SONG_KEY = new KeyMapping(Lang.Binding.NEXT_SONG.getString(), InputConstants.UNKNOWN.getValue(), CATEGORY);
 
     /**
      * The stop song key, when pressed, stops the current song if it is playing.
      */
-    public static final KeyMapping STOP_SONG_KEY = new KeyMapping(Lang.Binding.STOP_SONG.getString(), -1, CATEGORY);
+    public static final KeyMapping STOP_SONG_KEY = new KeyMapping(Lang.Binding.STOP_SONG.getString(), InputConstants.UNKNOWN.getValue(), CATEGORY);
 
     /**
      * Get a key mapping based on the given {@link KeybindingId}.
