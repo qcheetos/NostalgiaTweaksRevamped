@@ -15,7 +15,7 @@ Status: `[ ]` not ported, `[~]` partial, `[x]` verified in game.
 - [x] `candy.ambient_occlusion` (1 mixin, common/client) - BlockBehaviourMixin.getShadeBrightness wraps isCollisionShapeFullBlock and returns true for AMBIENT_OCCLUSION_BLOCKS entries and ChestHelper.isOld; verified isolated: composter 1.0000 -> 0.2000, powder_snow 1.0000 -> 0.2000, poppy control 1.0000, chest 0.2000 only with oldChest=true
 - [ ] `candy.anvil_screen` (1 mixin, common/client)
 - [ ] `candy.block_bed` (1 mixin, common/client)
-- [ ] `candy.block_hitbox` (3 mixin, common/client)
+- [~] `candy.block_hitbox` (3 mixin, common/client) - both flags ported; the 2.x `BlockStateBaseMixin` injection on the three-argument `getCollisionShape` is unchanged, guarded by `isMixinEarly()` and the server flag, and returns `Shapes.block()` for listed blocks; verified on chest (dynamic shape, cached two-argument shape) client and server: apply=false with chest listed -> collideTop 0.875, apply=true with chest listed -> collideTop 1.000, apply=true with empty list -> 0.875; the two remaining 2.x mixins in this folder (`LevelRendererMixin`, `LineStateShardMixin`) belong to the hitbox outline and overlay groups
 - [ ] `candy.block_lighting` (1 mixin, common/client)
 - [x] `candy.block_offsets` (1 mixin, common/client) - BlockStateBaseMixin.getOffset returns Vec3.ZERO for DISABLE_ALL_OFFSET or DISABLE_BLOCK_OFFSETS entries, gated by hasOffsetFunction and BlockBehaviourAccess.hasCollision and NostalgicTweaks.isMixinEarly (getOffset also runs during Bootstrap, before config load); verified isolated: poppy (-0.2500, 0.0000, -0.2167) -> (0, 0, 0), oxeye via poppy* wildcard, disableAllOffset zeroes short grass too, hasCollision blocks untouched
 - [ ] `candy.block_particles` (2 mixin, common/client)

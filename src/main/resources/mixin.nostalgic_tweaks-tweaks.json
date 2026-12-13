@@ -37,6 +37,7 @@
   "mixins": [
     "animation.player.AvatarMixin",
     "animation.player.LivingEntityMixin",
-    "animation.player.PlayerMixin"
+    "animation.player.PlayerMixin",
+    "candy.block_hitbox.BlockStateBaseMixin"
   ]
 }
