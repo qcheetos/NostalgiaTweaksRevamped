@@ -4,12 +4,17 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.PoseStack;
 import mod.adrenix.nostalgic.helper.animation.ClassicWalkHelper;
+import mod.adrenix.nostalgic.mixin.duck.ClassicWalkState;
+import mod.adrenix.nostalgic.mixin.duck.ClassicWalkTracker;
 import mod.adrenix.nostalgic.tweak.config.AnimationTweak;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -35,8 +40,8 @@ public abstract class LivingEntityRendererMixin
     }
 
     /**
-     * Applies the old classic walk bobbing animation. 26.3 renders from a render state, so the walk animation values
-     * come from the state instead of the entity accessors.
+     * Applies the old classic walk bobbing animation. The 2.x port uses the legacy step and run values, which are
+     * rebuilt on the entity and carried through the render state.
      */
     @Inject(
         method = "submit(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V",
@@ -49,7 +54,32 @@ public abstract class LivingEntityRendererMixin
     )
     private void nt_player_animation$applyClassicWalkBobbing(LivingEntityRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera, CallbackInfo callback)
     {
-        if (AnimationTweak.OLD_CLASSIC_WALK_BOBBING.get() && state instanceof AvatarRenderState)
-            ClassicWalkHelper.applyBobbing(state.walkAnimationPos, state.walkAnimationSpeed, poseStack);
+        if (!AnimationTweak.OLD_CLASSIC_WALK_BOBBING.get() || !(state instanceof AvatarRenderState))
+            return;
+
+        ClassicWalkState classicWalk = (ClassicWalkState) state;
+
+        if (classicWalk.nt$hasClassicWalk())
+            ClassicWalkHelper.applyBobbing(classicWalk.nt$getClassicAnimStep(), classicWalk.nt$getClassicRun(), poseStack);
+    }
+
+    /**
+     * Copies the interpolated classic walk values from the player entity onto the render state.
+     */
+    @Inject(
+        method = "extractRenderState",
+        at = @At("TAIL")
+    )
+    private void nt_player_animation$extractClassicWalk(LivingEntity entity, LivingEntityRenderState state, float partialTicks, CallbackInfo callback)
+    {
+        if (!(entity instanceof Player))
+            return;
+
+        ClassicWalkTracker tracker = (ClassicWalkTracker) entity;
+
+        ((ClassicWalkState) state).nt$setClassicWalk(
+            Mth.lerp(partialTicks, tracker.nt$getClassicAnimStepO(), tracker.nt$getClassicAnimStep()),
+            Mth.lerp(partialTicks, tracker.nt$getClassicRunO(), tracker.nt$getClassicRun())
+        );
     }
 }
