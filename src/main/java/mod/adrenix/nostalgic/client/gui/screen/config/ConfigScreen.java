@@ -275,8 +275,6 @@ public class ConfigScreen extends EnhancedScreen<ConfigScreen, ConfigWidgets>
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
-
         if (this.minecraft.level != null && this.visible)
             graphics.fillGradient(0, 0, this.width, this.height, 0x32101010, 0x01000000);
         else if (this.minecraft.level == null)
