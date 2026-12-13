@@ -14,5 +14,6 @@
     "WorldSelectionListAccess"
   ],
   "mixins": [
+    "BlockBehaviourAccess"
   ]
 }

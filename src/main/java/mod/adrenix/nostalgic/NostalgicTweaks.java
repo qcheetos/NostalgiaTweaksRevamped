@@ -22,6 +22,24 @@ public class NostalgicTweaks {
      */
     public static final ModLogger LOGGER = new ModLogger(MOD_NAME);
 
+    /* State */
+
+    private static boolean initialized = false;
+
+    /**
+     * @return Whether the mod has not finished initializing its configuration yet.
+     */
+    public static boolean isMixinEarly() {
+        return !initialized;
+    }
+
+    /**
+     * Marks the mod configuration as initialized.
+     */
+    public static void initialize() {
+        initialized = true;
+    }
+
     /**
      * Check if the logger is in debug mode.
      *

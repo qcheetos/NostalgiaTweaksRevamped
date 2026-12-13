@@ -126,6 +126,8 @@ public abstract class ConfigCache
 
         // List loaded tweaks
         NostalgicTweaks.LOGGER.info("[Config Cache] Loaded %d client tweaks", TweakPool.values().size());
+
+        NostalgicTweaks.initialize();
     }
 
     /**
@@ -149,6 +151,8 @@ public abstract class ConfigCache
         // List loaded tweaks
         String message = "[Config Cache] Loaded %d server tweaks";
         NostalgicTweaks.LOGGER.info(message, TweakPool.filter(Tweak::isMultiplayerLike).toList().size());
+
+        NostalgicTweaks.initialize();
     }
 
     /**

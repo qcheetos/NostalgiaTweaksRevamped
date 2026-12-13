@@ -63,14 +63,14 @@ Generated from tweak field declarations and en_us lang. `jsonId` is what the tes
 
 `eyeCandy.block`
 
-- [ ] Old Missing Texture (`oldMissingTexture`)
-- [ ] Old Grass Side Texture (`oldGrassSideTexture`)
-- [ ] Old Fast Grass Texture (`oldFastGrassTexture`)
-- [ ] Remove Mipmap Texturing (`removeMipmapTexture`)
+- [x] Old Missing Texture (`oldMissingTexture`)
+- [x] Old Grass Side Texture (`oldGrassSideTexture`)
+- [x] Old Fast Grass Texture (`oldFastGrassTexture`)
+- [x] Remove Mipmap Texturing (`removeMipmapTexture`)
 - [ ] Sodium Water Ambient Occlusion (`sodiumWaterAo`)
-- [ ] Ambient Occlusion Blocks (`ambientOcclusionBlocks`)
-- [ ] Disable Block Offsets (`disableBlockOffsets`)
-- [ ] Disable All Offsets (`disableAllOffset`)
+- [x] Ambient Occlusion Blocks (`ambientOcclusionBlocks`)
+- [x] Disable Block Offsets (`disableBlockOffsets`)
+- [x] Disable All Offsets (`disableAllOffset`)
 
 ## Eye Candy > Block Candy > Custom Hitbox
 

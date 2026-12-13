@@ -12,12 +12,12 @@ Status: `[ ]` not ported, `[~]` partial, `[x]` verified in game.
 - [x] `animation.mob_arms` (2 mixin, common/client) - oldZombieArms at AnimationUtils.animateZombieArms TAIL (static arms plus the arm bob that 1.21.1 ran inside the helper on top of the HumanoidModel bob; 26.3 only has the latter), oldSkeletonArms at SkeletonModel.setupAnim TAIL; verified in game, final pose at HumanoidModel.setupAnim TAIL is -1.57 +- 2*bob (diff 1.2e-7) on and -1.3963 +- 1*bob off, skeleton pose equals static + bob and is untouched off
 - [x] `animation.player` (7 mixin, common/client, common/mixins) - classic walk bobbing via LivingEntityRenderer.submit translate ordinal 1 using the rebuilt 2.x legacy animStep (distance times three) and binary run values carried through the render state, classic walk arms via HumanoidModel.setupAnim after the fourth ModelPart xRot write (left walking arm) so the classic arms apply before the arm poses, the attack swing, and the crouch offsets, matching the 2.x order (AvatarRenderState), backward walking via LivingEntity.tick 180.0F constant ordinal 0, vertical bobbing via GameRenderer.bobView RETURN using the restored PlayerImpl camera pitch duck, creative crouch via LocalPlayer.aiStep and Player.getDesiredPose flying overrides plus Avatar.getDefaultDimensions flying eye height, old sneaking via Camera.tick RETURN smoothing 0.7 and 1.41 eye height, random damage via CameraEntityRenderState.hurtDir substitution in bobHurt, prevent death topple via LivingEntityRenderer.setupRotations deathTime zero; verified isolated in game (ON: arms rx=1.8949 rz=1.3591 at speed 0.955 vs OFF rx=-0.1849 rz=0; bob applied while walking; backward result 0 with yBodyRot -50 vs OFF result 180 and yBodyRot 0; vertical pitch -0.11/-0.17 applied; crouch eye 1.41 vs OFF 1.27; flying crouch pose CROUCHING eye 1.62 vs OFF STANDING eye 1.62 not crouched; hurtDir 0 -> 180; deathTime 1.02 -> 0 vs OFF 1.22 kept); each flag also verified alone with the rest off (bobbing translateY -0.2497 applied, arms rz 1.5468 only when armed, backwards result 0 only when enabled, vertical pitch only when enabled, crouch eye 1.41 and resultEye 1.41 only for sneaking, flying pose CROUCHING only for creative crouch, hurt override only for random damage, deathTime 1.02 -> 0 only for prevent death topple), no cross-talk; arm animation order verified in game after the injection point fix: 24/24 swinging frames differed from the classic formula (attack swing wins) and 56/56 idle frames matched classic plus arm bob exactly; bobbing verified in game: walk step/dist 32.6616/10.8872 = 3.0000, sneak 13.0839/4.3613 = 3.0000 with run 1.0000 against walk animation speed 0.3367, render offset -0.0025 to -0.3149, backward 23.7955/7.9319 = 3.0000, air run decayed 0.1681 to 0.0404 while walk animation speed read 0.2295 to 0.3765, idle step 0.0000 and run 0.0000, head turn sign flip proven with a real step (g -180.0000 gave -0.4475 = -3 x 0.1492, g -89.0000 gave +0.2443 = +3 x 0.0814, g -50.0000 with distance 0.0445 below the 0.0025 squared threshold gave 0.0000), ride reset run 0.0000 for 36 ticks while passenger then 1.0000 after dismount with ratio 25.0849/8.3616 = 3.0000
 - [x] `animation.swing` (4 mixin + 2 duck, common/client) - attack/classic swing in FirstPersonHandsAndItemsRenderer.swingArm, interrupt via SwingState duck, drop swing blocked in MultiPlayerGameMode/LivingEntity; verified in game (14 items main hand + off hand, classic pose differs 0.0 from the 2.x formula for block models and 1e-7 for flat/use, oldSwing 0.0, interrupt 0.5->0.0 vs 0.5->0.5 control, drop swinging=false vs true control)
-- [ ] `candy.ambient_occlusion` (1 mixin, common/client)
+- [x] `candy.ambient_occlusion` (1 mixin, common/client) - BlockBehaviourMixin.getShadeBrightness wraps isCollisionShapeFullBlock and returns true for AMBIENT_OCCLUSION_BLOCKS entries and ChestHelper.isOld; verified isolated: composter 1.0000 -> 0.2000, powder_snow 1.0000 -> 0.2000, poppy control 1.0000, chest 0.2000 only with oldChest=true
 - [ ] `candy.anvil_screen` (1 mixin, common/client)
 - [ ] `candy.block_bed` (1 mixin, common/client)
 - [ ] `candy.block_hitbox` (3 mixin, common/client)
 - [ ] `candy.block_lighting` (1 mixin, common/client)
-- [ ] `candy.block_offsets` (1 mixin, common/client)
+- [x] `candy.block_offsets` (1 mixin, common/client) - BlockStateBaseMixin.getOffset returns Vec3.ZERO for DISABLE_ALL_OFFSET or DISABLE_BLOCK_OFFSETS entries, gated by hasOffsetFunction and BlockBehaviourAccess.hasCollision and NostalgicTweaks.isMixinEarly (getOffset also runs during Bootstrap, before config load); verified isolated: poppy (-0.2500, 0.0000, -0.2167) -> (0, 0, 0), oxeye via poppy* wildcard, disableAllOffset zeroes short grass too, hasCollision blocks untouched
 - [ ] `candy.block_particles` (2 mixin, common/client)
 - [ ] `candy.button_hover` (2 mixin, common/client)
 - [ ] `candy.chat_screen` (2 mixin, common/client)
@@ -31,15 +31,15 @@ Status: `[ ]` not ported, `[~]` partial, `[x]` verified in game.
 - [ ] `candy.explosion_particles` (1 mixin, common/client)
 - [~] `candy.flat_items` (2 mixin, common/client) - facing-player rotation ported; OLD_2D_EXCEPTIONS honored again in GameUtil.isModelFlat; model flattening blocked by BakedModel removal
 - [ ] `candy.furnace_screen` (2 mixin, common/client)
-- [ ] `candy.grass_texture` (2 mixin, common/client)
+- [x] `candy.grass_texture` (2 mixin, common/client) - 2.x ModelBakeryMixin.loadBlockModel remap replaced by ModelManagerMixin.loadBlockModels RETURN (26.3 loads every model file into a map before discovery, so the nostalgic id entry is substituted for minecraft:block/grass_block); ScreenMixin tracks GraphicsPreset on Screen.init and calls delayTextureReload on Screen.removed when preset changed and tweak on; verified isolated: model slots contain nostalgic_tweaks:block/grass_block_side_overlay with oldGrassSideTexture ON and with graphicsPreset fast + oldFastGrassTexture ON (fast=false path logs old=true when only side texture on)
 - [ ] `candy.gui_background` (4 mixin, common/client)
 - [ ] `candy.inventory_screen` (4 mixin, common/client)
 - [ ] `candy.item_display` (2 mixin, common/client, fabric/client)
 - [ ] `candy.item_holding` (1 mixin, common/client)
 - [ ] `candy.item_tooltip` (2 mixin, common/client)
 - [ ] `candy.loading_overlay` (1 mixin, common/client)
-- [ ] `candy.mip_map` (1 mixin, common/client)
-- [ ] `candy.missing_texture` (1 mixin, common/client)
+- [x] `candy.mip_map` (1 mixin, common/client) - 2.x ModelManager.maxMipmapLevels moved to AtlasManager.maxMipmapLevels in 26.3; mixin writes the shadowed field at ctor RETURN (whenChanged) and at reload HEAD, before the reload lambda reads it; verified isolated: maxMipmapLevels 4 (FANCY) / 2 (FAST) with tweak off vs 0 with tweak on
+- [x] `candy.missing_texture` (1 mixin, common/client) - MissingTextureAtlasSpriteMixin: generateMissingImage RETURN swaps in the selected png from the mod jar, create CONSTANT 16 patch makes FrameSize match 64x64 images; verified isolated: BETA 64x64 pixel -1, R16_R112 16x16 pixel -524040, MODERN 16x16 pixel -16777216
 - [ ] `candy.name_tag` (1 mixin, common/client)
 - [ ] `candy.old_hud` (6 mixin, common/client, common/mixins, fabric/client)
 - [ ] `candy.particle_engine` (1 mixin, common/client)
@@ -49,7 +49,7 @@ Status: `[ ]` not ported, `[~]` partial, `[x]` verified in game.
 - [ ] `candy.uncap_title_fps` (2 mixin, common/client)
 - [ ] `candy.window_title` (1 mixin, common/client)
 - [ ] `candy.world_fog` (4 mixin, common/client, fabric/client)
-- [ ] `candy.world_lighting` (11 mixin, common/client)
+- [ ] `candy.world_lighting` (11 mixin, common/client) - sodiumWaterAo is Sodium-only in 2.x (mixin.sodium DefaultFluidRendererMixin) and the tweak is ignoreIf SODIUM absent / EMBEDDIUM present, so it cannot be verified or enabled in this dev environment; not ported
 - [ ] `candy.world_sky` (4 mixin, common/client)
 - [ ] `gameplay.combat_bow` (3 mixin, common/client, common/mixins)
 - [ ] `gameplay.combat_player` (8 mixin, common/client, common/mixins)

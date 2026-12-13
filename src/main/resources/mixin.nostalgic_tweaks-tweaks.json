@@ -26,7 +26,13 @@
     "animation.swing.LivingEntityMixin",
     "animation.swing.MinecraftMixin",
     "animation.swing.MultiPlayerGameModeMixin",
-    "candy.flat_items.ItemEntityRendererMixin"
+    "candy.ambient_occlusion.BlockBehaviourMixin",
+    "candy.block_offsets.BlockStateBaseMixin",
+    "candy.flat_items.ItemEntityRendererMixin",
+    "candy.grass_texture.ModelManagerMixin",
+    "candy.grass_texture.ScreenMixin",
+    "candy.mip_map.AtlasManagerMixin",
+    "candy.missing_texture.MissingTextureAtlasSpriteMixin"
   ],
   "mixins": [
     "animation.player.AvatarMixin",
