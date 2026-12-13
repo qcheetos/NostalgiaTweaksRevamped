@@ -1,5 +1,7 @@
 package mod.adrenix.nostalgic.helper.candy.screen.inventory;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 import mod.adrenix.nostalgic.mixin.access.AbstractContainerScreenAccess;
 import mod.adrenix.nostalgic.mixin.access.ScreenAccess;
 import mod.adrenix.nostalgic.tweak.config.CandyTweak;
@@ -13,6 +15,7 @@ import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.inventory.Slot;
@@ -86,7 +89,7 @@ public abstract class InventoryScreenHelper
     private static ImageButton getLargeBook(AbstractContainerScreenAccess inventory, ImageButton original)
     {
         return new ImageButton(inventory.nt$getLeftPos() + 151, inventory.nt$getTopPos() + 7, 18, 18, LARGE_RECIPE_BUTTON, (button) -> {
-            original.onPress();
+            original.onPress(new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0));
             button.setPosition(inventory.nt$getLeftPos() + 151, inventory.nt$getTopPos() + 7);
         });
     }
@@ -101,7 +104,7 @@ public abstract class InventoryScreenHelper
     private static ImageButton getSmallBook(AbstractContainerScreenAccess inventory, ImageButton original)
     {
         return new ImageButton(inventory.nt$getLeftPos() + 160, inventory.nt$getTopPos() + 7, 9, 10, SMALL_RECIPE_BUTTON, (button) -> {
-            original.onPress();
+            original.onPress(new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0));
             button.setPosition(inventory.nt$getLeftPos() + 160, inventory.nt$getTopPos() + 7);
         });
     }
@@ -115,7 +118,7 @@ public abstract class InventoryScreenHelper
     public static void setRecipeButton(AbstractContainerScreenAccess inventory, RecipeBook book)
     {
         ImageButton recipeButton = null;
-        Screen screen = Minecraft.getInstance().screen;
+        Screen screen = Minecraft.getInstance().gui.screen();
 
         if (screen == null)
             throw new NullPointerException("Tried adding recipe book button to a null screen");
@@ -170,19 +173,19 @@ public abstract class InventoryScreenHelper
         {
             if (recipes.isVisible())
             {
-                graphics.blit(TextureLocation.INVENTORY, leftPos + 172, height / 2 + 51, 200, 33, 26, 32);
+                graphics.blit(TextureLocation.INVENTORY, leftPos + 172, height / 2 + 51, leftPos + 172 + 26, height / 2 + 51 + 32, 200 / 256.0F, 226 / 256.0F, 33 / 256.0F, 65 / 256.0F);
                 SlotTracker.OFF_HAND.move(offHand, 174, 142);
             }
             else
             {
-                graphics.blit(TextureLocation.INVENTORY, leftPos - 22, height / 2 + 51, 200, 0, 25, 32);
+                graphics.blit(TextureLocation.INVENTORY, leftPos - 22, height / 2 + 51, leftPos - 22 + 25, height / 2 + 51 + 32, 200 / 256.0F, 225 / 256.0F, 0.0F, 32 / 256.0F);
                 SlotTracker.OFF_HAND.move(offHand, -14, 142);
             }
         }
         else if (InventoryShield.MIDDLE_RIGHT == shield || isModernOverride)
-            graphics.blit(TextureLocation.INVENTORY, leftPos + 151, height / 2 - 22, 178, 56, 18, 18);
+            graphics.blit(TextureLocation.INVENTORY, leftPos + 151, height / 2 - 22, leftPos + 151 + 18, height / 2 - 22 + 18, 178 / 256.0F, 196 / 256.0F, 56 / 256.0F, 74 / 256.0F);
 
         if (!CandyTweak.OLD_INVENTORY.get() && InventoryShield.MODERN != shield)
-            graphics.blit(TextureLocation.INVENTORY, leftPos + 76, height / 2 - 22, 178, 74, 18, 18);
+            graphics.blit(TextureLocation.INVENTORY, leftPos + 76, height / 2 - 22, leftPos + 76 + 18, height / 2 - 22 + 18, 178 / 256.0F, 196 / 256.0F, 74 / 256.0F, 92 / 256.0F);
     }
 }

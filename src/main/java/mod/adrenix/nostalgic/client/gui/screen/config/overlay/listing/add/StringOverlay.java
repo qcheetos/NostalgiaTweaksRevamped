@@ -1,5 +1,7 @@
 package mod.adrenix.nostalgic.client.gui.screen.config.overlay.listing.add;
 
+import net.minecraft.client.input.KeyEvent;
+
 import mod.adrenix.nostalgic.client.gui.overlay.Overlay;
 import mod.adrenix.nostalgic.client.gui.widget.button.ButtonWidget;
 import mod.adrenix.nostalgic.client.gui.widget.grid.Grid;
@@ -182,15 +184,15 @@ public class StringOverlay
      * @param modifiers Key code modifiers.
      * @return Whether this handled the key press event.
      */
-    private boolean onKeyPressed(Overlay overlay, int keyCode, int scanCode, int modifiers)
+    private boolean onKeyPressed(Overlay overlay, KeyEvent event)
     {
-        if (KeyboardUtil.isReturnOrEnter(keyCode) && this.input.isFocused())
+        if (KeyboardUtil.isReturnOrEnter(event.key()) && this.input.isFocused())
         {
             this.close();
             return true;
         }
 
-        if (KeyboardUtil.isSearching(keyCode) && this.suggestion != null)
+        if (KeyboardUtil.isSearching(event) && this.suggestion != null)
         {
             this.suggestion.onPress();
             return true;

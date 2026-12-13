@@ -1,5 +1,7 @@
 package mod.adrenix.nostalgic.client.gui.widget.input;
 
+import net.minecraft.util.Util;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import mod.adrenix.nostalgic.client.gui.tooltip.TooltipManager;
@@ -31,7 +33,6 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.Mth;
 import net.minecraft.util.StringUtil;
-import net.minecraft.util.Util;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.concurrent.TimeUnit;

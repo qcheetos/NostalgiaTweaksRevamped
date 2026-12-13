@@ -1,9 +1,10 @@
 package mod.adrenix.nostalgic.util.common.timer;
 
+import net.minecraft.util.Util;
+
 import mod.adrenix.nostalgic.NostalgicTweaks;
 import mod.adrenix.nostalgic.util.common.annotation.PublicAPI;
 import net.minecraft.util.Mth;
-import net.minecraft.util.Util;
 
 import java.util.concurrent.TimeUnit;
 

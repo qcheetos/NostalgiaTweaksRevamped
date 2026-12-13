@@ -239,7 +239,7 @@ public class TabButton extends AbstractButton<TabBuilder, TabButton>
         if (!this.isVisible())
         {
             if (isSelected)
-                RenderUtil.hLine(graphics, 0, endY - 1, GuiUtil.getScreenWidth(), LIGHT_BORDER);
+                RenderUtil.hLine(graphics, 0, endY - 1, GuiUtil.getScreenWidth(),LIGHT_BORDER.get());
 
             return;
         }
@@ -256,15 +256,15 @@ public class TabButton extends AbstractButton<TabBuilder, TabButton>
             int selectOverBackground = new Color(overBackground).brighten(0.05D).get();
 
             RenderUtil.fill(graphics, this.getX(), this.getY(), dx, dy, isHoverOrFocused ? selectOverBackground : overBackground);
-            RenderUtil.hLine(graphics, 0, endY - 1, startX, LIGHT_BORDER);
-            RenderUtil.hLine(graphics, endX, endY - 1, this.configScreen.width, LIGHT_BORDER);
+            RenderUtil.hLine(graphics, 0, endY - 1, startX,LIGHT_BORDER.get());
+            RenderUtil.hLine(graphics, endX, endY - 1, this.configScreen.width,LIGHT_BORDER.get());
         }
         else
             RenderUtil.fill(graphics, startX, startY, endX, endY, isHoverOrFocused ? overBackground : background);
 
         RenderUtil.vLine(graphics, startX, startY, endY, 0x5CFFFFFF);
         RenderUtil.hLine(graphics, startX + 1, startY, endX, 0x5CFFFFFF);
-        RenderUtil.vLine(graphics, endX - 1, startY, endY, DARK_BORDER);
+        RenderUtil.vLine(graphics, endX - 1, startY, endY,DARK_BORDER.get());
 
         int iconWidth = this.getIconManager().getWidth() + 3;
         int textWidth = GuiUtil.font().width(this.getTitle());
@@ -272,7 +272,7 @@ public class TabButton extends AbstractButton<TabBuilder, TabButton>
         int centerY = Math.round(DrawText.centerY(startY, isSelected ? height : height - 3));
 
         this.getIconManager().pos(centerX, centerY);
-        this.getIconManager().render(graphics, mouseX, mouseY, partialTick);
+        this.getIconManager().extractRenderState(graphics, mouseX, mouseY, partialTick);
 
         ChatFormatting style = isSelected ? ChatFormatting.UNDERLINE : ChatFormatting.RESET;
         Component title = Component.literal(this.getTitle().getString()).withStyle(style);
@@ -307,16 +307,16 @@ public class TabButton extends AbstractButton<TabBuilder, TabButton>
 
         RenderUtil.beginBatching();
         RenderUtil.fill(graphics, startX, startY, endX, endY, fill);
-        RenderUtil.vLine(graphics, startX, startY, endY, button.isActive() ? WHITE_BORDER : TAB_BACKGROUND);
-        RenderUtil.hLine(graphics, startX + 1, startY, endX, button.isActive() ? WHITE_BORDER : TAB_BACKGROUND);
-        RenderUtil.vLine(graphics, endX - 1, startY, endY, DARK_BORDER);
+        RenderUtil.vLine(graphics, startX, startY, endY, button.isActive() ? WHITE_BORDER.get() : TAB_BACKGROUND.get());
+        RenderUtil.hLine(graphics, startX + 1, startY, endX, button.isActive() ? WHITE_BORDER.get() : TAB_BACKGROUND.get());
+        RenderUtil.vLine(graphics, endX - 1, startY, endY,DARK_BORDER.get());
 
         float textX = DrawText.centerX(button.getX(), button.getWidth(), button.getTitle());
         float textY = DrawText.centerY(button.getY(), button.getHeight()) + 1;
         Color color = isHoveredOrFocused ? Color.LEMON_YELLOW : Color.WHITE;
 
         DrawText.begin(graphics, button.getTitle())
-            .pos(textX, textY)
+            .pos((int) textX, (int) textY)
             .color(button.isActive() ? color : Color.TAUPE_GRAY)
             .draw();
 

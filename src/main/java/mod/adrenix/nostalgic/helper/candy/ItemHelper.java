@@ -3,6 +3,7 @@ package mod.adrenix.nostalgic.helper.candy;
 import mod.adrenix.nostalgic.tweak.config.CandyTweak;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -56,9 +57,9 @@ public abstract class ItemHelper
 
         for (int i = 0; i < Math.max(0, count - 1); i++)
         {
-            double x = (double) ((float) entity.getX() + 0.01F) + Mth.nextDouble(level.random, -0.04, 0.04);
-            double y = (double) ((float) entity.getY() + 0.01F) + Mth.nextDouble(level.random, -0.04, 0.04) - (double) EntityType.ITEM.getHeight() / 2.0F;
-            double z = (double) ((float) entity.getZ() + 0.01F) + Mth.nextDouble(level.random, -0.04, 0.04);
+            double x = (double) ((float) entity.getX() + 0.01F) + Mth.nextDouble(level.getRandom(), -0.04, 0.04);
+            double y = (double) ((float) entity.getY() + 0.01F) + Mth.nextDouble(level.getRandom(), -0.04, 0.04) - (double) EntityTypes.ITEM.getHeight() / 2.0F;
+            double z = (double) ((float) entity.getZ() + 0.01F) + Mth.nextDouble(level.getRandom(), -0.04, 0.04);
 
             ItemEntity itemEntity = new ItemEntity(level, x, y, z, entity.getItem());
 

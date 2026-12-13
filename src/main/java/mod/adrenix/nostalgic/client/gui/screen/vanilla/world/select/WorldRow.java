@@ -1,5 +1,7 @@
 package mod.adrenix.nostalgic.client.gui.screen.vanilla.world.select;
 
+import net.minecraft.util.Util;
+
 import mod.adrenix.nostalgic.client.gui.widget.blank.BlankWidget;
 import mod.adrenix.nostalgic.client.gui.widget.button.ButtonRenderer;
 import mod.adrenix.nostalgic.client.gui.widget.button.ButtonWidget;
@@ -15,7 +17,6 @@ import net.minecraft.client.gui.screens.FaviconTexture;
 import net.minecraft.client.gui.screens.worldselection.WorldSelectionList;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Util;
 import net.minecraft.world.level.storage.LevelSummary;
 
 import java.time.Instant;

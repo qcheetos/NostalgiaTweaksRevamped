@@ -20,7 +20,7 @@ public interface GameplayGroup
     Container MECHANICS_CART = Container.group(MECHANICS, "mechanics_cart").color(0x8D8E93).icon(Items.MINECART).build();
     Container MECHANICS_BOAT = Container.group(MECHANICS, "mechanics_boat").color(0x896727).icon(Items.OAK_BOAT).build();
     Container MECHANICS_BLOCK = Container.group(MECHANICS, "mechanics_block").color(0x98C767).icon(Blocks.GRASS_BLOCK).build();
-    Container MECHANICS_BLOCK_BED = Container.group(MECHANICS_BLOCK, "mechanics_block_bed").color(0xC25654).icon(Blocks.RED_BED).build();
+    Container MECHANICS_BLOCK_BED = Container.group(MECHANICS_BLOCK, "mechanics_block_bed").color(0xC25654).icon(Blocks.BED.red()).build();
     Container MECHANICS_BLOCK_TNT = Container.group(MECHANICS_BLOCK, "mechanics_block_tnt").color(0xE63D14).icon(Blocks.TNT).build();
     Container MECHANICS_BLOCK_CHEST = Container.group(MECHANICS_BLOCK, "mechanics_block_chest").color(0xFFB444).icon(Blocks.CHEST).build();
     Container MECHANICS_FARMING = Container.group(MECHANICS, "mechanics_farming").color(0x69B038).icon(Items.WHEAT_SEEDS).build();
@@ -60,7 +60,7 @@ public interface GameplayGroup
     Container MOB_MONSTER_SPAWN = Container.group(MOB_MONSTER, "mob_monster_spawn").color(0x377BA8).icon(Blocks.SPAWNER).build();
     Container MOB_ANIMAL = Container.group(MOB, "mob_animal").color(0xD96927).icon(Items.TROPICAL_FISH).build();
     Container MOB_ANIMAL_SPAWN = Container.group(MOB_ANIMAL, "mob_animal_spawn").color(0x377BA8).icon(Blocks.SPAWNER).build();
-    Container MOB_ANIMAL_SHEEP = Container.group(MOB_ANIMAL, "mob_animal_sheep").color(0xFFFFFF).icon(Blocks.WHITE_WOOL).build();
+    Container MOB_ANIMAL_SHEEP = Container.group(MOB_ANIMAL, "mob_animal_sheep").color(0xFFFFFF).icon(Blocks.WOOL.white()).build();
     Container MOB_DROPS = Container.group(MOB, "mob_drops").color(0xC65C35).icon(Items.LEATHER).build();
     Container MOB_DROPS_CLASSIC = Container.group(MOB_DROPS, "mob_drops_classic").color(0xCECECE).icon(Items.FEATHER).build();
     Container MOB_DROPS_MODERN = Container.group(MOB_DROPS, "mob_drops_modern").color(0xC79E67).icon(Items.RABBIT_FOOT).build();

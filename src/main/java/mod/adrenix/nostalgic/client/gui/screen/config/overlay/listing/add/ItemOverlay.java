@@ -441,7 +441,7 @@ public class ItemOverlay<V, L extends ItemListing<V, L>>
             int startY = button.getIconY() - (isHoveredOrFocused ? 1 : 0);
 
             button.getIconManager().pos(button.getIconX(), startY);
-            button.getIconManager().render(graphics, mouseX, mouseY, partialTick);
+            button.getIconManager().extractRenderState(graphics, mouseX, mouseY, partialTick);
 
             if (isHoveredOrFocused)
                 button.getIconManager().get().setY(startY + 1);

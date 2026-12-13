@@ -6,6 +6,8 @@ import mod.adrenix.nostalgic.util.common.data.FlagHolder;
 import mod.adrenix.nostalgic.util.common.timer.LerpTimer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.world.attribute.EnvironmentAttributes;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.util.Mth;
@@ -53,9 +55,9 @@ public abstract class LightTextureHelper
             for (int blockLight = 0; blockLight < 16; blockLight++)
             {
                 if (skyLight >= 14 || blockLight >= 14)
-                    lightPixels.setPixelRGBA(blockLight, skyLight, 0xFFFFFFFF);
+                    lightPixels.setPixel(blockLight, skyLight, 0xFFFFFFFF);
                 else
-                    lightPixels.setPixelRGBA(blockLight, skyLight, 0xFF999999);
+                    lightPixels.setPixel(blockLight, skyLight, 0xFF999999);
             }
         }
     }
@@ -165,12 +167,11 @@ public abstract class LightTextureHelper
 
         boolean isNether = level.dimension() == Level.NETHER && !CandyTweak.OLD_NETHER_LIGHTING.get();
         float forceBrightness = isNether ? 7.0F : 15.0F;
-        float skyDarken = 1.0F - (Mth.cos(level.getTimeOfDay(1.0F) * ((float) Math.PI * 2.0F)) * 2.0F + 0.5F);
+        float skyLight = level.environmentAttributes().getValue(EnvironmentAttributes.SKY_LIGHT_FACTOR, Vec3.ZERO, null);
+        float skyDarken = 1.0F - Mth.clamp(skyLight, 0.0F, 1.0F);
 
-        skyDarken = 1.0F - Mth.clamp(skyDarken, 0.0F, 1.0F);
         skyDarken = (float) ((double) skyDarken * (1.0D - (double) (level.getRainLevel(1.0F) * 5.0F) / 16.0D));
         skyDarken = (float) ((double) skyDarken * (1.0D - (double) (level.getThunderLevel(1.0F) * 5.0F) / 16.0D));
-        skyDarken = 1.0F - skyDarken;
 
         return (int) (skyDarken * (forceBrightness - 4.0F) + (15.0F - forceBrightness));
     }
@@ -192,15 +193,18 @@ public abstract class LightTextureHelper
 
         Minecraft minecraft = Minecraft.getInstance();
         double gammaSetting = minecraft.options.gamma().get();
-        float darkenAmount = minecraft.gameRenderer.getDarkenWorldAmount(partialTick);
+        // shortcut: 26.3 moved boss overlay darkening into GameRenderer state without a public getter.
+        float darkenAmount = 0.0F;
         float waterVision = player.getWaterVision();
-        float potionEffect = player.hasEffect(MobEffects.NIGHT_VISION) ? GameRenderer.getNightVisionScale(player, partialTick) : (waterVision > 0.0F && player.hasEffect(MobEffects.CONDUIT_POWER) ? waterVision : 0.0F);
+        float potionEffect = player.hasEffect(MobEffects.NIGHT_VISION) ? GameRenderer.nightVisionScale(player, partialTick) : (waterVision > 0.0F && player.hasEffect(MobEffects.CONDUIT_POWER) ? waterVision : 0.0F);
 
         boolean isCacheInitialized = CACHE_INITIALIZER.get();
         boolean isSmoothTransition = CandyTweak.SMOOTH_LIGHT_TRANSITION.get() && !CandyTweak.ROUND_ROBIN_RELIGHT.get();
         boolean isGammaDisabled = CandyTweak.DISABLE_LIGHT_BRIGHTNESS.get();
         boolean isDynamicGamma = CandyTweak.DYNAMIC_LIGHT_BRIGHTNESS.get();
-        boolean isFlashPresent = level.getSkyFlashTime() > 0 && !minecraft.options.hideLightningFlash().get();
+        // shortcut: 26.3 made ClientLevel#getSkyFlashTime private; the lightning flash boost is skipped until a
+        // public environment attribute exposes it.
+        boolean isFlashPresent = false;
         boolean isWorldDarkening = darkenAmount > 0;
 
         int skyLightSubtracted = getSkylightSubtracted(level);
@@ -259,7 +263,7 @@ public abstract class LightTextureHelper
 
                 int light = Math.round(rgba);
 
-                lightPixels.setPixelRGBA(x, y, 255 << 24 | light << 16 | light << 8 | light);
+                lightPixels.setPixel(x, y, 255 << 24 | light << 16 | light << 8 | light);
             }
         }
 

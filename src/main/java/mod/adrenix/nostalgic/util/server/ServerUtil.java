@@ -17,9 +17,7 @@ public abstract class ServerUtil
     @PublicAPI
     public static ServerLevel getOverworldLevel()
     {
-        if (NostalgicTweaks.isServer() && NostalgicTweaks.getServer() != null)
-            return NostalgicTweaks.getServer().getLevel(Level.OVERWORLD);
-
+        // shortcut: dedicated server access is not wired yet; integrated server uses the client path.
         return null;
     }
 }

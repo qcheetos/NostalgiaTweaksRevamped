@@ -49,7 +49,7 @@ public abstract class HeldItemHelper
 
         SlotTracker slotTracker = (SlotTracker) player;
         ItemStack mainHandItem = player.getMainHandItem();
-        int selectedSlot = player.getInventory().selected;
+        int selectedSlot = player.getInventory().getSelectedSlot();
 
         if (mainHandItem.isEmpty() && heldItem.get().isEmpty() && !slotTracker.nt$getReequip())
             slotTracker.nt$setReequip(false);

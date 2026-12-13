@@ -1,7 +1,8 @@
 package mod.adrenix.nostalgic.helper.candy;
 
-import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.util.Util;
+
+import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.Mth;
@@ -86,7 +87,7 @@ public abstract class ExplosionHelper
                     double posX = x;
                     double posY = y;
                     double posZ = z;
-                    float border = radius * (0.7F + level.random.nextFloat() * 0.6F);
+                    float border = radius * (0.7F + level.getRandom().nextFloat() * 0.6F);
 
                     for (float i = border; i > 0.0F; i -= 0.225F)
                     {
@@ -101,7 +102,7 @@ public abstract class ExplosionHelper
             }
         }
 
-        Util.shuffle(blocks, level.random);
+        Util.shuffle(blocks, level.getRandom());
 
         for (BlockPos blockPos : blocks)
             addExplosionParticles(level, blockPos, radius, x, y, z);

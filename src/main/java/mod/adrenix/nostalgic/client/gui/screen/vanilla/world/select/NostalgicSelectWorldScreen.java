@@ -1,5 +1,7 @@
 package mod.adrenix.nostalgic.client.gui.screen.vanilla.world.select;
 
+import net.minecraft.util.Util;
+
 import mod.adrenix.nostalgic.client.gui.screen.DynamicScreen;
 import mod.adrenix.nostalgic.client.gui.widget.dynamic.DynamicWidget;
 import mod.adrenix.nostalgic.mixin.access.SelectWorldScreenAccess;
@@ -15,7 +17,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
 import net.minecraft.client.gui.screens.worldselection.WorldSelectionList;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.util.Util;
 import net.minecraft.world.level.storage.LevelSummary;
 import org.jetbrains.annotations.Nullable;
 

@@ -7,10 +7,11 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.monster.Skeleton;
-import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.monster.skeleton.Skeleton;
+import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.level.LightLayer;
 
 /**
@@ -35,8 +36,8 @@ public abstract class NightmareHelper
         {
             player.stopSleepInBed(true, true);
 
-            Monster monster = MathUtil.randomInt(0, 1) == 0 ? new Zombie(level) : new Skeleton(EntityType.SKELETON, level);
-            Entity entity = monster.getType().create(level, null, playerPos, MobSpawnType.TRIGGERED, true, false);
+            Monster monster = MathUtil.randomInt(0, 1) == 0 ? new Zombie(level) : new Skeleton(EntityTypes.SKELETON, level);
+            Entity entity = monster.getType().create(level, null, playerPos, EntitySpawnReason.TRIGGERED, true, false);
 
             if (entity != null)
                 level.addFreshEntity(entity);

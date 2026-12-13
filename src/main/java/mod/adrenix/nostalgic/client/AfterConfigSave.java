@@ -82,7 +82,7 @@ public abstract class AfterConfigSave
         else if (reloadChunks)
         {
             reloadChunks = false;
-            Minecraft.getInstance().levelRenderer.allChanged();
+            Minecraft.getInstance().levelExtractor.allChanged();
         }
     }
 

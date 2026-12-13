@@ -3,13 +3,13 @@ package mod.adrenix.nostalgic.helper.gameplay;
 import mod.adrenix.nostalgic.mixin.access.SheepAccess;
 import mod.adrenix.nostalgic.tweak.config.GameplayTweak;
 import mod.adrenix.nostalgic.tweak.factory.TweakFlag;
-import net.minecraft.util.Util;
-import net.minecraft.advancements.critereon.EntityFlagsPredicate;
-import net.minecraft.advancements.critereon.EntityPredicate;
+import net.minecraft.advancements.predicates.entity.EntityFlagsPredicate;
+import net.minecraft.advancements.predicates.entity.EntityPredicate;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.animal.sheep.Sheep;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
@@ -21,8 +21,12 @@ import net.minecraft.world.level.storage.loot.functions.EnchantedCountIncreaseFu
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.functions.SmeltItemFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProvider;
+import net.minecraft.world.level.storage.loot.providers.number.ints.UniformGenerator;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -37,6 +41,23 @@ public abstract class MobLootHelper
      * Caches an entity type and its associated loot table, so it does not have to be recalculated again.
      */
     private static final Map<EntityType<?>, EntityLoot> LOOT_MAP = new HashMap<>();
+
+    private static Holder<ContextIntProvider> singleRoll()
+    {
+        return Holder.direct(new ConstantValue(1));
+    }
+
+    private static Holder<ContextIntProvider> countBetween(int min, int max)
+    {
+        return Holder.direct(new UniformGenerator(Holder.direct(new ConstantValue(min)), Holder.direct(new ConstantValue(max))));
+    }
+
+    private static Holder<ContextFloatProvider> lootingCount()
+    {
+        return Holder.direct(new net.minecraft.world.level.storage.loot.providers.number.floats.UniformGenerator(
+            Holder.direct(new net.minecraft.world.level.storage.loot.providers.number.floats.ConstantValue(0.0F)),
+            Holder.direct(new net.minecraft.world.level.storage.loot.providers.number.floats.ConstantValue(1.0F))));
+    }
 
     /**
      * Helper record that associates an entity with its tweak controller and old loot table.
@@ -76,20 +97,20 @@ public abstract class MobLootHelper
         if (canSmelt)
         {
             return builder.withPool(LootPool.lootPool()
-                .setRolls(ConstantValue.exactly(1.0F))
+                .setRolls(singleRoll())
                 .add(LootItem.lootTableItem(item)
-                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, max)))
-                    .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F)))
+                    .apply(SetItemCountFunction.setCount(countBetween(0, max)))
+                    .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries.lookupOrThrow(Registries.ENCHANTMENT), lootingCount()))
                     .apply(SmeltItemFunction.smelted()
                         .when(LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, EntityPredicate.Builder.entity()
                             .flags(EntityFlagsPredicate.Builder.flags().setOnFire(true)))))));
         }
 
         return builder.withPool(LootPool.lootPool()
-            .setRolls(ConstantValue.exactly(1.0F))
+            .setRolls(singleRoll())
             .add(LootItem.lootTableItem(item)
-                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, max)))
-                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F)))));
+                .apply(SetItemCountFunction.setCount(countBetween(0, max)))
+                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries.lookupOrThrow(Registries.ENCHANTMENT), lootingCount()))));
     }
 
     /**
@@ -134,7 +155,6 @@ public abstract class MobLootHelper
 
     /* Tables */
 
-    private static final BiFunction<RegistryAccess, ItemLike, LootTable> WOOL_TABLE = Util.memoize((registries, item) -> makeTable(registries, item, 1));
 
     /* Helpers */
 
@@ -153,19 +173,19 @@ public abstract class MobLootHelper
         final LootTable PORK_CHOP_TABLE = makePorkTable(registries);
         final LootTable ARROW_BONE_TABLE = makeSkeletonTable(registries);
 
-        new EntityLoot(EntityType.ZOMBIFIED_PIGLIN, GameplayTweak.OLD_ZOMBIE_PIGMEN_DROPS, COOKED_PORK_CHOP_TABLE);
-        new EntityLoot(EntityType.ZOMBIE, GameplayTweak.OLD_ZOMBIE_DROPS, FEATHER_TABLE);
-        new EntityLoot(EntityType.ZOMBIE_VILLAGER, GameplayTweak.OLD_STYLE_ZOMBIE_VILLAGER_DROPS, FEATHER_TABLE);
-        new EntityLoot(EntityType.DROWNED, GameplayTweak.OLD_STYLE_DROWNED_DROPS, FEATHER_TABLE);
-        new EntityLoot(EntityType.HUSK, GameplayTweak.OLD_STYLE_HUSK_DROPS, FEATHER_TABLE);
-        new EntityLoot(EntityType.SPIDER, GameplayTweak.OLD_SPIDER_DROPS, STRING_TABLE);
-        new EntityLoot(EntityType.CAVE_SPIDER, GameplayTweak.OLD_STYLE_CAVE_SPIDER_DROPS, STRING_TABLE);
-        new EntityLoot(EntityType.COW, GameplayTweak.OLD_COW_DROPS, LEATHER_TABLE);
-        new EntityLoot(EntityType.MOOSHROOM, GameplayTweak.OLD_STYLE_MOOSHROOM_DROPS, LEATHER_TABLE);
-        new EntityLoot(EntityType.RABBIT, GameplayTweak.OLD_STYLE_RABBIT_DROPS, RABBIT_HIDE_TABLE);
-        new EntityLoot(EntityType.CHICKEN, GameplayTweak.OLD_CHICKEN_DROPS, FEATHER_TABLE);
-        new EntityLoot(EntityType.PIG, GameplayTweak.OLD_PIG_DROPS, PORK_CHOP_TABLE);
-        new EntityLoot(EntityType.STRAY, GameplayTweak.OLD_STYLE_STRAY_DROPS, ARROW_BONE_TABLE);
+        new EntityLoot(EntityTypes.ZOMBIFIED_PIGLIN, GameplayTweak.OLD_ZOMBIE_PIGMEN_DROPS, COOKED_PORK_CHOP_TABLE);
+        new EntityLoot(EntityTypes.ZOMBIE, GameplayTweak.OLD_ZOMBIE_DROPS, FEATHER_TABLE);
+        new EntityLoot(EntityTypes.ZOMBIE_VILLAGER, GameplayTweak.OLD_STYLE_ZOMBIE_VILLAGER_DROPS, FEATHER_TABLE);
+        new EntityLoot(EntityTypes.DROWNED, GameplayTweak.OLD_STYLE_DROWNED_DROPS, FEATHER_TABLE);
+        new EntityLoot(EntityTypes.HUSK, GameplayTweak.OLD_STYLE_HUSK_DROPS, FEATHER_TABLE);
+        new EntityLoot(EntityTypes.SPIDER, GameplayTweak.OLD_SPIDER_DROPS, STRING_TABLE);
+        new EntityLoot(EntityTypes.CAVE_SPIDER, GameplayTweak.OLD_STYLE_CAVE_SPIDER_DROPS, STRING_TABLE);
+        new EntityLoot(EntityTypes.COW, GameplayTweak.OLD_COW_DROPS, LEATHER_TABLE);
+        new EntityLoot(EntityTypes.MOOSHROOM, GameplayTweak.OLD_STYLE_MOOSHROOM_DROPS, LEATHER_TABLE);
+        new EntityLoot(EntityTypes.RABBIT, GameplayTweak.OLD_STYLE_RABBIT_DROPS, RABBIT_HIDE_TABLE);
+        new EntityLoot(EntityTypes.CHICKEN, GameplayTweak.OLD_CHICKEN_DROPS, FEATHER_TABLE);
+        new EntityLoot(EntityTypes.PIG, GameplayTweak.OLD_PIG_DROPS, PORK_CHOP_TABLE);
+        new EntityLoot(EntityTypes.STRAY, GameplayTweak.OLD_STYLE_STRAY_DROPS, ARROW_BONE_TABLE);
     }
 
     /**
@@ -182,13 +202,13 @@ public abstract class MobLootHelper
         if (LOOT_MAP.containsKey(entityType))
             return LOOT_MAP.get(entityType).getTable(vanilla);
 
-        if (entityType == EntityType.SHEEP && GameplayTweak.OLD_SHEEP_DROPS.get())
+        if (entityType == EntityTypes.SHEEP && GameplayTweak.OLD_SHEEP_DROPS.get())
         {
             Sheep sheep = (Sheep) entityType.tryCast(entity);
             RegistryAccess registries = entity.level().registryAccess();
 
             if (sheep != null && !sheep.isSheared())
-                return WOOL_TABLE.apply(registries, SheepAccess.NT$ITEM_BY_DYE().get(sheep.getColor()));
+                return makeTable(registries, SheepAccess.NT$ITEM_BY_DYE().get(sheep.getColor()), 1);
             else
                 return LootTable.EMPTY;
         }

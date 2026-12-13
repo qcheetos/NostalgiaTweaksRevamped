@@ -39,7 +39,7 @@ public abstract class FireBlockHelper
                 level.removeBlock(blockPos, false);
 
             if (blockState.getBlock() instanceof TntBlock)
-                TntBlock.explode(level, blockPos);
+                TntBlock.prime(level, blockPos);
         }
     }
 

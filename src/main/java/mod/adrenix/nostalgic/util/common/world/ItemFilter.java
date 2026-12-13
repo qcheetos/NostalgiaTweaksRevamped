@@ -2,6 +2,7 @@ package mod.adrenix.nostalgic.util.common.world;
 
 import mod.adrenix.nostalgic.tweak.listing.ItemListing;
 import mod.adrenix.nostalgic.tweak.listing.ItemRule;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.AbstractChestBlock;
 
@@ -76,7 +77,11 @@ public abstract class ItemFilter
      */
     public static boolean isToolLike(Item item)
     {
-        return item instanceof DiggerItem || item instanceof SwordItem;
+        return item.builtInRegistryHolder().is(ItemTags.SWORDS)
+            || item.builtInRegistryHolder().is(ItemTags.AXES)
+            || item.builtInRegistryHolder().is(ItemTags.PICKAXES)
+            || item.builtInRegistryHolder().is(ItemTags.SHOVELS)
+            || item.builtInRegistryHolder().is(ItemTags.HOES);
     }
 
     /**

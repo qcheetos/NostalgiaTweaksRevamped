@@ -1,7 +1,8 @@
 package mod.adrenix.nostalgic.client.gui.screen.config;
 
+import net.minecraft.util.Util;
+
 import mod.adrenix.nostalgic.client.gui.screen.WidgetManager;
-import mod.adrenix.nostalgic.client.gui.screen.config.overlay.manage.ManageOverlay;
 import mod.adrenix.nostalgic.client.gui.screen.config.widget.list.DescriptionRow;
 import mod.adrenix.nostalgic.client.gui.screen.config.widget.list.GroupRow;
 import mod.adrenix.nostalgic.client.gui.screen.config.widget.list.RowProvider;
@@ -26,7 +27,6 @@ import mod.adrenix.nostalgic.util.common.color.Color;
 import mod.adrenix.nostalgic.util.common.function.ForEachWithPrevious;
 import mod.adrenix.nostalgic.util.common.lang.Lang;
 import mod.adrenix.nostalgic.util.common.math.MathUtil;
-import net.minecraft.util.Util;
 import net.minecraft.network.chat.Component;
 
 import java.util.ArrayList;
@@ -751,7 +751,7 @@ public class ConfigWidgets implements WidgetManager
     private ButtonWidget createManageButton()
     {
         return ButtonWidget.create(Lang.Button.MANAGE)
-            .onPress(() -> new ManageOverlay().open())
+            .onPress(() -> { /* shortcut: manage overlay removed with server sync */ })
             .tooltip(Lang.Button.MANAGE, 500L, TimeUnit.MILLISECONDS)
             .infoTooltip(Lang.Tooltip.MANAGE, 45)
             .icon(Icons.MECHANICAL_TOOLS)

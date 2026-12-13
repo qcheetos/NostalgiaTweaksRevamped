@@ -22,6 +22,8 @@ import mod.adrenix.nostalgic.util.common.timer.FlagTimer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.ConfirmScreen;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
@@ -189,10 +191,10 @@ public class ConfigScreen extends EnhancedScreen<ConfigScreen, ConfigWidgets>
      * {@inheritDoc}
      */
     @Override
-    public void resize(Minecraft minecraft, int width, int height)
+    public void resize(int width, int height)
     {
         SCREEN_CACHE.push(this);
-        super.resize(minecraft, width, height);
+        super.resize(width, height);
         SCREEN_CACHE.pop(this);
     }
 
@@ -200,33 +202,33 @@ public class ConfigScreen extends EnhancedScreen<ConfigScreen, ConfigWidgets>
      * {@inheritDoc}
      */
     @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers)
+    public boolean keyPressed(KeyEvent event)
     {
-        if (KeyboardUtil.isGoingLeft(keyCode))
+        if (KeyboardUtil.isGoingLeft(event))
         {
             this.configWidgets.selectTabLeft();
             return true;
         }
 
-        if (KeyboardUtil.isGoingRight(keyCode))
+        if (KeyboardUtil.isGoingRight(event))
         {
             this.configWidgets.selectTabRight();
             return true;
         }
 
-        if (super.keyPressed(keyCode, scanCode, modifiers))
+        if (super.keyPressed(event))
             return true;
 
-        if (Screen.hasControlDown() && keyCode == InputConstants.KEY_Q)
+        if (InputConstants.isKeyDown(InputConstants.KEY_LCONTROL) && event.key() == InputConstants.KEY_Q)
             this.configWidgets.getFavorite().onPress();
 
-        if (Screen.hasControlDown() && keyCode == InputConstants.KEY_A)
+        if (InputConstants.isKeyDown(InputConstants.KEY_LCONTROL) && event.key() == InputConstants.KEY_A)
             this.configWidgets.getAll().onPress();
 
-        if (Screen.hasControlDown() && keyCode == InputConstants.KEY_S)
+        if (InputConstants.isKeyDown(InputConstants.KEY_LCONTROL) && event.key() == InputConstants.KEY_S)
             this.saveConfig();
 
-        if (Screen.hasControlDown() && keyCode == InputConstants.KEY_L)
+        if (InputConstants.isKeyDown(InputConstants.KEY_LCONTROL) && event.key() == InputConstants.KEY_L)
             this.visible = !this.visible;
 
         return false;
@@ -236,12 +238,12 @@ public class ConfigScreen extends EnhancedScreen<ConfigScreen, ConfigWidgets>
      * {@inheritDoc}
      */
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button)
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
     {
         if (!this.visible)
             return false;
 
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(event, doubleClick);
     }
 
     /**
@@ -271,9 +273,9 @@ public class ConfigScreen extends EnhancedScreen<ConfigScreen, ConfigWidgets>
      * {@inheritDoc}
      */
     @Override
-    public void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
-        this.renderBlurredBackground(partialTick);
+        super.extractBackground(graphics, mouseX, mouseY, partialTick);
 
         if (this.minecraft.level != null && this.visible)
             graphics.fillGradient(0, 0, this.width, this.height, 0x32101010, 0x01000000);
@@ -283,7 +285,7 @@ public class ConfigScreen extends EnhancedScreen<ConfigScreen, ConfigWidgets>
         Tooltip.setVisible(this.visible);
 
         if (this.visible)
-            super.render(graphics, mouseX, mouseY, partialTick);
+            super.extractRenderState(graphics, mouseX, mouseY, partialTick);
     }
 
     /**
@@ -342,11 +344,11 @@ public class ConfigScreen extends EnhancedScreen<ConfigScreen, ConfigWidgets>
                 if (understood)
                 {
                     ConfigScreen.this.undoAndClose();
-                    ConfigScreen.this.minecraft.setScreen(ConfigScreen.this.parentScreen);
+                    ConfigScreen.this.minecraft.gui.setScreen(ConfigScreen.this.parentScreen);
                 }
                 else
                 {
-                    ConfigScreen.this.minecraft.setScreen(ConfigScreen.this);
+                    ConfigScreen.this.minecraft.gui.setScreen(ConfigScreen.this);
                     SCREEN_CACHE.pop(ConfigScreen.this);
                 }
             }
@@ -360,6 +362,6 @@ public class ConfigScreen extends EnhancedScreen<ConfigScreen, ConfigWidgets>
         Component cancel = Lang.Affirm.QUIT_CANCEL.get();
         ConfirmScreen confirmScreen = new ConfirmScreen(new CancelConsumer(), title, body, discard, cancel);
 
-        this.minecraft.setScreen(confirmScreen);
+        this.minecraft.gui.setScreen(confirmScreen);
     }
 }

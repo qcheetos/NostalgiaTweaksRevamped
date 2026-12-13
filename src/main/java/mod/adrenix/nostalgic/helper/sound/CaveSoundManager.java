@@ -10,7 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.LightLayer;
-import net.minecraft.world.level.biome.AmbientMoodSettings;
+import net.minecraft.world.attribute.AmbientMoodSettings;
 import net.minecraft.world.level.block.AirBlock;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
@@ -35,8 +35,8 @@ public class CaveSoundManager
     public CaveSoundManager(LocalPlayer player, SoundManager soundManager)
     {
         this.player = player;
-        this.level = player.clientLevel;
-        this.randomSource = player.clientLevel.getRandom();
+        this.level = (ClientLevel) player.level();
+        this.randomSource = player.level().getRandom();
         this.soundManager = soundManager;
         this.tickCountdown = this.randomSource.nextInt(12000);
     }
@@ -84,7 +84,7 @@ public class CaveSoundManager
             double dy = blockY - this.player.getEyeY();
             double dz = blockZ - this.player.getZ();
             double normal = Math.sqrt(dx * dx + dy * dy + dz * dz);
-            double offset = normal + ambientMoodSettings.getSoundPositionOffset();
+            double offset = normal + ambientMoodSettings.soundPositionOffset();
             double x = this.player.getX() + dx / normal * offset;
             double y = this.player.getEyeY() + dy / normal * offset;
             double z = this.player.getZ() + dz / normal * offset;

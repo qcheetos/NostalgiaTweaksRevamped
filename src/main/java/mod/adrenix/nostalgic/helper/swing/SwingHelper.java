@@ -5,15 +5,27 @@ import mod.adrenix.nostalgic.tweak.config.ModTweak;
 import mod.adrenix.nostalgic.tweak.config.SwingTweak;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.DiggerItem;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.SwordItem;
 
 /**
  * This utility class is used only by the client.
  */
 public abstract class SwingHelper
 {
+    private static boolean isSword(Item item)
+    {
+        return item.builtInRegistryHolder().is(ItemTags.SWORDS);
+    }
+
+    private static boolean isDigger(Item item)
+    {
+        return item.builtInRegistryHolder().is(ItemTags.AXES)
+            || item.builtInRegistryHolder().is(ItemTags.PICKAXES)
+            || item.builtInRegistryHolder().is(ItemTags.SHOVELS)
+            || item.builtInRegistryHolder().is(ItemTags.HOES);
+    }
+
     /**
      * @return Whether a global swing speed is in effect.
      */
@@ -70,7 +82,7 @@ public abstract class SwingHelper
                 case USE -> SwingTweak.USE_SWING_SPEEDS.get().valueFrom(item);
             };
         }
-        else if (item instanceof SwordItem)
+        else if (isSword(item))
         {
             return switch (swingType)
             {
@@ -86,7 +98,7 @@ public abstract class SwingHelper
                 case USE -> SwingTweak.USE_BLOCK_SPEED.get();
             };
         }
-        else if (item instanceof DiggerItem)
+        else if (isDigger(item))
         {
             return switch (swingType)
             {

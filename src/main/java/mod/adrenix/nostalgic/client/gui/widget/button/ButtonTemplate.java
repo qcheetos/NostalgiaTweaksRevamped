@@ -1,7 +1,5 @@
 package mod.adrenix.nostalgic.client.gui.widget.button;
 
-import com.mojang.blaze3d.Blaze3D;
-
 import mod.adrenix.nostalgic.client.gui.overlay.types.color.ColorPicker;
 import mod.adrenix.nostalgic.util.client.gui.GuiUtil;
 import mod.adrenix.nostalgic.util.common.annotation.PublicAPI;
@@ -12,7 +10,7 @@ import mod.adrenix.nostalgic.util.common.function.BooleanSupplier;
 import mod.adrenix.nostalgic.util.common.lang.Lang;
 import mod.adrenix.nostalgic.util.common.lang.Translation;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Util;
+import com.mojang.blaze3d.Blaze3D;
 
 import java.nio.file.Path;
 import java.util.concurrent.TimeUnit;

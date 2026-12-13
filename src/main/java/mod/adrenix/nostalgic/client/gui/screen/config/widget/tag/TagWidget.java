@@ -105,9 +105,9 @@ public class TagWidget extends DynamicWidget<TagBuilder, TagWidget>
      * {@inheritDoc}
      */
     @Override
-    public void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
-        super.render(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
 
         if (this.isInvisible())
             return;

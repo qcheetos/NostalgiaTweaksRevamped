@@ -213,7 +213,7 @@ public class ListingWidgets<V, L extends Listing<V, L>>
      */
     public void findAndHighlight(String string, boolean smoothScroll)
     {
-        AbstractRow<?, ?> row = this.database.getFromDatabase(string);
+        AbstractRow<?, ?> row = this.database.getFirstResult(string);
 
         if (row == null)
             return;
@@ -313,6 +313,6 @@ public class ListingWidgets<V, L extends Listing<V, L>>
         if (color.isEmpty())
             return;
 
-        RenderUtil.outline(graphics, row.getX(), row.getY(), row.getWidth(), row.getHeight(), color);
+        RenderUtil.outline(graphics, row.getX(), row.getY(), row.getWidth(), row.getHeight(), color.get());
     }
 }

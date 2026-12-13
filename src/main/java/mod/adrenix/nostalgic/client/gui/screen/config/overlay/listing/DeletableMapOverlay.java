@@ -21,6 +21,7 @@ import mod.adrenix.nostalgic.util.common.function.BooleanSupplier;
 import mod.adrenix.nostalgic.util.common.lang.Lang;
 import net.minecraft.ChatFormatting;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemDisplayContext;
 
 import java.util.Collection;
 import java.util.function.Consumer;
@@ -70,7 +71,7 @@ public interface DeletableMapOverlay<V, L extends DeletableMap<V, L>> extends Li
     default IconFactory getIconFactory(String key, TextureIcon icon)
     {
         return IconWidget.create(icon)
-            .pos(1, GameUtil.isModelFlat(icon.getItem().orElse(Items.BARRIER)) ? 1 : 2)
+            .pos(1, GameUtil.isModelFlat(icon.getItem().orElse(Items.BARRIER), ItemDisplayContext.GUI) ? 1 : 2)
             .disableIf(() -> this.getMap().isDeleted(key))
             .darkenOnDisable(0.8F);
     }

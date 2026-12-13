@@ -1,5 +1,7 @@
 package mod.adrenix.nostalgic.helper.candy.light;
 
+import net.minecraft.util.Util;
+
 import mod.adrenix.nostalgic.helper.candy.block.ChestHelper;
 import mod.adrenix.nostalgic.tweak.config.CandyTweak;
 import mod.adrenix.nostalgic.util.client.timer.PartialTick;
@@ -8,9 +10,10 @@ import mod.adrenix.nostalgic.util.common.data.IntegerHolder;
 import mod.adrenix.nostalgic.util.common.data.Pair;
 import mod.adrenix.nostalgic.util.common.math.MathUtil;
 import mod.adrenix.nostalgic.util.common.world.BlockUtil;
-import net.minecraft.util.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.world.attribute.EnvironmentAttributes;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.util.Mth;
@@ -214,33 +217,8 @@ public abstract class LightingHelper
         if (level.dimensionType().hasCeiling() || !level.dimensionType().hasSkyLight())
             return 0;
 
-        float time = level.getTimeOfDay(1.0F) * ((float) Math.PI * 2.0F);
-        int skyLight = 15;
-
-        if (MathUtil.isInRange(time, 1.8235918F, 4.459594F))
-            skyLight = 4;
-        else if (MathUtil.isInRange(time, 4.459884F, 4.5061855F) || MathUtil.isInRange(time, 1.7769997F, 1.8233016F))
-            skyLight = 5;
-        else if (MathUtil.isInRange(time, 4.5064745F, 4.55252F) || MathUtil.isInRange(time, 1.7306658F, 1.7767112F))
-            skyLight = 6;
-        else if (MathUtil.isInRange(time, 4.552807F, 4.5983024F) || MathUtil.isInRange(time, 1.684883F, 1.7303787F))
-            skyLight = 7;
-        else if (MathUtil.isInRange(time, 4.598588F, 4.6440983F) || MathUtil.isInRange(time, 1.6390872F, 1.6845976F))
-            skyLight = 8;
-        else if (MathUtil.isInRange(time, 4.6443815F, 4.689612F) || MathUtil.isInRange(time, 1.5938551F, 1.6388037F))
-            skyLight = 9;
-        else if (MathUtil.isInRange(time, 4.6898937F, 4.735117F) || MathUtil.isInRange(time, 1.548349F, 1.5935733F))
-            skyLight = 10;
-        else if (MathUtil.isInRange(time, 4.7353964F, 4.7805977F) || MathUtil.isInRange(time, 1.5028657F, 1.548069F))
-            skyLight = 11;
-        else if (MathUtil.isInRange(time, 4.780876F, 4.826043F) || MathUtil.isInRange(time, 1.4571424F, 1.5025874F))
-            skyLight = 12;
-        else if (MathUtil.isInRange(time, 4.826319F, 4.8719864F) || MathUtil.isInRange(time, 1.4111987F, 1.4568661F))
-            skyLight = 13;
-        else if (MathUtil.isInRange(time, 4.8722606F, 4.9184027F) || MathUtil.isInRange(time, 1.3650552F, 1.4109247F))
-            skyLight = 14;
-
-        return skyLight;
+        float skyFactor = level.environmentAttributes().getValue(EnvironmentAttributes.SKY_LIGHT_FACTOR, Vec3.ZERO, null);
+        return Mth.clamp((int) (skyFactor * 15.0F), 0, 15);
     }
 
     /**
@@ -287,7 +265,7 @@ public abstract class LightingHelper
         if (level == null || skyLight <= 0)
             return 0;
 
-        int maxLightLevel = level.getMaxLightLevel();
+        int maxLightLevel = 15;
         int lightFromTime = TIME_SKYLIGHT.get();
         int weatherDiff = WEATHER_SKYLIGHT.get();
         int minSkyLight = Math.max(0, (level.dimensionType().hasFixedTime() ? lightFromTime : maxLightLevel) - 11);
@@ -317,14 +295,14 @@ public abstract class LightingHelper
         if (!level.dimensionType().hasSkyLight())
             return 0;
 
-        if (skyLight >= level.getMaxLightLevel() || skyLight <= 0)
+        if (skyLight >= 15 || skyLight <= 0)
             return skyLight;
 
-        while (abovePos.getY() < level.getMaxBuildHeight())
+        while (abovePos.getY() < level.getMaxY())
         {
             BlockState blockState = level.getBlockState(abovePos);
             boolean isWater = blockState.is(Blocks.WATER);
-            boolean isSolid = level.getBlockState(abovePos).getLightBlock(level, abovePos) >= level.getMaxLightLevel();
+            boolean isSolid = level.getBlockState(abovePos).getLightDampening() >= 15;
 
             if (isWater || isSolid)
                 return 0;
@@ -332,7 +310,7 @@ public abstract class LightingHelper
             abovePos = abovePos.above();
         }
 
-        return level.getMaxLightLevel();
+        return 15;
     }
 
     /**
@@ -348,7 +326,7 @@ public abstract class LightingHelper
     {
         BlockPos.MutableBlockPos mutablePos = new BlockPos.MutableBlockPos();
 
-        for (int i = chunk.getMinSection(); i < chunk.getMaxSection(); ++i)
+        for (int i = chunk.getMinSectionY(); i < chunk.getMaxSectionY(); ++i)
         {
             LevelChunkSection section = chunk.getSection(chunk.getSectionIndexFromSectionY(i));
             BlockPos blockPos = SectionPos.of(chunk.getPos(), i).origin();
@@ -396,7 +374,7 @@ public abstract class LightingHelper
 
             return relightChest || relightWater;
         }, (blockPos, blockState) -> {
-            final long packedChunk = chunk.getPos().toLong();
+            final long packedChunk = chunk.getPos().pack();
             final long packedBlock = blockPos.asLong();
 
             PACKED_CHUNK_BLOCK_QUEUE.add(new Pair<>(packedChunk, packedBlock));

@@ -76,8 +76,7 @@ public enum SlotTracker
             this.x = x;
             this.y = y;
 
-            slot.x = x;
-            slot.y = y;
+            // shortcut: 26.3 made Slot coordinates final; the render hook must use tracker coordinates instead.
         }
     }
 

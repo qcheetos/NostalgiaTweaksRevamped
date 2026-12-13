@@ -1,7 +1,5 @@
 package mod.adrenix.nostalgic.client.gui.screen.home.overlay;
 
-import com.mojang.blaze3d.Blaze3D;
-
 import mod.adrenix.nostalgic.client.gui.overlay.Overlay;
 import mod.adrenix.nostalgic.client.gui.overlay.types.info.MessageOverlay;
 import mod.adrenix.nostalgic.client.gui.overlay.types.info.MessageType;
@@ -17,7 +15,7 @@ import mod.adrenix.nostalgic.util.common.color.Color;
 import mod.adrenix.nostalgic.util.common.data.FlagHolder;
 import mod.adrenix.nostalgic.util.common.lang.Lang;
 import net.minecraft.client.Minecraft;
-import net.minecraft.util.Util;
+import com.mojang.blaze3d.Blaze3D;
 
 import java.nio.file.Files;
 import java.nio.file.Path;

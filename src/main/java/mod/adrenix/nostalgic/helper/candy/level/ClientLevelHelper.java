@@ -8,8 +8,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;
+import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * This utility class is used only by the client.
@@ -33,12 +35,12 @@ public abstract class ClientLevelHelper
     public static float getBiomeTemperature()
     {
         LocalPlayer player = Minecraft.getInstance().player;
-        Camera camera = Minecraft.getInstance().gameRenderer.getMainCamera();
+        Camera camera = Minecraft.getInstance().gameRenderer.mainCamera();
 
         if (player == null)
             return 0.0F;
 
-        float temperature = player.level().getBiome(camera.getBlockPosition()).value().getBaseTemperature();
+        float temperature = player.level().getBiome(camera.blockPosition()).value().getBaseTemperature();
 
         if (Float.isNaN(BIOME_TEMPERATURE.get()))
             BIOME_TEMPERATURE.set(temperature);
@@ -63,8 +65,7 @@ public abstract class ClientLevelHelper
             return new float[] { 0.0F, 0.0F, 0.0F };
 
         float partialTick = PartialTick.get();
-        float timeOfDay = level.getTimeOfDay(partialTick);
-        float boundedTime = Mth.clamp(Mth.cos(timeOfDay * ((float) Math.PI * 2)) * 2.0F + 0.5F, 0.0F, 1.0F);
+        float boundedTime = level.environmentAttributes().getValue(EnvironmentAttributes.SKY_LIGHT_FACTOR, Vec3.ZERO, null);
 
         float rain = 1.0F - level.getRainLevel(partialTick) + 0.4F;
         float thunder = 1.0F - level.getThunderLevel(partialTick) + 0.2F;

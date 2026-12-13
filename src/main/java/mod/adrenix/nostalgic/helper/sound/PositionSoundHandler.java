@@ -109,7 +109,7 @@ public class PositionSoundHandler
      */
     RandomSource randomSource()
     {
-        return this.level.random;
+        return this.level.getRandom();
     }
 
     /**

@@ -2,6 +2,7 @@ package mod.adrenix.nostalgic.helper.gameplay;
 
 import mod.adrenix.nostalgic.mixin.access.SheepAccess;
 import mod.adrenix.nostalgic.tweak.config.GameplayTweak;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Mob;
@@ -54,7 +55,7 @@ public abstract class SheepHelper
     public static void punch(Sheep sheep, Level level, DamageSource damageSource, RandomSource randomSource)
     {
         boolean isHurtByPlayer = damageSource.getEntity() instanceof Player;
-        boolean canShearSheep = sheep.readyForShearing() && !level.isClientSide;
+        boolean canShearSheep = sheep.readyForShearing() && !level.isClientSide();
 
         if (!isHurtByPlayer || !canShearSheep)
             return;
@@ -65,7 +66,7 @@ public abstract class SheepHelper
 
         for (int i = 0; i < cap; i++)
         {
-            ItemEntity itemEntity = sheep.spawnAtLocation(SheepAccess.NT$ITEM_BY_DYE().get(sheep.getColor()), 1);
+            ItemEntity itemEntity = sheep.spawnAtLocation((ServerLevel) level, SheepAccess.NT$ITEM_BY_DYE().get(sheep.getColor()));
 
             if (itemEntity == null)
                 continue;

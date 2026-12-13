@@ -2,7 +2,7 @@ package mod.adrenix.nostalgic.client;
 
 import mod.adrenix.nostalgic.util.common.LocateResource;
 import net.minecraft.core.Registry;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 
@@ -30,6 +30,6 @@ public abstract class ClientSound
 
     private static SoundEvent register(Identifier location)
     {
-        return Registry.register(Registries.SOUND_EVENT, location, SoundEvent.createVariableRangeEvent(location));
+        return Registry.register(BuiltInRegistries.SOUND_EVENT, location, SoundEvent.createVariableRangeEvent(location));
     }
 }

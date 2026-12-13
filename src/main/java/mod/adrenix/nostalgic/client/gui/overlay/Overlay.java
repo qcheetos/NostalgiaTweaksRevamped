@@ -1019,6 +1019,8 @@ public class Overlay extends Screen implements RelativeLayout, WidgetHolder, Par
 
         int button = event.button();
 
+        NostalgicTweaks.LOGGER.debug(String.format("mouseX: %s | mouseY: %s", mouseX, mouseY));
+
         boolean isWidgetClicked = this.isEventListened(widget -> {
             if (this.widgets.external.contains(widget) && !this.isMouseInsideWindow(mouseX, mouseY))
                 return false;

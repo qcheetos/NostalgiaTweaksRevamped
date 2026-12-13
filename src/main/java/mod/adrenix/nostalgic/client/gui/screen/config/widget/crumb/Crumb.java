@@ -197,7 +197,7 @@ class Crumb
      * @param mouseY      The current y-coordinate of the mouse.
      * @param partialTick The normalized progress made between two ticks [0.0F, 1.0F].
      */
-    public void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         MutableComponent title = Component.literal(this.container.toString());
 
@@ -212,7 +212,7 @@ class Crumb
         int color = this.container.getColor().get();
 
         this.icon.pos(x, y);
-        this.icon.render(graphics, mouseX, mouseY, partialTick);
+        this.icon.extractRenderState(graphics, mouseX, mouseY, partialTick);
 
         int nextX = DrawText.begin(graphics, title).pos(this.icon.getEndX() + this.padding, y).color(color).draw();
 

@@ -21,7 +21,7 @@ public interface SoundGroup
     // Block Sound
 
     Container BLOCK = Container.group(Category.SOUND, "block").color(0xCC8663).icon(Blocks.JUKEBOX).build();
-    Container BLOCK_BED = Container.group(BLOCK, "block_bed").color(0xDB433B).icon(Blocks.RED_BED).build();
+    Container BLOCK_BED = Container.group(BLOCK, "block_bed").color(0xDB433B).icon(Blocks.BED.red()).build();
     Container BLOCK_LAVA = Container.group(BLOCK, "block_lava").color(0xE38629).icon(Items.LAVA_BUCKET).build();
     Container BLOCK_CHEST = Container.group(BLOCK, "block_chest").color(0xFFB444).icon(Blocks.CHEST).build();
     Container BLOCK_FURNACE = Container.group(BLOCK, "block_furnace").color(0x8B8B8B).icon(Blocks.FURNACE).build();

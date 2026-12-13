@@ -13,6 +13,7 @@ import mod.adrenix.nostalgic.util.common.data.CacheValue;
 import mod.adrenix.nostalgic.util.common.function.ForEachWithPrevious;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import org.jetbrains.annotations.Nullable;
@@ -121,12 +122,12 @@ public class CrumbWidget extends DynamicWidget<CrumbBuilder, CrumbWidget>
      * {@inheritDoc}
      */
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button)
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
     {
-        if (this.isInvalidClick(mouseX, mouseY, button))
+        if (this.isInvalidClick(event))
             return false;
 
-        Optional<Crumb> clicked = this.crumbs.stream().filter(crumb -> crumb.isMouseOver(mouseX, mouseY)).findFirst();
+        Optional<Crumb> clicked = this.crumbs.stream().filter(crumb -> crumb.isMouseOver(event.x(), event.y())).findFirst();
 
         if (clicked.isPresent())
         {
@@ -143,16 +144,16 @@ public class CrumbWidget extends DynamicWidget<CrumbBuilder, CrumbWidget>
      * {@inheritDoc}
      */
     @Override
-    public void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
-        super.render(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
 
         if (this.isInvisible())
             return;
 
         RenderUtil.beginBatching();
 
-        this.crumbs.forEach(crumb -> crumb.render(graphics, mouseX, mouseY, partialTick));
+        this.crumbs.forEach(crumb -> crumb.extractRenderState(graphics, mouseX, mouseY, partialTick));
         this.renderDebug(graphics);
 
         RenderUtil.endBatching();

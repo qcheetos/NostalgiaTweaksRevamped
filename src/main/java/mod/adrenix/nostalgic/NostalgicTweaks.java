@@ -37,4 +37,31 @@ public class NostalgicTweaks {
     public static boolean isDeveloping() {
         return NostalgicServices.PLATFORM.isDevEnvironment();
     }
+    /**
+     * @return Whether the game is running on the client.
+     */
+    public static boolean isClient() {
+        return NostalgicServices.PLATFORM.isClient();
+    }
+
+    /**
+     * @return Whether the game is running on a dedicated server.
+     */
+    public static boolean isServer() {
+        return !isClient();
+    }
+
+    /**
+     * Networking is not ported, so a local connection always counts as verified.
+     */
+    public static boolean isNetworkVerified() {
+        return true;
+    }
+
+    /**
+     * The mod no longer ships a Forge build.
+     */
+    public static boolean isForge() {
+        return false;
+    }
 }

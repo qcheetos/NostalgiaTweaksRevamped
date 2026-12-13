@@ -120,6 +120,8 @@ public interface DynamicScreen<T extends Screen> extends WidgetHolder, ParentHol
      * @return Whether this method handled the mouse being clicked.
      */
     default boolean isMouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        NostalgicTweaks.LOGGER.debug(String.format("mouseX: %s | mouseY: %s", event.x(), event.y()));
+
         boolean isWidgetClicked = false;
 
         for (DynamicWidget<?, ?> widget : this.getWidgets()) {

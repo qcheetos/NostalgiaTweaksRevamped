@@ -8,6 +8,7 @@ import mod.adrenix.nostalgic.util.client.GameUtil;
 import mod.adrenix.nostalgic.util.common.data.Holder;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -73,10 +74,10 @@ public abstract class PlayerArmHelper
             poseStack.translate(flip * 0.56F, -0.52F + equippedProgress * -0.6F, -0.72F);
             poseStack.translate(flip * x, y, z);
 
-            if (!GameUtil.isModelFlat(holding))
+            if (!GameUtil.isModelFlat(holding, ItemDisplayContext.FIRST_PERSON_RIGHT_HAND))
             {
-                poseStack.mulPose(Axis.YP.rotationDegrees(flip * Mth.sin(Mth.sqrt(swingProgress) * (float) Math.PI) * 80.0F));
-                poseStack.mulPose(Axis.XP.rotationDegrees(flip * -Mth.sin(swingProgress * swingProgress * (float) Math.PI) * 20.0F));
+                poseStack.rotate(Axis.YP, flip * Mth.sin(Mth.sqrt(swingProgress) * (float) Math.PI) * 80.0F * Mth.DEG_TO_RAD);
+                poseStack.rotate(Axis.XP, flip * -Mth.sin(swingProgress * swingProgress * (float) Math.PI) * 20.0F * Mth.DEG_TO_RAD);
             }
 
             return true;

@@ -44,7 +44,7 @@ public abstract class WidgetHelper
      */
     public static boolean isOldStyleTabs()
     {
-        return Minecraft.getInstance().screen instanceof CreateWorldScreen && CandyTweak.OLD_STYLE_CREATE_WORLD_TABS.get();
+        return Minecraft.getInstance().gui.screen() instanceof CreateWorldScreen && CandyTweak.OLD_STYLE_CREATE_WORLD_TABS.get();
     }
 
     /**
@@ -67,7 +67,7 @@ public abstract class WidgetHelper
         int maxX = widget.getX() + widget.getWidth() - 1;
         int maxY = widget.getY() + widget.getHeight();
 
-        WidgetBackground.BUTTON.render(graphics, sprite, widget.getX(), widget.getY(), widget.getWidth() - 1, widget.getHeight());
+        WidgetBackground.BUTTON.extractRenderState(graphics, sprite, widget.getX(), widget.getY(), widget.getWidth() - 1, widget.getHeight());
         AbstractWidgetAccess.nt$renderScrollingString(graphics, GuiUtil.font(), widget.getMessage(), minX, minY, maxX, maxY, color);
     }
 }

@@ -1,10 +1,11 @@
 package mod.adrenix.nostalgic.util.common.io;
 
+import net.minecraft.util.Util;
+
 import com.google.common.collect.Lists;
 import mod.adrenix.nostalgic.NostalgicTweaks;
 import mod.adrenix.nostalgic.services.NostalgicServices;
 import mod.adrenix.nostalgic.util.common.annotation.PublicAPI;
-import net.minecraft.util.Util;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.IOException;
@@ -106,9 +107,9 @@ public abstract class PathUtil {
 //     * @return Whether the file is a mod config backup file.
 //     */
 //    @PublicAPI
-//    public static boolean isBackupFile(Path path) {
-//        return !Files.isDirectory(path) && path.getFileName().toString().matches(BackupFile.FILE_REGEX);
-//    }
+    public static boolean isBackupFile(Path path) {
+        return !Files.isDirectory(path) && path.getFileName().toString().matches(BackupFile.FILE_REGEX);
+    }
 
     /**
      * Check if the given file ends in a {@code .json} extension.

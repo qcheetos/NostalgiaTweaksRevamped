@@ -241,7 +241,7 @@ public class NostalgicTitleScreen extends TitleScreen implements DynamicScreen<N
         String minecraft = GameUtil.getVersion();//CandyTweak.TITLE_VERSION_TEXT.parse(GameUtil.getVersion());
 
         if (Minecraft.checkModStatus().shouldReportAsModified()/*!CandyTweak.REMOVE_TITLE_MOD_LOADER_TEXT.get()*/) //TODO
-            minecraft = minecraft + Lang.Vanilla.MENU_MODDED.getString();
+            minecraft = minecraft + "/" + "release" + Lang.Vanilla.MENU_MODDED.getString();
 
         int versionColor = /*CandyTweak.OLD_TITLE_BACKGROUND.get() && !minecraft.contains("§") ? 5263440 :*/ 0xFFFFFFFF; //TODO
         int height =/* CandyTweak.TITLE_BOTTOM_LEFT_TEXT.get() ? this.height - 10 :*/ 2; //TODO

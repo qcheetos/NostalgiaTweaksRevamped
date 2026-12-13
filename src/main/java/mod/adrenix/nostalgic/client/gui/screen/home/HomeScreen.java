@@ -1,5 +1,7 @@
 package mod.adrenix.nostalgic.client.gui.screen.home;
 
+import net.minecraft.util.Util;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import mod.adrenix.nostalgic.client.gui.GearSpinner;
 import mod.adrenix.nostalgic.client.gui.screen.EnhancedScreen;
@@ -15,7 +17,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.util.Mth;
-import net.minecraft.util.Util;
 import org.jetbrains.annotations.Nullable;
 
 //import mod.adrenix.nostalgic.tweak.config.ModTweak;

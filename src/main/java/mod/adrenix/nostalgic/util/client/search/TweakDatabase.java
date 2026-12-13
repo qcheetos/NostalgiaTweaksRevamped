@@ -3,9 +3,11 @@ package mod.adrenix.nostalgic.util.client.search;
 import mod.adrenix.nostalgic.tweak.factory.Tweak;
 import mod.adrenix.nostalgic.tweak.factory.TweakPool;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 /**
  * The tweak database is prebuilt and cached to improve performance when searching for a query. New instances of this
@@ -27,7 +29,13 @@ public class TweakDatabase extends Database<Tweak<?>>
             this.map.clear();
 
         TweakPool.filter(Tweak::isNotIgnored)
-            .forEach(tweak -> this.map.put(tweak.getTranslation().getString().toLowerCase(), tweak));
+            .forEach(tweak -> this.map.computeIfAbsent(tweak.getTranslation().getString().toLowerCase(), key -> new ArrayList<>()).add(tweak));
+    }
+
+    @Override
+    public Map<String, List<Tweak<?>>> getDatabase()
+    {
+        return this.map;
     }
 
     /**
@@ -42,17 +50,6 @@ public class TweakDatabase extends Database<Tweak<?>>
     }
 
     @Override
-    public Map<String, Tweak<?>> getDatabase()
-    {
-        Optional<SearchTag> tag = SearchTag.get(this.lastQuery);
-
-        if (tag.isPresent())
-            return tag.get().getMap();
-
-        return this.map;
-    }
-
-    @Override
     public List<Map.Entry<Tweak<?>, Double>> findEntries(String query, double threshold)
     {
         this.lastQuery = query;
@@ -61,7 +58,18 @@ public class TweakDatabase extends Database<Tweak<?>>
         this.setThreshold(threshold);
 
         String trimmed = query.toLowerCase().replaceFirst("#\\w+", "").trim();
-        List<Map.Entry<Tweak<?>, Double>> results = this.levenshtein().apply(trimmed);
+        Optional<SearchTag> tag = SearchTag.get(this.lastQuery);
+        List<Map.Entry<Tweak<?>, Double>> results;
+
+        if (tag.isPresent())
+        {
+            Map<String, List<Tweak<?>>> tagged = tag.get().getMap().entrySet().stream()
+                .collect(Collectors.toMap(Map.Entry::getKey, entry -> List.of(entry.getValue())));
+
+            results = LevenshteinResult.with(tagged, this.threshold).apply(trimmed);
+        }
+        else
+            results = this.levenshtein().apply(trimmed);
 
         if (trimmed.isEmpty() || trimmed.isBlank())
             results.sort(Map.Entry.comparingByKey(Tweak::compareTranslationName));

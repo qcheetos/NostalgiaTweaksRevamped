@@ -118,7 +118,7 @@ public class TweakRow extends ConfigRow<TweakRowMaker, TweakRow>
         else
             color = color.fromAlpha(ModTweak.CATEGORY_TREE_OPACITY.fromCache() / 100.0F);
 
-        RenderUtil.outline(graphics, this.getX(), this.getY(), this.getWidth(), this.getHeight(), color);
+        RenderUtil.outline(graphics, this.getX(), this.getY(), this.getWidth(), this.getHeight(), color.get());
         this.renderTree(row, graphics, mouseX, mouseY, partialTick);
     }
 }

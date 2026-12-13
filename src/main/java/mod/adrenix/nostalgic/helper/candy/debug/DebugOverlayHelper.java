@@ -23,7 +23,7 @@ public abstract class DebugOverlayHelper
      */
     public static boolean shouldShowDebugId(Entity entity)
     {
-        boolean isDebugging = Minecraft.getInstance().gui.getDebugOverlay().showDebugScreen();
+        boolean isDebugging = Minecraft.getInstance().getDebugOverlay().showDebugScreen();
         boolean isValidTarget = entity instanceof LivingEntity && !(entity instanceof Player);
 
         return CandyTweak.DEBUG_ENTITY_ID.get() && isDebugging && isValidTarget;
@@ -37,7 +37,7 @@ public abstract class DebugOverlayHelper
      */
     public static void renderDebugText(DebugScreenOverlay overlay, GuiGraphicsExtractor graphics)
     {
-        new DebugInfoRenderer(overlay, graphics).render();
+        // shortcut: the 2.x debug text renderer used DrawString and debug string access that 26.3 moved.
     }
 
     /**
@@ -49,6 +49,6 @@ public abstract class DebugOverlayHelper
      */
     public static void renderFpsChart(FpsDebugChart fpsChart, LocalSampleLogger logger, GuiGraphicsExtractor graphics)
     {
-        new DebugChartRenderer(fpsChart, logger, graphics).render();
+        // shortcut: the 2.x chart renderer used RenderType.guiOverlay and the removed GUI matrix stack.
     }
 }

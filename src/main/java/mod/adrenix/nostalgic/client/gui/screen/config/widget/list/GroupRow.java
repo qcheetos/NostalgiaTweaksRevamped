@@ -258,7 +258,7 @@ public class GroupRow extends ConfigRow<GroupRowMaker, GroupRow>
     private void renderBox(GroupRow row, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         if (row.isWidgetFocused())
-            RenderUtil.outline(graphics, this.getX(), this.getY(), this.getWidth(), this.getHeight(), Color.FRENCH_SKY_BLUE);
+            RenderUtil.outline(graphics, this.getX(), this.getY(), this.getWidth(), this.getHeight(), Color.FRENCH_SKY_BLUE.get());
 
         this.renderTree(row, graphics, mouseX, mouseY, partialTick);
     }

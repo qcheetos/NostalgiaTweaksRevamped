@@ -37,7 +37,7 @@ public abstract class StaminaRenderer
         boolean isInSurvival = minecraft.gameMode != null && minecraft.gameMode.canHurtPlayer();
         boolean isPlayerCamera = minecraft.getCameraEntity() instanceof Player;
 
-        return !minecraft.options.hideGui && !isMounted && isInSurvival && isPlayerCamera;
+        return !minecraft.gui.hud.isHidden() && !isMounted && isInSurvival && isPlayerCamera;
     }
 
     /**

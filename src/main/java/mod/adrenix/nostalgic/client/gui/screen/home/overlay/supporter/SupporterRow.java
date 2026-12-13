@@ -1,5 +1,7 @@
 package mod.adrenix.nostalgic.client.gui.screen.home.overlay.supporter;
 
+import net.minecraft.util.Util;
+
 import mod.adrenix.nostalgic.client.gui.GearSpinner;
 import mod.adrenix.nostalgic.client.gui.overlay.Overlay;
 import mod.adrenix.nostalgic.client.gui.widget.blank.BlankWidget;
@@ -28,7 +30,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.PlayerFaceExtractor;
 import net.minecraft.client.renderer.PlayerSkinRenderCache;
 import net.minecraft.util.Mth;
-import net.minecraft.util.Util;
 import net.minecraft.world.item.component.ResolvableProfile;
 
 import java.math.BigInteger;

@@ -20,7 +20,7 @@ public interface CandyGroup
     Container BLOCK_HITBOX_OVERLAY_ANIMATION = Container.group(BLOCK_HITBOX_OVERLAY, "block_hitbox_overlay_animation").color(0x00AEDD).icon(Icons.PLAYER_CONTROLS).build();
     Container BLOCK_CHEST = Container.group(BLOCK, "block_chest").color(0xFFB444).icon(Blocks.CHEST).build();
     Container BLOCK_TORCH = Container.group(BLOCK, "block_torch").color(0xFFD800).icon(Blocks.TORCH).build();
-    Container BLOCK_BED = Container.group(BLOCK, "block_bed").color(0xFB4A4C).icon(Items.RED_BED).build();
+    Container BLOCK_BED = Container.group(BLOCK, "block_bed").color(0xFB4A4C).icon(Items.BED.red()).build();
 
     // Interface
 

@@ -1,7 +1,6 @@
 package mod.adrenix.nostalgic.helper.candy;
 
 import mod.adrenix.nostalgic.tweak.config.CandyTweak;
-import mod.adrenix.nostalgic.util.client.CameraUtil;
 import mod.adrenix.nostalgic.util.client.GameUtil;
 import mod.adrenix.nostalgic.util.common.math.MathUtil;
 import net.minecraft.client.Minecraft;
@@ -120,7 +119,7 @@ public abstract class ParticleHelper
     {
         boolean isEffectParticle = typeEqualTo(type, ParticleTypes.ENTITY_EFFECT);
 
-        if (!CandyTweak.HIDE_FIRST_PERSON_MAGIC_PARTICLES.get() || !CameraUtil.isFirstPerson() || !isEffectParticle)
+        if (!CandyTweak.HIDE_FIRST_PERSON_MAGIC_PARTICLES.get() || !Minecraft.getInstance().options.getCameraType().isFirstPerson() || !isEffectParticle)
             return particle;
 
         LocalPlayer player = Minecraft.getInstance().player;

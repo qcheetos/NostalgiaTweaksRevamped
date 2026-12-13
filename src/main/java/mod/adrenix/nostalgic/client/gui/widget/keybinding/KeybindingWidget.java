@@ -7,26 +7,13 @@ import mod.adrenix.nostalgic.util.client.KeyboardUtil;
 import mod.adrenix.nostalgic.util.common.lang.Lang;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.Minecraft;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 
 import java.util.function.Consumer;
 
 public class KeybindingWidget extends AbstractButton<KeybindingBuilder, KeybindingWidget>
 {
-    /* Builder */
-
-    /**
-     * Create a new {@link KeybindingWidget}.
-     *
-     * @param tweak A {@link TweakBinding} instance.
-     * @return A new {@link KeybindingBuilder} instance.
-     */
-    public static KeybindingBuilder create(TweakBinding tweak)
-    {
-        return new KeybindingBuilder(tweak);
-    }
-
     /* Fields */
 
     private final TweakBinding tweak;
@@ -47,13 +34,24 @@ public class KeybindingWidget extends AbstractButton<KeybindingBuilder, Keybindi
     /* Methods */
 
     /**
+     * Create a new {@link KeybindingWidget}.
+     *
+     * @param tweak A {@link TweakBinding} instance.
+     * @return A new {@link KeybindingBuilder} instance.
+     */
+    public static KeybindingBuilder create(TweakBinding tweak)
+    {
+        return new KeybindingBuilder(tweak);
+    }
+
+    /**
      * Reset the key mapping associated with this controller.
      */
     public void reset()
     {
         InputConstants.Key defaultKey = this.mapping.getDefaultKey();
 
-        Minecraft.getInstance().options.setKey(this.mapping, defaultKey);
+        this.mapping.setKey(defaultKey);
         this.tweak.setCacheAndDiskThenSave(defaultKey.getValue());
         KeyMapping.resetMapping();
 
@@ -70,14 +68,14 @@ public class KeybindingWidget extends AbstractButton<KeybindingBuilder, Keybindi
     {
         if (KeyboardUtil.isEsc(keyCode))
         {
-            Minecraft.getInstance().options.setKey(this.mapping, InputConstants.UNKNOWN);
+            this.mapping.setKey(InputConstants.UNKNOWN);
             this.tweak.setCacheAndDiskThenSave(InputConstants.UNKNOWN.getValue());
         }
         else
         {
-            InputConstants.Key key = InputConstants.getKey(keyCode, scanCode);
+            InputConstants.Key key = InputConstants.Type.KEYBOARD.getOrCreate(keyCode);
 
-            Minecraft.getInstance().options.setKey(this.mapping, key);
+            this.mapping.setKey(key);
             this.tweak.setCacheAndDiskThenSave(key.getValue());
         }
 
@@ -112,11 +110,11 @@ public class KeybindingWidget extends AbstractButton<KeybindingBuilder, Keybindi
      * {@inheritDoc}
      */
     @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers)
+    public boolean keyPressed(KeyEvent event)
     {
-        if (this.isFocused() && this.isActive() && modifiers == 0)
+        if (this.isFocused() && this.isActive() && event.modifiers() == 0)
         {
-            this.setKey(keyCode, scanCode);
+            this.setKey(event.key(), event.keycode());
             this.setFocused(false);
 
             return true;

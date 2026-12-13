@@ -114,7 +114,7 @@ public class SliderTweak
             return;
 
         if (slider.isInactive())
-            RenderSystem.setShaderColor(0.3F, 0.3F, 0.3F, 1.0F);
+            return;
 
         int value = this.valueSupplier.get().intValue();
         int x = slider.getX() + (slider.getWidth() / 2) - 45;

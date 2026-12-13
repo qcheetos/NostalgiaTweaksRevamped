@@ -1,8 +1,9 @@
 package mod.adrenix.nostalgic.util.client.search;
 
+import net.minecraft.util.Util;
+
 import mod.adrenix.nostalgic.util.client.search.algorithm.NormalizedLevenshtein;
 import mod.adrenix.nostalgic.util.common.ThreadMaker;
-import net.minecraft.util.Util;
 
 import java.util.*;
 import java.util.concurrent.CompletableFuture;

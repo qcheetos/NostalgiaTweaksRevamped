@@ -10,6 +10,7 @@ import mod.adrenix.nostalgic.util.common.color.Color;
 import mod.adrenix.nostalgic.util.common.function.BooleanSupplier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextColor;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
@@ -266,7 +267,7 @@ public class TextBuilder extends DynamicBuilder<TextBuilder, TextWidget>
      */
     @PublicAPI
     public TextBuilder color(ChatFormatting formatting) {
-        return this.color(Color.fromFormatting(formatting).get());
+        return this.color(Optional.ofNullable(TextColor.fromLegacyFormat(formatting)).map(TextColor::getValue).orElse(Color.WHITE.get()));
     }
 
     /**
@@ -299,7 +300,7 @@ public class TextBuilder extends DynamicBuilder<TextBuilder, TextWidget>
      */
     @PublicAPI
     public TextBuilder background(ChatFormatting formatting) {
-        return this.color(Color.fromFormatting(formatting).get());
+        return this.color(Optional.ofNullable(TextColor.fromLegacyFormat(formatting)).map(TextColor::getValue).orElse(Color.WHITE.get()));
     }
 
     /**
