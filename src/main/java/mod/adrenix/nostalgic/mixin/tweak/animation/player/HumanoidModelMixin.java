@@ -24,15 +24,17 @@ public abstract class HumanoidModelMixin
     /* Injections */
 
     /**
-     * Applies the classic walking animation to player entities. 26.3 moved the arm swing math into the render state
-     * setup, but the attack swing is still applied at the same point of the animation order.
+     * Applies the classic walking animation to player entities. The 2.x port applies the arms right after the walking
+     * arm swing, before the arm poses, the attack swing, and the crouching offsets. The fourth model part x rotation in
+     * the setup is the left walking arm, which keeps the same animation order in 26.3.
      */
     @Inject(
         method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V",
         at = @At(
+            ordinal = 3,
             shift = At.Shift.AFTER,
-            value = "INVOKE",
-            target = "Lnet/minecraft/client/model/HumanoidModel;setupAttackAnimation(Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V"
+            value = "FIELD",
+            target = "Lnet/minecraft/client/model/geom/ModelPart;xRot:F"
         )
     )
     private void nt_player_animation$setupClassicWalkingAnimation(HumanoidRenderState state, CallbackInfo callback)
