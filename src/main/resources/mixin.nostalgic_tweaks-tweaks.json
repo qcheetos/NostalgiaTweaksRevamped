@@ -5,6 +5,9 @@
   "minVersion": "0.8",
   "client": [
     "animation.arm_sway.FirstPersonHandsAndItemsRendererMixin",
+    "animation.boat.AbstractBoatMixin",
+    "animation.boat.AbstractBoatModelMixin",
+    "animation.boat.FirstPersonHandsAndItemsMixin",
     "animation.entity.LivingEntityRendererMixin",
     "animation.entity.MobMixin",
     "animation.ghast_charge.GhastRendererMixin",

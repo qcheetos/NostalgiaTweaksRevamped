@@ -44,7 +44,7 @@ Generated from tweak field declarations and en_us lang. `jsonId` is what the tes
 
 `animation.boat`
 
-- [ ] Hide Boat Paddles (`hideBoatRowing`)
+- [x] Hide Boat Paddles (`hideBoatRowing`)
 
 ## Animation > Player Animations
 
