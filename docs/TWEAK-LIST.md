@@ -528,7 +528,7 @@ Generated from tweak field declarations and en_us lang. `jsonId` is what the tes
 - [ ] Disable Light Flickering (`disableLightFlicker`)
 - [ ] Inverted Block Lighting (`invertedBlockLighting`)
 - [ ] Old Leaves Lighting (`oldLeavesLighting`)
-- [ ] Old Water Lighting (`oldWaterLighting`)
+- [x] Old Water Lighting (`oldWaterLighting`)
 - [ ] Chest Light Blocking (`chestLightBlock`)
 
 ## Eye Candy > Lighting Candy > World Lighting > Light Engine
