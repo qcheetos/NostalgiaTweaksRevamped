@@ -9,7 +9,8 @@ import net.minecraft.util.Mth;
 public abstract class GhastChargeHelper
 {
     /**
-     * Apply a Ghast squishing animation.
+     * Apply a Ghast squishing animation. 26.3 bakes the 4.5 model scale into the ghast layer, so only the squish ratio
+     * is applied here; 2.x applied the absolute scale because the renderer owned the 4.5 multiplier.
      *
      * @param chargeTicks The ghast attack counter plus the partial tick progress.
      * @param poseStack   The {@link PoseStack} instance.
@@ -22,7 +23,8 @@ public abstract class GhastChargeHelper
 
         float vertical = (8.0F + squish) / 2.0F;
         float horizontal = (8.0F + 1.0F / squish) / 2.0F;
+        float base = 4.5F;
 
-        poseStack.scale(horizontal, vertical, horizontal);
+        poseStack.scale(horizontal / base, vertical / base, horizontal / base);
     }
 }
