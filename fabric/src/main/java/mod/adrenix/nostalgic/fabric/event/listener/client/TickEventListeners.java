@@ -14,5 +14,6 @@ public abstract class TickEventListeners {
 
         ClientTickEvents.START_CLIENT_TICK.register(TickEventCallbacks::onPreTick);
         ClientTickEvents.END_CLIENT_TICK.register(ClientKeyMapping::tick);
+        ClientTickEvents.END_CLIENT_TICK.register(TickEventCallbacks::onPostTick);
     }
 }
