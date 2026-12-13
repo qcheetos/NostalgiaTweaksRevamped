@@ -9,6 +9,9 @@ import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Player.class)
 public abstract class PlayerImpl extends LivingEntity implements SlotTracker
@@ -77,5 +80,32 @@ public abstract class PlayerImpl extends LivingEntity implements SlotTracker
     public float nt$getPrevCameraPitch()
     {
         return this.nt$prevCameraPitch;
+    }
+
+    /**
+     * Updates camera pitching when the player moves up and down. 26.3 keeps the inventory tick in {@code Player.aiStep},
+     * so the update is anchored to the same point in the tick.
+     */
+    @Inject(
+        method = "aiStep",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/world/entity/player/Inventory;tick()V"
+        )
+    )
+    private void nt_camera_pitching$onPlayerAiStep(CallbackInfo callback)
+    {
+        this.nt$setPrevCameraPitch(this.nt$getCameraPitch());
+
+        double deltaY = this.getDeltaMovement().y;
+        float rotation = (float) (Math.atan(-deltaY * 0.20000000298023224D) * 15.0D);
+        boolean isGrounded = deltaY < -0.07 && deltaY > -0.08 && !this.getBlockStateOn().isAir();
+
+        if (this.onGround() || this.getHealth() <= 0.0F || isGrounded)
+            rotation = 0.0F;
+
+        float current = this.nt$getCameraPitch();
+
+        this.nt$setCameraPitch(current + ((rotation - current) * 0.8F));
     }
 }

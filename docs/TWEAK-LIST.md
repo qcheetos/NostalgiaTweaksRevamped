@@ -50,14 +50,14 @@ Generated from tweak field declarations and en_us lang. `jsonId` is what the tes
 
 `animation.player`
 
-- [ ] Old Classic Walk Bobbing (`oldClassicWalkBobbing`)
-- [ ] Old Classic Walk Arms (`oldClassicWalkArms`)
-- [ ] Old Backwards Walking (`oldBackwardWalking`)
-- [ ] Old Vertical Bobbing (`oldVerticalBobbing`)
-- [ ] Old Creative Crouching (`oldCreativeCrouch`)
-- [ ] Old Sneaking (`oldSneaking`)
-- [ ] Old Random Damage (`oldRandomDamage`)
-- [ ] Prevent Death Topple (`preventDeathTopple`)
+- [x] Old Classic Walk Bobbing (`oldClassicWalkBobbing`)
+- [x] Old Classic Walk Arms (`oldClassicWalkArms`)
+- [x] Old Backwards Walking (`oldBackwardWalking`)
+- [x] Old Vertical Bobbing (`oldVerticalBobbing`)
+- [x] Old Creative Crouching (`oldCreativeCrouch`)
+- [x] Old Sneaking (`oldSneaking`)
+- [x] Old Random Damage (`oldRandomDamage`)
+- [x] Prevent Death Topple (`preventDeathTopple`)
 
 ## Eye Candy > Block Candy
 

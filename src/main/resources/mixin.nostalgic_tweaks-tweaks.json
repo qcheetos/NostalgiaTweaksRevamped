@@ -16,6 +16,11 @@
     "animation.held_item.LivingEntityMixin",
     "animation.mob_arms.AnimationUtilsMixin",
     "animation.mob_arms.SkeletonModelMixin",
+    "animation.player.CameraMixin",
+    "animation.player.GameRendererMixin",
+    "animation.player.HumanoidModelMixin",
+    "animation.player.LivingEntityRendererMixin",
+    "animation.player.LocalPlayerMixin",
     "animation.swing.FirstPersonHandsAndItemsRendererMixin",
     "animation.swing.LivingEntityMixin",
     "animation.swing.MinecraftMixin",
@@ -23,5 +28,8 @@
     "candy.flat_items.ItemEntityRendererMixin"
   ],
   "mixins": [
+    "animation.player.AvatarMixin",
+    "animation.player.LivingEntityMixin",
+    "animation.player.PlayerMixin"
   ]
 }

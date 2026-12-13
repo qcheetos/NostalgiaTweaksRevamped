@@ -1,0 +1,51 @@
+package mod.adrenix.nostalgic.mixin.tweak.animation.player;
+
+import mod.adrenix.nostalgic.tweak.config.AnimationTweak;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
+import net.minecraft.util.Mth;
+import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin(HumanoidModel.class)
+public abstract class HumanoidModelMixin
+{
+    /* Shadows */
+
+    @Shadow @Final public ModelPart rightArm;
+    @Shadow @Final public ModelPart leftArm;
+
+    /* Injections */
+
+    /**
+     * Applies the classic walking animation to player entities. 26.3 moved the arm swing math into the render state
+     * setup, but the attack swing is still applied at the same point of the animation order.
+     */
+    @Inject(
+        method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V",
+        at = @At(
+            shift = At.Shift.AFTER,
+            value = "INVOKE",
+            target = "Lnet/minecraft/client/model/HumanoidModel;setupAttackAnimation(Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V"
+        )
+    )
+    private void nt_player_animation$setupClassicWalkingAnimation(HumanoidRenderState state, CallbackInfo callback)
+    {
+        if (!AnimationTweak.OLD_CLASSIC_WALK_ARMS.get() || !(state instanceof AvatarRenderState))
+            return;
+
+        float limbSwing = state.walkAnimationPos;
+        float limbSwingAmount = state.walkAnimationSpeed;
+
+        this.rightArm.xRot = Mth.cos(limbSwing * 0.6662F + 3.1415927F) * 2.0F * limbSwingAmount;
+        this.leftArm.xRot = Mth.cos(limbSwing * 0.6662F) * 2.0F * limbSwingAmount;
+        this.rightArm.zRot = (Mth.cos(limbSwing * 0.2312F) + 1.0F) * 1.0F * limbSwingAmount;
+        this.leftArm.zRot = (Mth.cos(limbSwing * 0.2812F) - 1.0F) * 1.0F * limbSwingAmount;
+    }
+}
