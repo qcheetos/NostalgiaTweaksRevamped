@@ -38,7 +38,9 @@ public abstract class LevelRendererMixin
      * overlay is submitted into the matching render phase instead: {@code shapeOutlines} runs after solid terrain but
      * before translucent blocks, and {@code afterTerrain} runs after particles and weather. With improved transparency
      * both of those phases alias the OIT translucent phase, which mirrors the 2.x fabulous behavior where the order had
-     * no effect.
+     * no effect. The 2.x {@code nt_hitbox_overlay} render type is replaced by {@code RenderTypes.debugQuads()}: the same
+     * position-color quads, translucent blending and no culling, but without the item-entity render target and without
+     * writing depth (the 2.x non-fabulous path did not write depth either; the fabulous path did).
      */
     @Inject(method = "submitBlockOutline", at = @At("HEAD"))
     private void nt_block_hitbox$submitOverlay(PoseStack poseStack, SubmitNodeCollector collector, LevelRenderState levelRenderState, CallbackInfo callbackInfo)
