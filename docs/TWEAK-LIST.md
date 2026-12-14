@@ -545,8 +545,8 @@ Generated from tweak field declarations and en_us lang. `jsonId` is what the tes
 
 `eyeCandy.lighting_world_texture`
 
-- [ ] Smooth Light Transition (`smoothLightTransition`)
-- [ ] Dynamic Brightness (`dynamicLightBrightness`)
+- [x] Smooth Light Transition (`smoothLightTransition`)
+- [x] Dynamic Brightness (`dynamicLightBrightness`)
 - [x] Disable Vanilla Brightness (`disableLightBrightness`)
 - [x] Old Light Color (`oldLightColor`)
 

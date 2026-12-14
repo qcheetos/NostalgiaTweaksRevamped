@@ -13,6 +13,7 @@ import net.minecraft.client.PrioritizeChunkUpdates;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.SectionPos;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.LevelChunk;
 import org.jspecify.annotations.Nullable;
@@ -81,6 +82,10 @@ public abstract class LevelRendererMixin
                 NullableAction.attempt(chunk.getSkyLightSources(), skyLightSources -> skyLightSources.update(chunk, x, y, z));
 
                 chunk.getLevel().getLightEngine().checkBlock(blockPos);
+                level.setSectionDirtyWithNeighbors(
+                    SectionPos.blockToSectionCoord(blockPos.getX()),
+                    SectionPos.blockToSectionCoord(blockPos.getY()),
+                    SectionPos.blockToSectionCoord(blockPos.getZ()));
             }
             else if (this.isSectionCompiledAndVisible(chunkPos.getWorldPosition(), 0L))
                 LightingHelper.PACKED_CHUNK_BLOCK_QUEUE.add(packedQueue);

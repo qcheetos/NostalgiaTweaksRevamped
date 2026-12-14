@@ -19,10 +19,6 @@ import java.util.concurrent.TimeUnit;
 /**
  * This utility class is used only by the client.
  */
-// shortcut: 26.3 builds the lightmap on the GPU from shader uniforms, so the 2.x per-texel writes here (classic and
-// grayscale lightmaps, smooth light transition, dynamic light brightness) have no CPU image to target. The classic and
-// grayscale curves have a render-state counterpart applied by the lightmap mixins; smoothLightTransition and
-// dynamicLightBrightness stay data-only until the lightmap shader exposes a per-level curve.
 public abstract class LightTextureHelper
 {
     /**
@@ -37,6 +33,44 @@ public abstract class LightTextureHelper
      * updating each render pass, these timers will move the brightness values to where they need to be next pass.
      */
     private static final LerpTimer[][] LIGHTMAP_TIMERS = new LerpTimer[16][16];
+
+    /**
+     * The partial tick captured by the lightmap extractor for the current frame.
+     */
+    private static float partialTick = 0.0F;
+
+    /**
+     * The world darkening amount applied by the boss overlay for the current frame.
+     */
+    private static float darkenAmount = 0.0F;
+
+    /**
+     * Stores the partial tick of the frame being extracted.
+     *
+     * @param partialTick The normalized progress between two ticks [0.0F, 1.0F].
+     */
+    public static void setPartialTick(float partialTick)
+    {
+        LightTextureHelper.partialTick = partialTick;
+    }
+
+    /**
+     * @return The partial tick of the frame being extracted.
+     */
+    public static float getPartialTick()
+    {
+        return partialTick;
+    }
+
+    /**
+     * Stores the boss overlay world darkening amount of the frame being extracted.
+     *
+     * @param darkenAmount The amount of world darkening applied by the boss overlay.
+     */
+    public static void setDarkenAmount(float darkenAmount)
+    {
+        LightTextureHelper.darkenAmount = darkenAmount;
+    }
 
     /**
      * Resets the cache initializer back to its default state. This should be done when the player exits the world since
@@ -197,8 +231,7 @@ public abstract class LightTextureHelper
 
         Minecraft minecraft = Minecraft.getInstance();
         double gammaSetting = minecraft.options.gamma().get();
-        // shortcut: 26.3 moved boss overlay darkening into GameRenderer state without a public getter.
-        float darkenAmount = 0.0F;
+        float darkenAmount = LightTextureHelper.darkenAmount;
         float waterVision = player.getWaterVision();
         float potionEffect = player.hasEffect(MobEffects.NIGHT_VISION) ? GameRenderer.nightVisionScale(player, partialTick) : (waterVision > 0.0F && player.hasEffect(MobEffects.CONDUIT_POWER) ? waterVision : 0.0F);
 
@@ -206,9 +239,8 @@ public abstract class LightTextureHelper
         boolean isSmoothTransition = CandyTweak.SMOOTH_LIGHT_TRANSITION.get() && !CandyTweak.ROUND_ROBIN_RELIGHT.get();
         boolean isGammaDisabled = CandyTweak.DISABLE_LIGHT_BRIGHTNESS.get();
         boolean isDynamicGamma = CandyTweak.DYNAMIC_LIGHT_BRIGHTNESS.get();
-        // shortcut: 26.3 made ClientLevel#getSkyFlashTime private; the lightning flash boost is skipped until a
-        // public environment attribute exposes it.
-        boolean isFlashPresent = false;
+        boolean isFlashPresent = ((mod.adrenix.nostalgic.mixin.tweak.candy.world_lighting.ClientLevelAccessor) level)
+            .nt_world_lighting$getSkyFlashTime() > 0 && !minecraft.options.hideLightningFlash().get();
         boolean isWorldDarkening = darkenAmount > 0;
 
         int skyLightSubtracted = getSkylightSubtracted(level);

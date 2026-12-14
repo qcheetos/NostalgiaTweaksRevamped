@@ -39,6 +39,7 @@
     "candy.world_lighting.BlockBehaviourMixin",
     "candy.world_lighting.BlockStateBaseMixin",
     "candy.world_lighting.ClientChunkCacheMixin",
+    "candy.world_lighting.ClientLevelAccessor",
     "candy.world_lighting.ClientLevelMixin",
     "candy.world_lighting.FluidRendererMixin",
     "candy.world_lighting.GameRendererMixin",

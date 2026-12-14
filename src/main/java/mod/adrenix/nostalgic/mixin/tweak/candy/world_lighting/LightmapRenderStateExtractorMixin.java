@@ -1,5 +1,6 @@
 package mod.adrenix.nostalgic.mixin.tweak.candy.world_lighting;
 
+import mod.adrenix.nostalgic.helper.candy.light.LightTextureHelper;
 import mod.adrenix.nostalgic.tweak.config.CandyTweak;
 import net.minecraft.client.renderer.LightmapRenderStateExtractor;
 import net.minecraft.client.renderer.state.LightmapRenderState;
@@ -33,17 +34,16 @@ public abstract class LightmapRenderStateExtractorMixin
     }
 
     /**
-     * Disables the brightness applied by the gamma video setting. The 2.x mixin rebuilt the lightmap texture with the
-     * gamma multiplier set to zero; 26.3 feeds that multiplier to the lightmap shader as a single brightness value, so
-     * it is zeroed there instead.
+     * Passes the render partial tick to the lightmap helper so the old lightmap curves can use the same interpolation
+     * value as the vanilla extractor.
      */
     @Inject(
         method = "extract",
         at = @At("RETURN")
     )
-    private void nt_world_lighting$disableLightBrightness(LightmapRenderState renderState, float partialTicks, CallbackInfo callback)
+    private void nt_world_lighting$capturePartialTick(LightmapRenderState renderState, float partialTicks, CallbackInfo callback)
     {
-        if (CandyTweak.DISABLE_LIGHT_BRIGHTNESS.get())
-            renderState.brightness = 0.0F;
+        LightTextureHelper.setPartialTick(partialTicks);
+        LightTextureHelper.setDarkenAmount(renderState.bossOverlayWorldDarkening);
     }
 }
