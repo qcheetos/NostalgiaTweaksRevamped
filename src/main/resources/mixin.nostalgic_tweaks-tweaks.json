@@ -48,7 +48,8 @@
     "candy.world_lighting.LightEngineMixin",
     "candy.world_lighting.LightmapMixin",
     "candy.world_lighting.LightmapRenderStateExtractorMixin",
-    "candy.world_lighting.SectionCompilerMixin"
+    "candy.world_lighting.SectionCompilerMixin",
+    "candy.world_lighting.ViewAreaAccessor"
   ],
   "mixins": [
     "animation.player.AvatarMixin",

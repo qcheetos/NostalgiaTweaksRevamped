@@ -12,6 +12,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.PrioritizeChunkUpdates;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.ViewArea;
+import net.minecraft.client.renderer.chunk.SectionRenderDispatcher;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.world.level.ChunkPos;
@@ -93,9 +95,8 @@ public abstract class LevelRendererMixin
     }
 
     /**
-     * Enqueues chunk relighting if requested by the old lighting engine. The 2.x mixin marked every section dirty in
-     * {@code compileSections}; 26.3 rebuilds sections from the light engine updates instead, so the affected chunks are
-     * added to the relight queue when the day or weather light change is pending.
+     * Enqueues chunk relighting if requested by the old lighting engine. The 2.x mixin marked every view area section
+     * dirty; 26.3 marks the same sections dirty through the level extractor.
      */
     @Inject(
         method = "compileSections",
@@ -103,19 +104,24 @@ public abstract class LevelRendererMixin
     )
     private void nt_world_lighting$onCompileSections(CallbackInfo callback)
     {
-        ClientLevel level = Minecraft.getInstance().level;
-
-        if (level == null || ModTracker.SODIUM.isInstalled())
+        if (!CandyTweak.ROUND_ROBIN_RELIGHT.get() || !LightingHelper.isRelightCheckEnqueued() || ModTracker.SODIUM.isInstalled())
             return;
 
-        if (LightingHelper.RELIGHT_ALL_CHUNKS.get())
-        {
-            LightingHelper.enqueueAllChunks(level, (byte) 1);
-            LightingHelper.RELIGHT_ALL_CHUNKS.disable();
-        }
+        Minecraft minecraft = Minecraft.getInstance();
 
-        if (CandyTweak.ROUND_ROBIN_RELIGHT.get() && LightingHelper.isRelightCheckEnqueued())
-            LightingHelper.enqueueAllChunks(level, (byte) 0);
+        if (minecraft.level == null || minecraft.levelExtractor == null)
+            return;
+
+        ViewArea viewArea = minecraft.levelRenderer.viewArea();
+
+        if (viewArea == null)
+            return;
+
+        for (SectionRenderDispatcher.RenderSection renderSection : ((ViewAreaAccessor) viewArea).nt_world_lighting$getSections())
+        {
+            SectionPos sectionPos = SectionPos.of(renderSection.getSectionNode());
+            minecraft.levelExtractor.setSectionDirty(sectionPos.x(), sectionPos.y(), sectionPos.z());
+        }
     }
 
     /**

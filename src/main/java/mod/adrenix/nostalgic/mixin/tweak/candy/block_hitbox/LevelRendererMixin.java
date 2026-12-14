@@ -83,13 +83,13 @@ public abstract class LevelRendererMixin
     )
     private void nt_block_hitbox$wrapSubmitOutline(LevelRenderer renderer, PoseStack poseStack, SubmitNodeCollector collector, RenderType renderType, BlockOutlineRenderState state, int color, float width, boolean afterTerrain, Operation<Void> original)
     {
-        if (CandyTweak.DISABLE_HITBOX_OVERRIDE.get() || state.highContrast() || (color & 0xFFFFFF) != 0)
+        if (CandyTweak.DISABLE_HITBOX_OVERRIDE.get())
         {
             original.call(renderer, poseStack, collector, renderType, state, color, width, afterTerrain);
             return;
         }
 
-        int customColor = HexUtil.parseInt(CandyTweak.BLOCK_OUTLINE_COLOR.get());
+        int customColor = state.highContrast() || (color & 0xFFFFFF) != 0 ? color : HexUtil.parseInt(CandyTweak.BLOCK_OUTLINE_COLOR.get());
         float customWidth = Minecraft.getInstance().getWindow().getWidth() / 1920.0F * CandyTweak.BLOCK_OUTLINE_THICKNESS.get();
 
         original.call(renderer, poseStack, collector, renderType, state, customColor, customWidth, afterTerrain);
