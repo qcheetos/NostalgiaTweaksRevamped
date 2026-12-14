@@ -1,6 +1,7 @@
 package mod.adrenix.nostalgic.config.cache;
 
 import mod.adrenix.nostalgic.NostalgicTweaks;
+import mod.adrenix.nostalgic.helper.candy.block.ChestHelper;
 import mod.adrenix.nostalgic.helper.candy.light.LightingHelper;
 import mod.adrenix.nostalgic.config.ClientConfig;
 import mod.adrenix.nostalgic.config.ServerConfig;
@@ -128,6 +129,7 @@ public abstract class ConfigCache
         // List loaded tweaks
         NostalgicTweaks.LOGGER.info("[Config Cache] Loaded %d client tweaks", TweakPool.values().size());
 
+        ChestHelper.init();
         LightingHelper.init();
 
         NostalgicTweaks.initialize();
