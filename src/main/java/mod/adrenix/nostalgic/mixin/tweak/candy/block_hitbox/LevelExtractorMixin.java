@@ -3,6 +3,7 @@ package mod.adrenix.nostalgic.mixin.tweak.candy.block_hitbox;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import mod.adrenix.nostalgic.helper.candy.block.HitboxHelper;
+import mod.adrenix.nostalgic.tweak.config.CandyTweak;
 import net.minecraft.client.renderer.extract.LevelExtractor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
@@ -31,6 +32,11 @@ public abstract class LevelExtractorMixin
     )
     private VoxelShape nt_block_hitbox_outline$wrapOutlineShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context, Operation<VoxelShape> original)
     {
-        return HitboxHelper.getShape(original.call(state, level, pos, context), state.getBlock());
+        VoxelShape shape = original.call(state, level, pos, context);
+
+        if (CandyTweak.DISABLE_HITBOX_OVERRIDE.get())
+            return shape;
+
+        return HitboxHelper.getShape(shape, state.getBlock());
     }
 }
