@@ -4,7 +4,6 @@ import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import mod.adrenix.nostalgic.NostalgicTweaks;
 import mod.adrenix.nostalgic.tweak.config.CandyTweak;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.EnderChestBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -32,22 +31,10 @@ public abstract class BlockStateBaseMixin
     )
     private VoxelShape nt_block_hitbox$modifyCollisionShape(VoxelShape voxelShape)
     {
-        if (NostalgicTweaks.isMixinEarly())
+        if (NostalgicTweaks.isMixinEarly() || !CandyTweak.APPLY_FULL_BLOCK_COLLISIONS.get())
             return voxelShape;
 
-        Block block = this.getBlock();
-
-        /*
-         * Port-only tweak: gives the ender chest a full collision shape without needing it in the listing. It is
-         * checked before the server permission flag because this is an explicit, per-block switch.
-         */
-        if (CandyTweak.FULL_ENDER_CHEST_HITBOX.get() && block instanceof EnderChestBlock)
-            return Shapes.block();
-
-        if (!CandyTweak.APPLY_FULL_BLOCK_COLLISIONS.get())
-            return voxelShape;
-
-        if (CandyTweak.FULL_BLOCK_COLLISIONS.get().containsBlock(block))
+        if (CandyTweak.FULL_BLOCK_COLLISIONS.get().containsBlock(this.getBlock()))
             return Shapes.block();
 
         return voxelShape;

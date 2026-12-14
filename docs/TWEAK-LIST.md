@@ -78,7 +78,6 @@ Generated from tweak field declarations and en_us lang. `jsonId` is what the tes
 
 - [x] Apply Full Block Collisions (`applyFullBlockCollisions`)
 - [x] Full Block Collisions (`fullBlockCollisions`)
-- [x] Full Ender Chest Collision (`fullEnderChestHitbox`)
 
 ## Eye Candy > Block Candy > Custom Hitbox > Hitbox Outline
 
@@ -98,27 +97,27 @@ Generated from tweak field declarations and en_us lang. `jsonId` is what the tes
 
 `eyeCandy.block_hitbox_overlay`
 
-- [ ] Hitbox Overlay (`oldBlockOverlay`)
-- [ ] Overlay Render Order (`overlayRenderOrder`)
+- [x] Hitbox Overlay (`oldBlockOverlay`)
+- [x] Overlay Render Order (`overlayRenderOrder`)
 
 ## Eye Candy > Block Candy > Custom Hitbox > Hitbox Overlay > Overlay Color
 
 `eyeCandy.block_hitbox_overlay_color`
 
-- [ ] Hitbox Color Type (`blockOverlayColorType`)
-- [ ] Solid Color (`blockOverlayColor`)
-- [ ] Top Gradient Color (`blockOverlayGradientTop`)
-- [ ] Bottom Gradient Color (`blockOverlayGradientBottom`)
+- [x] Hitbox Color Type (`blockOverlayColorType`)
+- [x] Solid Color (`blockOverlayColor`)
+- [x] Top Gradient Color (`blockOverlayGradientTop`)
+- [x] Bottom Gradient Color (`blockOverlayGradientBottom`)
 
 ## Eye Candy > Block Candy > Custom Hitbox > Hitbox Overlay > Overlay Animation
 
 `eyeCandy.block_hitbox_overlay_animation`
 
-- [ ] Pulsate Overlay (`pulsateBlockOverlay`)
-- [ ] Pulsate Overlay Animation (`pulsateOverlayAnimation`)
-- [ ] Hitbox Overlay Pulsation Speed (`oldBlockOverlaySpeed`)
-- [ ] Minimum Pulsation Transparency (`minimumBlockPulsationTransparency`)
-- [ ] Maximum Pulsation Transparency (`maximumBlockPulsationTransparency`)
+- [x] Pulsate Overlay (`pulsateBlockOverlay`)
+- [x] Pulsate Overlay Animation (`pulsateOverlayAnimation`)
+- [x] Hitbox Overlay Pulsation Speed (`oldBlockOverlaySpeed`)
+- [x] Minimum Pulsation Transparency (`minimumBlockPulsationTransparency`)
+- [x] Maximum Pulsation Transparency (`maximumBlockPulsationTransparency`)
 
 ## Eye Candy > Block Candy > Chest Candy
 

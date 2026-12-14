@@ -8,7 +8,6 @@ import mod.adrenix.nostalgic.util.common.annotation.PublicAPI;
 import mod.adrenix.nostalgic.util.common.world.ItemUtil;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.AbstractChestBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -173,13 +172,6 @@ public abstract class ItemListing<V, L extends Listing<V, L>> implements Listing
             Block wildcard = ItemUtil.getBlock(key.replace(WILDCARD, ""));
 
             if (ClassUtil.isInstanceOf(block, wildcard.getClass()))
-                return Optional.of(wildcard);
-
-            /*
-             * Port divergence: 2.x matched the block class only, so a chest wildcard skipped the ender chest because
-             * EnderChestBlock extends AbstractChestBlock instead of ChestBlock. Treat the whole chest family as one.
-             */
-            if (block instanceof AbstractChestBlock<?> && wildcard instanceof AbstractChestBlock<?>)
                 return Optional.of(wildcard);
         }
 

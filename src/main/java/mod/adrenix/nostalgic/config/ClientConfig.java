@@ -193,7 +193,6 @@ public class ClientConfig implements ConfigMeta
 
         public boolean applyFullBlockCollisions = CandyTweak.APPLY_FULL_BLOCK_COLLISIONS.register("applyFullBlockCollisions");
         public ItemSet fullBlockCollisions = CandyTweak.FULL_BLOCK_COLLISIONS.register("fullBlockCollisions");
-        public boolean fullEnderChestHitbox = CandyTweak.FULL_ENDER_CHEST_HITBOX.register("fullEnderChestHitbox");
         public ItemSet fullBlockOutlines = CandyTweak.FULL_BLOCK_OUTLINES.register("fullBlockOutlines");
         public String blockOutlineColor = CandyTweak.BLOCK_OUTLINE_COLOR.register("blockOutlineColor");
         public float blockOutlineThickness = CandyTweak.BLOCK_OUTLINE_THICKNESS.register("blockOutlineThickness");
