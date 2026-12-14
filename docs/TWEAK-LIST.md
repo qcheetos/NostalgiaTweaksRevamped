@@ -84,7 +84,7 @@ Generated from tweak field declarations and en_us lang. `jsonId` is what the tes
 
 `eyeCandy.block_hitbox_outline`
 
-- [ ] Full Block Hitbox Outlines (`fullBlockOutlines`)
+- [x] Full Block Hitbox Outlines (`fullBlockOutlines`)
 
 ## Eye Candy > Block Candy > Custom Hitbox > Hitbox Outline > Outline Aesthetic
 
