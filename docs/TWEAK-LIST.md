@@ -78,7 +78,7 @@ Generated from tweak field declarations and en_us lang. `jsonId` is what the tes
 
 - [x] Apply Full Block Collisions (`applyFullBlockCollisions`)
 - [x] Full Block Collisions (`fullBlockCollisions`)
-- [x] Full Ender Chest Hitbox (`fullEnderChestHitbox`)
+- [x] Full Ender Chest Collision (`fullEnderChestHitbox`)
 
 ## Eye Candy > Block Candy > Custom Hitbox > Hitbox Outline
 
@@ -1151,7 +1151,7 @@ Generated from tweak field declarations and en_us lang. `jsonId` is what the tes
 
 `swing`
 
-- [ ] Â§rOverride Speeds (`overrideSpeeds`)
+- [ ] Ã‚Â§rOverride Speeds (`overrideSpeeds`)
 
 ## Swing > Global Speeds
 
