@@ -78,6 +78,7 @@ Generated from tweak field declarations and en_us lang. `jsonId` is what the tes
 
 - [x] Apply Full Block Collisions (`applyFullBlockCollisions`)
 - [x] Full Block Collisions (`fullBlockCollisions`)
+- [x] Full Ender Chest Hitbox (`fullEnderChestHitbox`)
 
 ## Eye Candy > Block Candy > Custom Hitbox > Hitbox Outline
 

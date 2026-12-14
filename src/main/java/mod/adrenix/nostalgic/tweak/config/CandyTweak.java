@@ -35,6 +35,7 @@ public interface CandyTweak
 
     TweakFlag APPLY_FULL_BLOCK_COLLISIONS = TweakFlag.server(true, CandyGroup.BLOCK_HITBOX).build();
     TweakItemSet FULL_BLOCK_COLLISIONS = TweakItemSet.client(new ItemSet(ItemRule.ONLY_BLOCKS), CandyGroup.BLOCK_HITBOX).icon(Icons.HITBOX_OUTLINE).build();
+    TweakFlag FULL_ENDER_CHEST_HITBOX = TweakFlag.client(false, CandyGroup.BLOCK_HITBOX).build();
     TweakItemSet FULL_BLOCK_OUTLINES = TweakItemSet.client(DefaultListing.blockOutlines(), CandyGroup.BLOCK_HITBOX_OUTLINE).icon(Icons.HITBOX_OUTLINE).build();
     TweakFlag DISABLE_HITBOX_OVERRIDE = TweakFlag.client(false, CandyGroup.BLOCK_HITBOX_OUTLINE_AESTHETIC).whenDisabled(true).build();
     TweakColor BLOCK_OUTLINE_COLOR = TweakColor.client("#00000066", CandyGroup.BLOCK_HITBOX_OUTLINE_AESTHETIC).whenDisabled("#00000066").build();

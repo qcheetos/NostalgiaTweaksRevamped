@@ -2,6 +2,7 @@ package mod.adrenix.nostalgic.helper.candy.block;
 
 import mod.adrenix.nostalgic.tweak.config.CandyTweak;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EnderChestBlock;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.joml.Matrix4f;
 
@@ -22,8 +23,9 @@ public abstract class HitboxHelper
         boolean isFullChest = ChestHelper.isOld(block);
         boolean isFullOutline = CandyTweak.FULL_BLOCK_OUTLINES.get().containsBlock(block);
         boolean isFullCollision = CandyTweak.FULL_BLOCK_COLLISIONS.get().containsBlock(block);
+        boolean isFullEnderChest = CandyTweak.FULL_ENDER_CHEST_HITBOX.get() && block instanceof EnderChestBlock;
 
-        if (isFullChest || isFullOutline || isFullCollision)
+        if (isFullChest || isFullOutline || isFullCollision || isFullEnderChest)
             return Block.box(0.0D, 0.0D, 0.0D, 16.0D, 16.0D, 16.0D);
 
         return original;
