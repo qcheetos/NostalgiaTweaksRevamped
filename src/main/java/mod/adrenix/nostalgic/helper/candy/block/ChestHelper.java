@@ -45,6 +45,7 @@ public abstract class ChestHelper
     private static void invalidateAndRelight()
     {
         BLOCK_CACHE.clear();
+        LightingHelper.LIGHT_BLOCK_CACHE.clear();
         LightingHelper.RELIGHT_ALL_CHUNKS.enable();
     }
 
