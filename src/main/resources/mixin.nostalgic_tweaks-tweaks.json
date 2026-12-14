@@ -28,6 +28,7 @@
     "animation.swing.MultiPlayerGameModeMixin",
     "candy.ambient_occlusion.BlockBehaviourMixin",
     "candy.block_hitbox.LevelExtractorMixin",
+    "candy.block_hitbox.LevelRendererMixin",
     "candy.block_offsets.BlockStateBaseMixin",
     "candy.flat_items.ItemEntityRendererMixin",
     "candy.grass_texture.ModelManagerMixin",

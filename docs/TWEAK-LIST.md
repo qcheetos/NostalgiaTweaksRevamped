@@ -90,9 +90,9 @@ Generated from tweak field declarations and en_us lang. `jsonId` is what the tes
 
 `eyeCandy.block_hitbox_outline_aesthetic`
 
-- [ ] Disable Hitbox Outline Override (`disableHitboxOverride`)
-- [ ] Hitbox Outline Color (`blockOutlineColor`)
-- [ ] Hitbox Outline Thickness (`blockOutlineThickness`)
+- [x] Disable Hitbox Outline Override (`disableHitboxOverride`)
+- [x] Hitbox Outline Color (`blockOutlineColor`)
+- [x] Hitbox Outline Thickness (`blockOutlineThickness`)
 
 ## Eye Candy > Block Candy > Custom Hitbox > Hitbox Overlay
 
