@@ -1,6 +1,7 @@
 package mod.adrenix.nostalgic.event.callback.client;
 
 import mod.adrenix.nostalgic.client.gui.screen.home.NTPanorama;
+import mod.adrenix.nostalgic.helper.candy.light.LightingHelper;
 import mod.adrenix.nostalgic.tweak.factory.Tweak;
 import mod.adrenix.nostalgic.tweak.factory.TweakPool;
 import mod.adrenix.nostalgic.util.client.animate.Animator;
@@ -18,7 +19,7 @@ public abstract class TickEventCallbacks {
         Animator.onTick();
         NTPanorama.onTick();
 
-//        LightingHelper.onTick();
+        LightingHelper.onTick();
     }
 
     /**

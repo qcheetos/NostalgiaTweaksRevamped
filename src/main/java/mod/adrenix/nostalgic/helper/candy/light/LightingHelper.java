@@ -24,6 +24,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import org.jetbrains.annotations.Nullable;
 
@@ -343,6 +345,33 @@ public abstract class LightingHelper
                             output.accept(mutablePos.setWithOffset(blockPos, x, y, z), blockState);
                     }
                 }
+            }
+        }
+    }
+
+    /**
+     * Adds every loaded chunk around the player to the relight queue. The 2.x mixins walked the render sections of the
+     * level renderer; 26.3 keeps that storage private, so the loaded chunks from the client chunk source are used
+     * instead.
+     *
+     * @param level      The {@link ClientLevel} to enqueue chunks from.
+     * @param allChanged A boolean-like byte (where 1 is true and all other values are false) that indicates whether the
+     *                   chunks need full relighting.
+     */
+    public static void enqueueAllChunks(ClientLevel level, byte allChanged)
+    {
+        Minecraft minecraft = Minecraft.getInstance();
+        int radius = minecraft.options.getEffectiveRenderDistance();
+        ChunkPos center = minecraft.player != null ? minecraft.player.chunkPosition() : ChunkPos.ZERO;
+
+        for (int x = center.x() - radius; x <= center.x() + radius; x++)
+        {
+            for (int z = center.z() - radius; z <= center.z() + radius; z++)
+            {
+                LevelChunk chunk = level.getChunkSource().getChunk(x, z, ChunkStatus.FULL, false);
+
+                if (chunk != null)
+                    PACKED_RELIGHT_QUEUE.add(new Pair<>(chunk.getPos().pack(), allChanged));
             }
         }
     }

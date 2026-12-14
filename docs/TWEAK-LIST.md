@@ -525,21 +525,21 @@ Generated from tweak field declarations and en_us lang. `jsonId` is what the tes
 
 `eyeCandy.lighting_block`
 
-- [ ] Disable Light Flickering (`disableLightFlicker`)
+- [x] Disable Light Flickering (`disableLightFlicker`)
 - [ ] Inverted Block Lighting (`invertedBlockLighting`)
-- [ ] Old Leaves Lighting (`oldLeavesLighting`)
+- [x] Old Leaves Lighting (`oldLeavesLighting`)
 - [x] Old Water Lighting (`oldWaterLighting`)
-- [ ] Chest Light Blocking (`chestLightBlock`)
+- [x] Chest Light Blocking (`chestLightBlock`)
 
 ## Eye Candy > Lighting Candy > World Lighting > Light Engine
 
 `eyeCandy.lighting_world_engine`
 
-- [ ] Round Robin Chunk Relighting (`roundRobinRelight`)
-- [ ] Old Nether Lighting (`oldNetherLighting`)
-- [ ] Old Smooth Lighting (`oldSmoothLighting`)
-- [ ] Disable Smooth Lighting (`disableSmoothLighting`)
-- [ ] Classic Lighting Engine (`oldClassicEngine`)
+- [x] Round Robin Chunk Relighting (`roundRobinRelight`)
+- [x] Old Nether Lighting (`oldNetherLighting`)
+- [x] Old Smooth Lighting (`oldSmoothLighting`)
+- [x] Disable Smooth Lighting (`disableSmoothLighting`)
+- [x] Classic Lighting Engine (`oldClassicEngine`)
 
 ## Eye Candy > Lighting Candy > World Lighting > Light Texture
 
@@ -547,14 +547,14 @@ Generated from tweak field declarations and en_us lang. `jsonId` is what the tes
 
 - [ ] Smooth Light Transition (`smoothLightTransition`)
 - [ ] Dynamic Brightness (`dynamicLightBrightness`)
-- [ ] Disable Vanilla Brightness (`disableLightBrightness`)
-- [ ] Old Light Color (`oldLightColor`)
+- [x] Disable Vanilla Brightness (`disableLightBrightness`)
+- [x] Old Light Color (`oldLightColor`)
 
 ## Eye Candy > Lighting Candy > World Lighting > Shaders
 
 `eyeCandy.lighting_world_shader`
 
-- [ ] Max Block Light (`maxBlockLight`)
+- [x] Max Block Light (`maxBlockLight`)
 
 ## Eye Candy > Particle Candy > Disabled Particles
 

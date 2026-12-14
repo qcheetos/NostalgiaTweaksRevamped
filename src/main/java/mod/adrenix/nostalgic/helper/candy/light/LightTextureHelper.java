@@ -19,6 +19,10 @@ import java.util.concurrent.TimeUnit;
 /**
  * This utility class is used only by the client.
  */
+// shortcut: 26.3 builds the lightmap on the GPU from shader uniforms, so the 2.x per-texel writes here (classic and
+// grayscale lightmaps, smooth light transition, dynamic light brightness) have no CPU image to target. The classic and
+// grayscale curves have a render-state counterpart applied by the lightmap mixins; smoothLightTransition and
+// dynamicLightBrightness stay data-only until the lightmap shader exposes a per-level curve.
 public abstract class LightTextureHelper
 {
     /**
