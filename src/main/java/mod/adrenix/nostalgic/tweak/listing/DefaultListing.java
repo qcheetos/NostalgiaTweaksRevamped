@@ -38,8 +38,6 @@ public interface DefaultListing
         set.addAll(ItemListing.getWildcardKeys(Blocks.COBBLESTONE_STAIRS));
         set.addAll(ItemListing.getWildcardKeys(Blocks.COBBLESTONE_WALL));
         set.addAll(ItemListing.getWildcardKeys(Blocks.OAK_FENCE));
-        set.addAll(ItemListing.getWildcardKeys(Blocks.CHEST));
-        set.addAll(ItemListing.getWildcardKeys(Blocks.ENDER_CHEST));
         set.addAll(ItemListing.getWildcardKeys(Blocks.CAULDRON));
         set.addAll(ItemListing.getWildcardKeys(Blocks.HOPPER));
         set.addAll(ItemListing.getWildcardKeys(Blocks.ANVIL));
