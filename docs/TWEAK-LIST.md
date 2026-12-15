@@ -121,14 +121,14 @@ Generated from tweak field declarations and en_us lang. `jsonId` is what the tes
 
 ## Eye Candy > Block Candy > Chest Candy
 
-`eyeCandy.block_chest` ([port](src/main/java/mod/adrenix/nostalgic/mixin/tweak/candy), [2.x](file:///C:/Users/sneezy/Music/Nostalgic-Tweaks-2.0.0-beta.910-rc.2/common/src/main/java/mod/adrenix/nostalgic/mixin/tweak/candy))
+`eyeCandy.block_chest` ([port](src/main/java/mod/adrenix/nostalgic/mixin/tweak/candy/chest_block), [2.x](file:///C:/Users/sneezy/Music/Nostalgic-Tweaks-2.0.0-beta.910-rc.2/common/src/main/java/mod/adrenix/nostalgic/mixin/tweak/candy))
 
-- [ ] Old Chest (`oldChest`) [2.x](file:///C:/Users/sneezy/Music/Nostalgic-Tweaks-2.0.0-beta.910-rc.2/common/src/main/java/mod/adrenix/nostalgic/tweak/config/CandyTweak.java#L56)
-- [ ] Old Ender Chest (`oldEnderChest`) [2.x](file:///C:/Users/sneezy/Music/Nostalgic-Tweaks-2.0.0-beta.910-rc.2/common/src/main/java/mod/adrenix/nostalgic/tweak/config/CandyTweak.java#L57)
-- [ ] Old Trapped Chest (`oldTrappedChest`) [2.x](file:///C:/Users/sneezy/Music/Nostalgic-Tweaks-2.0.0-beta.910-rc.2/common/src/main/java/mod/adrenix/nostalgic/tweak/config/CandyTweak.java#L58)
-- [ ] Apply Chest Voxels (`applyChestVoxel`) [2.x](file:///C:/Users/sneezy/Music/Nostalgic-Tweaks-2.0.0-beta.910-rc.2/common/src/main/java/mod/adrenix/nostalgic/tweak/config/CandyTweak.java#L59)
-- [ ] Old Modded Chests (`oldModChests`) [2.x](file:///C:/Users/sneezy/Music/Nostalgic-Tweaks-2.0.0-beta.910-rc.2/common/src/main/java/mod/adrenix/nostalgic/tweak/config/CandyTweak.java#L60)
-- [ ] Translucent Chests (`translucentChests`) [2.x](file:///C:/Users/sneezy/Music/Nostalgic-Tweaks-2.0.0-beta.910-rc.2/common/src/main/java/mod/adrenix/nostalgic/tweak/config/CandyTweak.java#L61)
+- [x] Old Chest (`oldChest`) [2.x](file:///C:/Users/sneezy/Music/Nostalgic-Tweaks-2.0.0-beta.910-rc.2/common/src/main/java/mod/adrenix/nostalgic/tweak/config/CandyTweak.java#L56)
+- [x] Old Ender Chest (`oldEnderChest`) [2.x](file:///C:/Users/sneezy/Music/Nostalgic-Tweaks-2.0.0-beta.910-rc.2/common/src/main/java/mod/adrenix/nostalgic/tweak/config/CandyTweak.java#L57)
+- [x] Old Trapped Chest (`oldTrappedChest`) [2.x](file:///C:/Users/sneezy/Music/Nostalgic-Tweaks-2.0.0-beta.910-rc.2/common/src/main/java/mod/adrenix/nostalgic/tweak/config/CandyTweak.java#L58)
+- [x] Apply Chest Voxels (`applyChestVoxel`) [2.x](file:///C:/Users/sneezy/Music/Nostalgic-Tweaks-2.0.0-beta.910-rc.2/common/src/main/java/mod/adrenix/nostalgic/tweak/config/CandyTweak.java#L59)
+- [x] Old Modded Chests (`oldModChests`) [2.x](file:///C:/Users/sneezy/Music/Nostalgic-Tweaks-2.0.0-beta.910-rc.2/common/src/main/java/mod/adrenix/nostalgic/tweak/config/CandyTweak.java#L60)
+- [~] Translucent Chests (`translucentChests`) [2.x](file:///C:/Users/sneezy/Music/Nostalgic-Tweaks-2.0.0-beta.910-rc.2/common/src/main/java/mod/adrenix/nostalgic/tweak/config/CandyTweak.java#L61)
 
 ## Eye Candy > Block Candy > Torch Candy
 
@@ -585,7 +585,7 @@ Generated from tweak field declarations and en_us lang. `jsonId` is what the tes
 - [ ] Disable Lever Particles (`disableLeverParticles`) [2.x](file:///C:/Users/sneezy/Music/Nostalgic-Tweaks-2.0.0-beta.910-rc.2/common/src/main/java/mod/adrenix/nostalgic/tweak/config/CandyTweak.java#L399)
 - [ ] Disable Growth Particles (`disableGrowthParticles`) [2.x](file:///C:/Users/sneezy/Music/Nostalgic-Tweaks-2.0.0-beta.910-rc.2/common/src/main/java/mod/adrenix/nostalgic/tweak/config/CandyTweak.java#L400)
 - [ ] Disable Model Destruction Particles (`disableModelDestructionParticles`) [2.x](file:///C:/Users/sneezy/Music/Nostalgic-Tweaks-2.0.0-beta.910-rc.2/common/src/main/java/mod/adrenix/nostalgic/tweak/config/CandyTweak.java#L401)
-- [ ] Disable Ender Chest Particles (`disableEnderChestParticles`) [2.x](file:///C:/Users/sneezy/Music/Nostalgic-Tweaks-2.0.0-beta.910-rc.2/common/src/main/java/mod/adrenix/nostalgic/tweak/config/CandyTweak.java#L402)
+- [x] Disable Ender Chest Particles (`disableEnderChestParticles`) [2.x](file:///C:/Users/sneezy/Music/Nostalgic-Tweaks-2.0.0-beta.910-rc.2/common/src/main/java/mod/adrenix/nostalgic/tweak/config/CandyTweak.java#L402)
 
 ## Eye Candy > Particle Candy > Player Particles
 

@@ -30,6 +30,10 @@
     "candy.block_hitbox.LevelExtractorMixin",
     "candy.block_hitbox.LevelRendererMixin",
     "candy.block_offsets.BlockStateBaseMixin",
+    "candy.chest_block.BlockEntityRenderDispatcherMixin",
+    "candy.chest_block.BlockStateModelLoaderMixin",
+    "candy.chest_block.ClientItemInfoLoaderMixin",
+    "candy.chest_block.EnderChestBlockMixin",
     "candy.flat_items.ItemEntityRendererMixin",
     "candy.grass_texture.ModelManagerMixin",
     "candy.grass_texture.ScreenMixin",
@@ -55,6 +59,7 @@
     "animation.player.AvatarMixin",
     "animation.player.LivingEntityMixin",
     "animation.player.PlayerMixin",
-    "candy.block_hitbox.BlockStateBaseMixin"
+    "candy.block_hitbox.BlockStateBaseMixin",
+    "candy.chest_block.BlockStateBaseMixin"
   ]
 }

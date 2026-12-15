@@ -91,6 +91,11 @@ public abstract class ChestHelper
      * Check if the given block is a translucent chest. This uses a concurrent cache which will be faster than querying
      * the translucent chest tweak.
      *
+     * <p>
+     * shortcut: 26.3 bakes the chunk render layer from the model material transparency and the Fabric Indigo renderer
+     * draws the chunk quads, so the 2.x {@code ItemBlockRenderTypes#getChunkRenderType} override cannot force a listed
+     * modded chest into the translucent layer. Revisit if a per-state chunk layer hook becomes available.
+     *
      * @param block The {@link Block} to check.
      * @return Whether the given block is a translucent chest.
      */
